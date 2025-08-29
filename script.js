@@ -1,7 +1,8 @@
-const config = {
-  runInFullscreen: true,
-};
+/*
 
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
 var l,
   aa = function (b) {
     var g = 0;
@@ -73,7 +74,7 @@ ea('Symbol.iterator', function (b) {
   for (
     var g =
         'Array Int8Array Uint8Array Uint8ClampedArray Int16Array Uint16Array Int32Array Uint32Array Float32Array Float64Array'.split(
-          ' '
+          ' ',
         ),
       m = 0;
     m < g.length;
@@ -199,7 +200,7 @@ var ra = function (b, g, m) {
               return { value: k, done: !0 };
             },
         g,
-        b.ha.return
+        b.ha.return,
       );
     b.ha.return(g);
     return ua(b);
@@ -208,10 +209,10 @@ var ra = function (b, g, m) {
     try {
       var c = g.call(b.ha.Ea, m);
       if (!(c instanceof Object)) throw new TypeError('d`' + c);
-      if (!c.done) return (b.ha.Jc = !1), c;
+      if (!c.done) return ((b.ha.Jc = !1), c);
       var a = c.value;
     } catch (n) {
-      return (b.ha.Ea = null), qa(b.ha, n), ua(b);
+      return ((b.ha.Ea = null), qa(b.ha, n), ua(b));
     }
     b.ha.Ea = null;
     k.call(b.ha, a);
@@ -221,9 +222,9 @@ var ra = function (b, g, m) {
     for (; b.ha.ha; )
       try {
         var g = b.Ea(b.ha);
-        if (g) return (b.ha.Jc = !1), { value: g.value, done: !1 };
+        if (g) return ((b.ha.Jc = !1), { value: g.value, done: !1 });
       } catch (m) {
-        (b.ha.tb = void 0), qa(b.ha, m);
+        ((b.ha.tb = void 0), qa(b.ha, m));
       }
     b.ha.Jc = !1;
     if (b.ha.Ob) {
@@ -405,9 +406,9 @@ ea('Promise', function (b) {
     'function' === typeof n
       ? (n = new n('unhandledrejection', { cancelable: !0 }))
       : 'function' === typeof h
-      ? (n = new h('unhandledrejection', { cancelable: !0 }))
-      : ((n = da.document.createEvent('CustomEvent')),
-        n.initCustomEvent('unhandledrejection', !1, !0, n));
+        ? (n = new h('unhandledrejection', { cancelable: !0 }))
+        : ((n = da.document.createEvent('CustomEvent')),
+          n.initCustomEvent('unhandledrejection', !1, !0, n));
     n.promise = this;
     n.reason = this.tb;
     return d(n);
@@ -500,10 +501,10 @@ ea('Promise', function (b) {
           var u = [],
             E = 0;
           do
-            u.push(void 0),
+            (u.push(void 0),
               E++,
               m(d.value).e4(v(u.length - 1), f),
-              (d = h.next());
+              (d = h.next()));
           while (!d.done);
         });
   };
@@ -562,7 +563,8 @@ ea('WeakMap', function (b) {
       this.ha = (n += Math.random() + 1).toString();
       if (d) {
         d = p(d);
-        for (var e; !(e = d.next()).done; ) (e = e.value), this.set(e[0], e[1]);
+        for (var e; !(e = d.next()).done; )
+          ((e = e.value), this.set(e[0], e[1]));
       }
     };
   h.prototype.set = function (d, e) {
@@ -627,7 +629,8 @@ ea('Map', function (b) {
       this.size = 0;
       if (h) {
         h = p(h);
-        for (var d; !(d = h.next()).done; ) (d = d.value), this.set(d[0], d[1]);
+        for (var d; !(d = h.next()).done; )
+          ((d = d.value), this.set(d[0], d[1]));
       }
     };
   m.prototype.set = function (h, d) {
@@ -689,7 +692,7 @@ ea('Map', function (b) {
   };
   m.prototype.forEach = function (h, d) {
     for (var e = this.entries(), f; !(f = e.next()).done; )
-      (f = f.value), h.call(d, f[1], f[0], this);
+      ((f = f.value), h.call(d, f[1], f[0], this));
   };
   m.prototype[Symbol.iterator] = m.prototype.entries;
   var k = function (h, d) {
@@ -714,7 +717,7 @@ ea('Map', function (b) {
         if (e) {
           for (; e.head != h.ha; ) e = e.LN;
           for (; e.next != e.head; )
-            return (e = e.next), { done: !1, value: d(e) };
+            return ((e = e.next), { done: !1, value: d(e) });
           e = null;
         }
         return { done: !0, value: void 0 };
@@ -932,7 +935,7 @@ ea('String.prototype.matchAll', function (b) {
             next: function () {
               if (c) return { value: void 0, done: !0 };
               var n = m.exec(k);
-              if (!n) return (c = !0), { value: void 0, done: !0 };
+              if (!n) return ((c = !0), { value: void 0, done: !0 });
               '' === n[0] && (m.lastIndex += 1);
               return { value: n, done: !1 };
             },
@@ -955,9 +958,9 @@ ea('String.prototype.replaceAll', function (b) {
                 String(g)
                   .replace(/([-()\[\]{}+?*.$\^|,:#<!\\])/g, '\\$1')
                   .replace(/\x08/g, '\\x08'),
-                'g'
+                'g',
               ),
-              m
+              m,
             );
       };
 });
@@ -1004,7 +1007,7 @@ ea('Promise.prototype.finally', function (b) {
             return Promise.resolve(g()).then(function () {
               throw m;
             });
-          }
+          },
         );
       };
 });
@@ -1091,7 +1094,7 @@ var Qa = function (b) {
     if (!b.Ea) {
       b.Ea = !0;
       b = p(b.tb);
-      for (var g = b.next(); !g.done; g = b.next()) (g = g.value), g();
+      for (var g = b.next(); !g.done; g = b.next()) ((g = g.value), g());
     }
   };
 Qa.prototype.Ob = function () {};
@@ -1193,7 +1196,7 @@ var eb = (function () {
       },
     });
   try {
-    r.addEventListener('test', Ga, g), r.removeEventListener('test', Ga, g);
+    (r.addEventListener('test', Ga, g), r.removeEventListener('test', Ga, g));
   } catch (m) {}
   return b;
 })();
@@ -1234,14 +1237,15 @@ function rb(b, g, m) {
 }
 var sb =
   'constructor hasOwnProperty isPrototypeOf propertyIsEnumerable toLocaleString toString valueOf'.split(
-    ' '
+    ' ',
   );
 function tb(b, g) {
   for (var m, k, c = 1; c < arguments.length; c++) {
     k = arguments[c];
     for (m in k) b[m] = k[m];
     for (var a = 0; a < sb.length; a++)
-      (m = sb[a]), Object.prototype.hasOwnProperty.call(k, m) && (b[m] = k[m]);
+      ((m = sb[a]),
+        Object.prototype.hasOwnProperty.call(k, m) && (b[m] = k[m]));
   }
 }
 var ub = function () {
@@ -1281,15 +1285,15 @@ Ab.prototype.iY = function () {
 var zb = {},
   yb = {};
 var Bb = RegExp(
-    '[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]'
+    '[A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]',
   ),
   Cb = RegExp(
-    '^[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]*[\u0591-\u06ef\u06fa-\u08ff\u200f\ud802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc]'
+    '^[^A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02b8\u0300-\u0590\u0900-\u1fff\u200e\u2c00-\ud801\ud804-\ud839\ud83c-\udbff\uf900-\ufb1c\ufe00-\ufe6f\ufefd-\uffff]*[\u0591-\u06ef\u06fa-\u08ff\u200f\ud802-\ud803\ud83a-\ud83b\ufb1d-\ufdff\ufe70-\ufefc]',
   ),
   Db = /^http:\/\/.*/,
   Eb = RegExp(
     '^(ar|ckb|dv|he|iw|fa|nqo|ps|sd|ug|ur|yi|.*[-_](Adlm|Arab|Hebr|Nkoo|Rohg|Thaa))(?!.*[-_](Latn|Cyrl)($|-|_))($|-|_)',
-    'i'
+    'i',
   ),
   Fb = /\s+/,
   Gb = /[\d\u06f0-\u06f9]/;
@@ -1507,7 +1511,7 @@ var pc = kc,
           b =
             nb(
               0 == a[1].length ? 0 : parseInt(a[1], 10),
-              0 == n[1].length ? 0 : parseInt(n[1], 10)
+              0 == n[1].length ? 0 : parseInt(n[1], 10),
             ) ||
             nb(0 == a[2].length, 0 == n[2].length) ||
             nb(a[2], n[2]);
@@ -1667,9 +1671,9 @@ var Ac = 'closure_lm_' + ((1e6 * Math.random()) | 0),
     k.src = b;
     k.listener = m;
     if (b.addEventListener)
-      eb || (c = n),
+      (eb || (c = n),
         void 0 === c && (c = !1),
-        b.addEventListener(g.toString(), k, c);
+        b.addEventListener(g.toString(), k, c));
     else if (b.attachEvent) b.attachEvent(Kc(g.toString()), k);
     else if (b.addListener && b.removeListener) b.addListener(k);
     else throw Error('p');
@@ -1724,8 +1728,8 @@ var Ac = 'closure_lm_' + ((1e6 * Math.random()) | 0),
         g.removeEventListener
           ? g.removeEventListener(m, k, b.capture)
           : g.detachEvent
-          ? g.detachEvent(Kc(m), k)
-          : g.addListener && g.removeListener && g.removeListener(k);
+            ? g.detachEvent(Kc(m), k)
+            : g.addListener && g.removeListener && g.removeListener(k);
         Cc--;
         (m = Ic(g))
           ? (zc(m, b), 0 == m.Ea && ((m.src = null), (g[Ac] = null)))
@@ -1799,7 +1803,7 @@ Pc.prototype.dispatchEvent = function (b) {
     b.Ea || (c = Qc(n, k, !1, b) && c));
   if (g)
     for (a = 0; !b.Ea && a < g.length; a++)
-      (n = b.currentTarget = g[a]), (c = Qc(n, k, !1, b) && c);
+      ((n = b.currentTarget = g[a]), (c = Qc(n, k, !1, b) && c));
   return c;
 };
 Pc.prototype.Ob = function () {
@@ -1809,7 +1813,7 @@ Pc.prototype.Ob = function () {
       g = 0,
       m;
     for (m in b.ha) {
-      for (var k = b.ha[m], c = 0; c < k.length; c++) ++g, wc(k[c]);
+      for (var k = b.ha[m], c = 0; c < k.length; c++) (++g, wc(k[c]));
       delete b.ha[m];
       b.Ea--;
     }
@@ -1847,9 +1851,9 @@ var Rc = function (b) {
             .replace(/\\["\\\/bfnrtu]/g, '@')
             .replace(
               /(?:"[^"\\\n\r\u2028\u2029\x00-\x08\x0a-\x1f]*"|true|false|null|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)[\s\u2028\u2029]*(?=:|,|]|}|$)/g,
-              ']'
+              ']',
             )
-            .replace(/(?:^|:|,)(?:[\s\u2028\u2029]*\[)+/g, '')
+            .replace(/(?:^|:|,)(?:[\s\u2028\u2029]*\[)+/g, ''),
         )
   )
     try {
@@ -1890,7 +1894,7 @@ var Wc = function (b) {
       ) {
         var k = g[m];
         try {
-          return new ActiveXObject(k), (b.Ea = k);
+          return (new ActiveXObject(k), (b.Ea = k));
         } catch (c) {}
       }
       throw Error('r');
@@ -2057,7 +2061,7 @@ var hd = function (b) {
   if (b.size != b.ha.length) {
     var c = {};
     for (m = g = 0; g < b.ha.length; )
-      (k = b.ha[g]), id(c, k) || ((b.ha[m++] = k), (c[k] = 1)), g++;
+      ((k = b.ha[g]), id(c, k) || ((b.ha[m++] = k), (c[k] = 1)), g++);
     b.ha.length = m;
   }
 };
@@ -2178,14 +2182,14 @@ var pd = function (b, g) {
       'style' == k
         ? (b.style.cssText = m)
         : 'class' == k
-        ? (b.className = m)
-        : 'for' == k
-        ? (b.htmlFor = m)
-        : od.hasOwnProperty(k)
-        ? b.setAttribute(od[k], m)
-        : 0 == k.lastIndexOf('aria-', 0) || 0 == k.lastIndexOf('data-', 0)
-        ? b.setAttribute(k, m)
-        : (b[k] = m);
+          ? (b.className = m)
+          : 'for' == k
+            ? (b.htmlFor = m)
+            : od.hasOwnProperty(k)
+              ? b.setAttribute(od[k], m)
+              : 0 == k.lastIndexOf('aria-', 0) || 0 == k.lastIndexOf('data-', 0)
+                ? b.setAttribute(k, m)
+                : (b[k] = m);
     });
   },
   od = {
@@ -2296,7 +2300,7 @@ var zd = function () {
     },
     function (b) {
       return b.reset();
-    }
+    },
   ),
   Ad = function () {
     this.next = this.ha = this.Ea = null;
@@ -2369,7 +2373,7 @@ var Id = function (b) {
           },
           function (m) {
             Hd(g, 3, m);
-          }
+          },
         );
       } catch (m) {
         Hd(this, 3, m);
@@ -2389,7 +2393,7 @@ var Kd = new md(
     },
     function (b) {
       b.reset();
-    }
+    },
   ),
   Ld = function (b, g, m) {
     var k = Kd.get();
@@ -2403,7 +2407,7 @@ Id.prototype.then = function (b, g, m) {
     this,
     'function' === typeof b ? b : null,
     'function' === typeof g ? g : null,
-    m
+    m,
   );
 };
 Id.prototype.$goog_Thenable = !0;
@@ -2491,7 +2495,7 @@ var Hd = function (b, g, m) {
         if (k instanceof Id) {
           Sd(k, Ld(c || Ga, a || null, b));
           var n = !0;
-        } else if (Gd(k)) k.then(c, a, b), (n = !0);
+        } else if (Gd(k)) (k.then(c, a, b), (n = !0));
         else {
           if (Ja(k))
             try {
@@ -2546,7 +2550,7 @@ Id.prototype.$e = function () {
 };
 var Qd = function (b, g, m, k) {
     if (3 == m && g.Ea && !g.Jc) for (; b && b.Jc; b = b.tb) b.Jc = !1;
-    if (g.ha) (g.ha.tb = null), Vd(g, m, k);
+    if (g.ha) ((g.ha.tb = null), Vd(g, m, k));
     else
       try {
         g.Jc ? g.Ob.call(g.tb) : Vd(g, m, k);
@@ -2577,7 +2581,7 @@ var Xd = function (b, g, m) {
   return 2147483647 < Number(g) ? -1 : r.setTimeout(b, g || 0);
 };
 var Yd = RegExp(
-    '^(?:([^:/?#.]+):)?(?://(?:([^\\\\/?#]*)@)?([^\\\\/?#]*?)(?::([0-9]+))?(?=[\\\\/?#]|$))?([^?#]+)?(?:\\?([^#]*))?(?:#([\\s\\S]*))?$'
+    '^(?:([^:/?#.]+):)?(?://(?:([^\\\\/?#]*)@)?([^\\\\/?#]*?)(?::([0-9]+))?(?=[\\\\/?#]|$))?([^?#]+)?(?:\\?([^#]*))?(?:#([\\s\\S]*))?$',
   ),
   Zd = function (b, g) {
     if (b) {
@@ -2631,7 +2635,7 @@ var de = function (b, g, m, k, c) {
     b.$e = b.ik ? b.ik.getOptions() : Uc.getOptions();
     b.ha.onreadystatechange = Ma(b.Rva, b);
     try {
-      (b.eA = !0), b.ha.open(m, String(g), !0), (b.eA = !1);
+      ((b.eA = !0), b.ha.open(m, String(g), !0), (b.eA = !1));
     } catch (n) {
       fe(b);
       return;
@@ -2658,7 +2662,7 @@ var de = function (b, g, m, k, c) {
       b.ha.withCredentials !== b.Uva &&
       (b.ha.withCredentials = b.Uva);
     try {
-      ge(b),
+      (ge(b),
         0 < b.hfa &&
           ((b.jfa = he(b.ha)),
           b.jfa
@@ -2666,7 +2670,7 @@ var de = function (b, g, m, k, c) {
             : (b.fe = Xd(b.A2, b.hfa, b))),
         (b.Bd = !0),
         b.ha.send(g),
-        (b.Bd = !1);
+        (b.Bd = !1));
     } catch (n) {
       fe(b);
     }
@@ -2769,12 +2773,12 @@ var ke = function (b) {
     }
     if (!m) {
       if ((g = 0 === g))
-        (b = String(b.SH).match(Yd)[1] || null),
+        ((b = String(b.SH).match(Yd)[1] || null),
           !b &&
             r.self &&
             r.self.location &&
             ((b = r.self.location.protocol), (b = b.substr(0, b.length - 1))),
-          (g = !ae.test(b ? b.toLowerCase() : ''));
+          (g = !ae.test(b ? b.toLowerCase() : '')));
       m = g;
     }
     return m;
@@ -2815,7 +2819,7 @@ var ne = function (b, g) {
           b.ha.resume();
           re(b);
         },
-        !0
+        !0,
       );
     }
   },
@@ -2832,17 +2836,17 @@ var ne = function (b, g) {
     b.Ea.connect(b.ha.destination);
     b.Ea.start(0);
     b = p(b.ik);
-    for (g = b.next(); !g.done; g = b.next()) (g = g.value), g();
+    for (g = b.next(); !g.done; g = b.next()) ((g = g.value), g());
   },
   re = function (b) {
     b.ha &&
       (null == b.Ea
         ? te(b)
         : void 0 === b.Ea.playbackState
-        ? te(b)
-        : b.Ea.playbackState !== b.Ea.PLAYING_STATE &&
-          b.Ea.playbackState !== b.Ea.FINISHED_STATE &&
-          te(b));
+          ? te(b)
+          : b.Ea.playbackState !== b.Ea.PLAYING_STATE &&
+            b.Ea.playbackState !== b.Ea.FINISHED_STATE &&
+            te(b));
   };
 ne.prototype.destroy = function () {
   this.ha.close();
@@ -2852,12 +2856,12 @@ ne.prototype.reset = function () {
   for (var b in this.Bd) this.Bd[b].tb = [];
   for (var g in this.Jc) this.Jc[g].stop();
 };
-var muteSound = function () {
+var ve = function () {
     var b = ue;
     b.tb && b.tb.gain.setValueAtTime(0, b.ha.currentTime);
     b.fe = !0;
   },
-  unmuteSound = function () {
+  we = function () {
     var b = ue;
     b.tb && b.tb.gain.setValueAtTime(1, b.ha.currentTime);
     b.fe = !1;
@@ -2917,8 +2921,8 @@ y.prototype.play = function (b, g, m, k, c, a) {
     ? (this.Ob ? this.Ob.connect(this.tb) : k.connect(this.tb),
       this.tb.connect(this.Jc))
     : this.Ob
-    ? this.Ob.connect(this.Jc)
-    : k.connect(this.Jc);
+      ? this.Ob.connect(this.Jc)
+      : k.connect(this.Jc);
   this.Ob = null;
   k.loop = g;
   try {
@@ -3076,37 +3080,37 @@ A.a7a = new y(z.wQ, 7250, 625.9580078125, 0);
 Ha(Ee);
 var Fe =
   'en ja af am ar az be bg bn bs ca cs da de el en-GB es es-419 et eu fa fi fil fr fr-ca gl gu hi hr hu hy id is it iw ka kk km kn ko ky lo lt lv mk ml mn mr ms my ne nl no pa pl pt-BR pt-PT ro ru si sk sl sq sr sv sw ta te th tr uk ur uz vi zh-CN zh-HK zh-TW zu'.split(
-    ' '
+    ' ',
   );
-var Coordinates = function (x, y) {
-  this.x = x;
-  this.y = y;
+var Ge = function (b, g) {
+  this.x = b;
+  this.y = g;
 };
-Coordinates.prototype.add = function (b) {
-  return getCoordinates(this.x + b.x, this.y + b.y);
+Ge.prototype.add = function (b) {
+  return B(this.x + b.x, this.y + b.y);
 };
-Coordinates.prototype.sub = function (b) {
-  return getCoordinates(this.x - b.x, this.y - b.y);
+Ge.prototype.sub = function (b) {
+  return B(this.x - b.x, this.y - b.y);
 };
 var He = function (b, g) {
-    return getCoordinates(b.x * g, b.y * g);
+    return B(b.x * g, b.y * g);
   },
   C = function (b) {
     return Math.sqrt(b.x * b.x + b.y * b.y);
   },
   Ie = function (b, g) {
-    return 0 == C(b) || 0 == g ? getCoordinates(0, 0) : He(b, g / C(b));
+    return 0 == C(b) || 0 == g ? B(0, 0) : He(b, g / C(b));
   };
-Coordinates.prototype.toJSON = function () {
+Ge.prototype.toJSON = function () {
   return { x: this.x, y: this.y };
 };
-Coordinates.prototype.toString = function () {
+Ge.prototype.toString = function () {
   return 'vec2(x: ' + this.x + ', y: ' + this.y + ')';
 };
-var getCoordinates = function (x, y) {
-  return 'number' === typeof x && 'number' === typeof y
-    ? new Coordinates(x, y)
-    : new Coordinates(x.x, x.y);
+var B = function (b, g) {
+  return 'number' === typeof b && 'number' === typeof g
+    ? new Ge(b, g)
+    : new Ge(b.x, b.y);
 };
 var Je = {},
   Ke = function (b, g, m) {
@@ -3198,7 +3202,7 @@ var We = function (b) {
   b = void 0 === b ? {} : b;
   D.call(this, b);
   this.speed = b.speed || 1;
-  this.Ugb = b.directionNormal || getCoordinates(1, 0);
+  this.Ugb = b.directionNormal || B(1, 0);
   this.distance = b.distance || 100;
   this.MW = null;
   this.sM = 0;
@@ -3271,10 +3275,10 @@ F('clock', bf);
 var cf = function (b) {
   b = void 0 === b ? {} : b;
   D.call(this, b);
-  this.rva = b.factor || getCoordinates(0, 0);
+  this.rva = b.factor || B(0, 0);
   this.e2 = !1;
-  this.Lea = getCoordinates(0, 0);
-  this.dva = getCoordinates(0, 0);
+  this.Lea = B(0, 0);
+  this.dva = B(0, 0);
 };
 q(cf, D);
 F('parallax', cf);
@@ -3424,7 +3428,19 @@ var yf = function (b) {
 };
 q(yf, D);
 F('marathonPath', yf);
-var zf = [],
+var Bf = function (b) {
+    var g = new Image();
+    g.onerror =
+      g.onload =
+      g.onabort =
+        function () {
+          delete zf[Af];
+        };
+    zf[Af] = g;
+    g.src = '/gen_204?atyp=i&ct=doodle&cad=' + b + '&zx=' + Date.now();
+    Af++;
+  },
+  zf = [],
   Af = 0;
 var Cf = function (b, g) {
   this.tb = this.fe = this.Ob = '';
@@ -3442,15 +3458,15 @@ var Cf = function (b, g) {
       Ff(this, b.ha.clone()),
       (this.Bd = b.Bd))
     : b && (m = String(b).match(Yd))
-    ? ((this.Jc = !!g),
-      Df(this, m[1] || '', !0),
-      (this.fe = Gf(m[2] || '')),
-      (this.tb = Gf(m[3] || '', !0)),
-      Ef(this, m[4]),
-      (this.Ea = Gf(m[5] || '', !0)),
-      Ff(this, m[6] || '', !0),
-      (this.Bd = Gf(m[7] || '')))
-    : ((this.Jc = !!g), (this.ha = new Hf(null, this.Jc)));
+      ? ((this.Jc = !!g),
+        Df(this, m[1] || '', !0),
+        (this.fe = Gf(m[2] || '')),
+        (this.tb = Gf(m[3] || '', !0)),
+        Ef(this, m[4]),
+        (this.Ea = Gf(m[5] || '', !0)),
+        Ff(this, m[6] || '', !0),
+        (this.Bd = Gf(m[7] || '')))
+      : ((this.Jc = !!g), (this.ha = new Hf(null, this.Jc)));
 };
 Cf.prototype.toString = function () {
   var b = [],
@@ -3458,16 +3474,16 @@ Cf.prototype.toString = function () {
   g && b.push(If(g, Jf, !0), ':');
   var m = this.tb;
   if (m || 'file' == g)
-    b.push('//'),
+    (b.push('//'),
       (g = this.fe) && b.push(If(g, Jf, !0), '@'),
       b.push(
-        encodeURIComponent(String(m)).replace(/%25([0-9a-fA-F]{2})/g, '%$1')
+        encodeURIComponent(String(m)).replace(/%25([0-9a-fA-F]{2})/g, '%$1'),
       ),
       (m = this.$e),
-      null != m && b.push(':', String(m));
+      null != m && b.push(':', String(m)));
   if ((m = this.Ea))
-    this.tb && '/' != m.charAt(0) && b.push('/'),
-      b.push(If(m, '/' == m.charAt(0) ? Kf : Lf, !0));
+    (this.tb && '/' != m.charAt(0) && b.push('/'),
+      b.push(If(m, '/' == m.charAt(0) ? Kf : Lf, !0)));
   (m = this.ha.toString()) && b.push('?', m);
   (m = this.Bd) && b.push('#', If(m, Mf));
   return b.join('');
@@ -3497,9 +3513,9 @@ Cf.prototype.resolve = function (b) {
         '.' == h
           ? k && n == c.length && a.push('')
           : '..' == h
-          ? ((1 < a.length || (1 == a.length && '' != a[0])) && a.pop(),
-            k && n == c.length && a.push(''))
-          : (a.push(h), (k = !0));
+            ? ((1 < a.length || (1 == a.length && '' != a[0])) && a.pop(),
+              k && n == c.length && a.push(''))
+            : (a.push(h), (k = !0));
       }
       k = a.join('/');
     } else k = c;
@@ -3689,7 +3705,7 @@ Hf.prototype.extend = function (b) {
       function (m, k) {
         this.add(k, m);
       },
-      this
+      this,
     );
 };
 var Vf = function (b, g) {
@@ -3751,7 +3767,7 @@ var Wf = navigator.userAgent,
   };
 Wf.includes('GT-I9300') && Wf.includes('Chrome');
 var dg = function () {
-    return config.runInFullscreen;
+    return Xf.Ea.includes('/logos/') && Xf.Ea.includes('.html');
   },
   fg = function () {
     return !!document.getElementById('fkbx') || eg();
@@ -3935,7 +3951,10 @@ var sg = function (b, g) {
     zg(g.toString(), !1);
   };
 var Qg = Bg('id', '144867217'),
-  Kb = new Ab(yb, 'game.js'),
+  Kb = new Ab(
+    yb,
+    '/logos/2020/kitsune/rc7/kitsune_compiled_deferred_module.js',
+  ),
   Sg = 1 / 30,
   Tg = 1e3 * Sg,
   Ug = new createjs.Rectangle(0, 0, 960, 540),
@@ -4043,7 +4062,7 @@ var bh = function (b, g, m) {
   },
   nh = function (b) {
     b = (b * Math.PI) / 180;
-    return Ie(getCoordinates(Math.cos(b), Math.sin(b)), 1);
+    return Ie(B(Math.cos(b), Math.sin(b)), 1);
   },
   oh = function (b) {
     return 'string' == typeof b ? nh(jh(b)) : nh(b);
@@ -4058,22 +4077,22 @@ var bh = function (b, g, m) {
     if (0 != b.length) return b[qh(0, b.length)];
   };
 var sh = !!self.localStorage;
-var getLocalStorageItem = function (key, fallback) {
+var th = function (b, g) {
     a: if (sh) {
       try {
-        var m = window.localStorage.getItem('KITSUNE_' + key);
+        var m = window.localStorage.getItem('KITSUNE_' + b);
       } catch (k) {
-        key = fallback;
+        b = g;
         break a;
       }
-      key = null == m ? fallback : JSON.parse(m);
-    } else key = fallback;
-    return key;
+      b = null == m ? g : JSON.parse(m);
+    } else b = g;
+    return b;
   },
-  setLocalStorageItem = function (key, g) {
+  uh = function (b, g) {
     if (sh)
       try {
-        window.localStorage.setItem('KITSUNE_' + key, JSON.stringify(g));
+        window.localStorage.setItem('KITSUNE_' + b, JSON.stringify(g));
       } catch (m) {}
   },
   vh = function () {
@@ -4301,11 +4320,11 @@ yh.prototype.load = function (b, g, m, k) {
 };
 var zh = function (b, g, m, k) {
   var c = g + '-' + m;
-  if (k.includes(c)) return (b.ha = g), c;
+  if (k.includes(c)) return ((b.ha = g), c);
   if (g && k.includes(g)) return (b.ha = g);
   if (m && wh[m])
     for (g = p(wh[m]), m = g.next(); !m.done; m = g.next())
-      if (((m = m.value), k.includes(m))) return (b.ha = m), b.ha;
+      if (((m = m.value), k.includes(m))) return ((b.ha = m), b.ha);
   return k.includes('en') ? ((b.ha = 'en'), b.ha) : (b.ha = null);
 };
 var Ah = xh(yh),
@@ -4340,18 +4359,18 @@ var Dh = function (b) {
     for (var m = 1; m < g.length; m++) {
       if (
         g[m].match(
-          '[\u3400-\u9fbf]|[\u3000-\u303f]|[\u3040-\u309f]|[\u30a0-\u30ff]|[\uff00-\uffef]|[\u4e00-\u9faf]|[\u2605-\u2606]|[\u2190-\u2195]|[\u0e00-\u0e7f]'
+          '[\u3400-\u9fbf]|[\u3000-\u303f]|[\u3040-\u309f]|[\u30a0-\u30ff]|[\uff00-\uffef]|[\u4e00-\u9faf]|[\u2605-\u2606]|[\u2190-\u2195]|[\u0e00-\u0e7f]',
         )
       ) {
         var k =
             0 <=
             '\u3008\u300a\u300c\u300e\u3010\u3014\u3016$(\u00a3\u00a5\u00b7\u2018"\u301d\ufe59\ufe5b\uff04\uff08\uff0e\uff3b\uff5b\uffe1\uffe5'.indexOf(
-              g[m - 1]
+              g[m - 1],
             ),
           c =
             0 <=
             '\u3009\u300b\u300d\u3015\u3017!%),.:;?]}\u00a2\u00b0\u00b7\u2019""\u2020\u2021\u203a\u2103\u2236\u3001\u3002\u3003\u3006\u301e\ufe5a\ufe5c\uff01\uff02\uff05\uff07\uff09\uff0c\uff0e\uff1a\uff1b\uff1f\uff01\uff3d\uff5d\uff5e'.indexOf(
-              g[m]
+              g[m],
             ),
           a = g[m].match('[\u0e31-\u0e3a]|[\u0e47-\u0e4e]');
         k || c || a || (b += '\u200a');
@@ -4372,13 +4391,13 @@ var Dh = function (b) {
       b.appendChild(m);
     }
   },
-  getLocalizedString = function (id, g) {
+  L = function (b, g) {
     g = void 0 === g ? '' : g;
-    if (!Ah.Ea || void 0 === Ah.Ea[id]) return g ? g : id;
+    if (!Ah.Ea || void 0 === Ah.Ea[b]) return g ? g : b;
     try {
       if (null == Ah.Ea) throw Error('E');
       for (
-        var m = void 0 === Ah.Ea[id] ? '' : Ah.Ea[id],
+        var m = void 0 === Ah.Ea[b] ? '' : Ah.Ea[b],
           k = (g = 0),
           c = !1,
           a = m.split(Fb),
@@ -4390,19 +4409,19 @@ var Dh = function (b) {
         Cb.test(h)
           ? (g++, k++)
           : Db.test(h)
-          ? (c = !0)
-          : Bb.test(h)
-          ? k++
-          : Gb.test(h) && (c = !0);
+            ? (c = !0)
+            : Bb.test(h)
+              ? k++
+              : Gb.test(h) && (c = !0);
       }
-      id = 0 == k ? (c ? 1 : 0) : 0.4 < g / k ? -1 : 1;
-      return 1 == id
+      b = 0 == k ? (c ? 1 : 0) : 0.4 < g / k ? -1 : 1;
+      return 1 == b
         ? '\u202a' + m + '\u202c'
-        : -1 == id
-        ? '\u202b' + m + '\u202c'
-        : m;
+        : -1 == b
+          ? '\u202b' + m + '\u202c'
+          : m;
     } catch (d) {
-      console.error('Incorrect translate id: ' + id);
+      console.error('Incorrect translate id: ' + b);
     }
   };
 var Fh = new createjs.Rectangle(48, 108, 336, 405),
@@ -4413,7 +4432,7 @@ var Fh = new createjs.Rectangle(48, 108, 336, 405),
     this.Ob = new Jh(this);
     this.$e = [];
     this.Xi = [this.Jc, this.fe, this.Ob];
-    this.ha = getCoordinates(0, 0);
+    this.ha = B(0, 0);
     this.Bd = 0;
     this.ik = null;
     this.tb = {};
@@ -4424,15 +4443,15 @@ var Fh = new createjs.Rectangle(48, 108, 336, 405),
   },
   Mh = function (b) {
     b = p(b.$e);
-    for (var g = b.next(); !g.done; g = b.next()) (g = g.value), g();
+    for (var g = b.next(); !g.done; g = b.next()) ((g = g.value), g());
   };
 Kh.prototype.tick = function () {
   for (var b = this, g = p(this.Xi), m = g.next(); !m.done; m = g.next())
     m.value.tick();
-  this.ha = getCoordinates(0, 0);
+  this.ha = B(0, 0);
   g = p(this.Xi);
   for (m = g.next(); !m.done; m = g.next())
-    (m = m.value), m.Jc && (this.ha = this.ha.add(m.f3()));
+    ((m = m.value), m.Jc && (this.ha = this.ha.add(m.f3())));
   1 < C(this.ha) && (this.ha = Ie(this.ha, 1));
   m = mh(this.ha);
   m != this.ik && (this.Bd = 0);
@@ -4448,7 +4467,7 @@ Kh.prototype.tick = function () {
       a = !1,
       n = p(this.Xi);
     for (m = n.next(); !m.done; m = n.next())
-      (m = m.value), m.Jc && m.yI(c) && (a = !0);
+      ((m = m.value), m.Jc && m.yI(c) && (a = !0));
     g(c, a);
   }
   g(0, -0.1 > this.ha.x);
@@ -4542,7 +4561,7 @@ var Ph = function (b) {
         b.tb[c.value] = m;
   };
 Ih.prototype.f3 = function () {
-  var b = getCoordinates(0, 0);
+  var b = B(0, 0);
   this.yI(0) && b.x--;
   this.yI(2) && b.y--;
   this.yI(1) && b.x++;
@@ -4562,9 +4581,9 @@ var Hh = function (b) {
   this.$e = {};
   this.jw = Fh;
   this.ik = Gh;
-  this.fe = getCoordinates(120, 445.5);
+  this.fe = B(120, 445.5);
   this.Bd = this.Ob = null;
-  this.Ea = getCoordinates(0, 0);
+  this.Ea = B(0, 0);
   this.tb = document.querySelector('#hpcanvas');
   this.tb.addEventListener('touchstart', function (m) {
     return g.register(m);
@@ -4576,10 +4595,10 @@ var Hh = function (b) {
     var k = !1;
     m = p(m.changedTouches);
     for (var c = m.next(); !c.done; c = m.next())
-      (c = c.value),
+      ((c = c.value),
         delete g.$e[c.identifier],
         c.identifier === g.Ob && (g.Ob = null),
-        c.identifier === g.Bd && ((g.Bd = null), (k = !0));
+        c.identifier === g.Bd && ((g.Bd = null), (k = !0)));
     k && Mh(g.Xi);
   });
 };
@@ -4597,20 +4616,20 @@ Hh.prototype.register = function (b) {
             (k.changedTouches && k.changedTouches[0])) && void 0 !== c.pageX
           ? [c.pageX, c.pageY]
           : void 0 !== k.clientX
-          ? [
-              k.clientX +
-                ('rtl' == document.dir ? -1 : 1) *
-                  (document.body.scrollLeft ||
-                    document.documentElement.scrollLeft ||
+            ? [
+                k.clientX +
+                  ('rtl' == document.dir ? -1 : 1) *
+                    (document.body.scrollLeft ||
+                      document.documentElement.scrollLeft ||
+                      0),
+                k.clientY +
+                  (document.body.scrollTop ||
+                    document.documentElement.scrollTop ||
                     0),
-              k.clientY +
-                (document.body.scrollTop ||
-                  document.documentElement.scrollTop ||
-                  0),
-            ]
-          : void 0 !== k.pageX
-          ? [k.pageX, k.pageY]
-          : [0, 0]
+              ]
+            : void 0 !== k.pageX
+              ? [k.pageX, k.pageY]
+              : [0, 0]
         : [0, 0];
       c = this.tb.getBoundingClientRect();
       k[0] -= c.x;
@@ -4621,7 +4640,7 @@ Hh.prototype.register = function (b) {
         k[1] = c.width - a;
       }
       c = parseInt(this.tb.style.width, 10) / this.tb.width;
-      k = getCoordinates(k[0] / c, k[1] / c);
+      k = B(k[0] / c, k[1] / c);
       this.$e[m.identifier] = k;
       'touchstart' === b.type &&
         (this.jw.contains(k.x, k.y) && null === this.Ob
@@ -4632,7 +4651,7 @@ Hh.prototype.register = function (b) {
     }
 };
 Hh.prototype.tick = function () {
-  this.Ea = getCoordinates(0, 0);
+  this.Ea = B(0, 0);
   if (null !== this.Ob) {
     var b = this.$e[this.Ob].sub(this.fe);
     15 <= C(b) &&
@@ -4672,7 +4691,7 @@ var Rh = function (b) {
     this.Ea = {};
     Th(this);
     this.fe = 0;
-    this.tb = getCoordinates(0, 0);
+    this.tb = B(0, 0);
     this.Ob = {};
     this.Bd = {};
     this.Bd[0] = {};
@@ -4726,25 +4745,25 @@ Jh.prototype.tick = function () {
   else {
     h = this.yI(4);
     this.Ob = {};
-    this.tb = getCoordinates(0, 0);
+    this.tb = B(0, 0);
     g = p([4, 5]);
     for (n = g.next(); !n.done; n = g.next())
       for (m = n.value, k = p(this.Ea[m]), n = k.next(); !n.done; n = k.next())
-        (n = n.value),
-          n.key() in b && (this.Ob[m] = this.Ob[m] || !!b[n.key()]);
+        ((n = n.value),
+          n.key() in b && (this.Ob[m] = this.Ob[m] || !!b[n.key()]));
     h && !this.yI(4) && Mh(this.$e);
     h = p(this.Ea[2]);
     for (n = h.next(); !n.done; n = h.next())
-      (n = n.value), n.key() in b && (this.tb.y -= b[n.key()]);
+      ((n = n.value), n.key() in b && (this.tb.y -= b[n.key()]));
     h = p(this.Ea[3]);
     for (n = h.next(); !n.done; n = h.next())
-      (n = n.value), n.key() in b && (this.tb.y += b[n.key()]);
+      ((n = n.value), n.key() in b && (this.tb.y += b[n.key()]));
     h = p(this.Ea[0]);
     for (n = h.next(); !n.done; n = h.next())
-      (n = n.value), n.key() in b && (this.tb.x -= b[n.key()]);
+      ((n = n.value), n.key() in b && (this.tb.x -= b[n.key()]));
     h = p(this.Ea[1]);
     for (n = h.next(); !n.done; n = h.next())
-      (n = n.value), n.key() in b && (this.tb.x += b[n.key()]);
+      ((n = n.value), n.key() in b && (this.tb.x += b[n.key()]));
     this.Ob[0] = -0.2 > this.tb.x;
     this.Ob[1] = 0.2 < this.tb.x;
     this.Ob[2] = -0.2 > this.tb.y;
@@ -4793,7 +4812,7 @@ F('drawOrderOverride', Wh);
 var Xh = function (b) {
   b = void 0 === b ? {} : b;
   D.call(this, b);
-  this.nA = b.pos || getCoordinates(0, 0);
+  this.nA = b.pos || B(0, 0);
   this.ahb = b.ease || 0.6;
   this.speed = b.speed || 60;
   this.Kea = !0;
@@ -4804,7 +4823,7 @@ F('camera', Xh);
 var Yh = function (b) {
   b = void 0 === b ? {} : b;
   D.call(this, b);
-  this.offset = b.offset || getCoordinates(0, 0);
+  this.offset = b.offset || B(0, 0);
 };
 q(Yh, D);
 F('cameraTarget', Yh);
@@ -4830,7 +4849,7 @@ F('randomize', ai);
 var M = function (b) {
   b = void 0 === b ? {} : b;
   D.call(this, b);
-  this.velocity = b.velocity || getCoordinates(0, 0);
+  this.velocity = b.velocity || B(0, 0);
   this.QI = b.zVelocity ? b.zVelocity : 0;
 };
 q(M, D);
@@ -4909,7 +4928,7 @@ var mi = function (b) {
   b = void 0 === b ? {} : b;
   D.call(this, b);
   this.speed = 0;
-  this.g5 = b.targetPos || getCoordinates(0, 0);
+  this.g5 = b.targetPos || B(0, 0);
 };
 q(mi, D);
 F('waypoint', mi);
@@ -4958,13 +4977,13 @@ var qi = function (b, g) {
     var m = [];
     b = p(b.children);
     for (var k = b.next(); !k.done; k = b.next())
-      (k = k.value), pi(k, g) && m.push(k);
+      ((k = k.value), pi(k, g) && m.push(k));
     return m;
   },
   ui = function (b, g) {
     var m;
     qi(b, function (k) {
-      if (pi(k, g)) return (m = k), !0;
+      if (pi(k, g)) return ((m = k), !0);
     });
     return m;
   },
@@ -4975,11 +4994,11 @@ var qi = function (b, g) {
         : vi(b.parent, g, m - 1)
       : null;
   };
-var createButton = function (context, eventId) {
-    context = ti(context, wi).filter(function (m) {
-      return m.ec.get(wi).eventId == eventId;
+var xi = function (b, g) {
+    b = ti(b, wi).filter(function (m) {
+      return m.ec.get(wi).eventId == g;
     });
-    return 0 < context.length ? context[0] : null;
+    return 0 < b.length ? b[0] : null;
   },
   wi = function (b) {
     b = void 0 === b ? {} : b;
@@ -5097,15 +5116,15 @@ var Li = function (b) {
 q(Li, D);
 F('repeatableTiles', Li);
 var Mi = function (b, g) {
-    return getCoordinates(
+    return B(
       Math.round(fh(b.Ra.x, g.x, b.Ra.x + b.Ra.width) * b.width),
-      Math.round(fh(b.Ra.y, g.y, b.Ra.y + b.Ra.height) * b.height)
+      Math.round(fh(b.Ra.y, g.y, b.Ra.y + b.Ra.height) * b.height),
     );
   },
   Ni = function (b, g) {
-    return getCoordinates(
+    return B(
       eh(b.Ra.x, g.x / b.width, b.Ra.x + b.Ra.width),
-      eh(b.Ra.y, g.y / b.height, b.Ra.y + b.Ra.height)
+      eh(b.Ra.y, g.y / b.height, b.Ra.y + b.Ra.height),
     );
   },
   Oi = function (b, g) {
@@ -5164,7 +5183,7 @@ var Mi = function (b, g) {
         }
     }
     m = n;
-    for (b = []; m.parent; ) b.unshift(m), (m = m.parent);
+    for (b = []; m.parent; ) (b.unshift(m), (m = m.parent));
     c = p(c);
     for (m = c.next(); !m.done; m = c.next()) m.value.clear();
     return b;
@@ -5175,7 +5194,7 @@ var Mi = function (b, g) {
     for (var g = 0; g < b.length; g++) {
       this.Uo[g] = [];
       for (var m = 0, k = b[g]; m < k.length; m++) {
-        var c = new Qi(getCoordinates(g, m), k[m]);
+        var c = new Qi(B(g, m), k[m]);
         this.Uo[g][m] = c;
         this.nodes.push(c);
       }
@@ -5396,7 +5415,7 @@ var oj = function (b) {
   D.call(this, b);
   this.MI = this.UH = null;
   this.N4 = 0;
-  this.Jea = getCoordinates(0, 1);
+  this.Jea = B(0, 1);
   this.fJ = [];
   this.tM = [];
   this.vva = this.k5 = this.distance = this.ig = this.tick = 0;
@@ -5463,9 +5482,9 @@ var wj = function (b, g) {
     return b.timeline ? void 0 !== b.timeline.resolve(g) : !1;
   },
   zj = function (b) {
-    return getCoordinates(b.x, b.y);
+    return B(b.x, b.y);
   },
-  setMapPinPos = function (b, g) {
+  Aj = function (b, g) {
     b.x = g.x;
     b.y = g.y;
     xj(b);
@@ -5473,7 +5492,7 @@ var wj = function (b, g) {
   Bj = function (b, g) {
     b = b.localToLocal(0, 0, g);
     if (null == b) throw Error('G');
-    return getCoordinates(b);
+    return B(b);
   },
   Cj = function (b) {
     if (b.parent) return Bj(b, b.parent);
@@ -5490,21 +5509,20 @@ var wj = function (b, g) {
       ? b.ec && b.ec.has(Vh)
         ? b
         : null != b.parent
-        ? Ej(b.parent)
-        : null
+          ? Ej(b.parent)
+          : null
       : null;
   },
   N = function (b) {
     var g = Ej(b);
-    if (b.tb && g) return getCoordinates(b.tb);
-    if (g && ((b.tb = Bj(b, g)), b.tb)) return getCoordinates(b.tb);
+    if (b.tb && g) return B(b.tb);
+    if (g && ((b.tb = Bj(b, g)), b.tb)) return B(b.tb);
     throw Error('I');
   },
   Fj = function (b, g) {
     var m = Ej(b);
     null != m &&
-      ((g = m.localToLocal(g.x, g.y, b.parent)),
-      null != g && Dj(b, getCoordinates(g)));
+      ((g = m.localToLocal(g.x, g.y, b.parent)), null != g && Dj(b, B(g)));
   },
   Ij = function (b, g, m, k, c) {
     m = void 0 === m ? 0 : m;
@@ -5540,9 +5558,9 @@ var wj = function (b, g) {
   },
   Kj = function (b, g, m) {
     if (!b.gotoAndStop) return !1;
-    if (b.currentLabel == g) return b.paused || (b.paused = !0), !1;
+    if (b.currentLabel == g) return (b.paused || (b.paused = !0), !1);
     if (void 0 === m || !m || 1 != b.children.length)
-      return b.gotoAndStop(g), !0;
+      return (b.gotoAndStop(g), !0);
     m = b.children[0];
     var k = m.totalFrames,
       c = m.currentFrame,
@@ -5611,7 +5629,7 @@ var wj = function (b, g) {
     return c.intersects(b);
   },
   Tj = function (b) {
-    return getCoordinates(qh(b.x, b.x + b.width), qh(b.y, b.y + b.height));
+    return B(qh(b.x, b.x + b.width), qh(b.y, b.y + b.height));
   },
   Hj = function (b, g) {
     if (0 == g) return b;
@@ -5675,10 +5693,10 @@ var Wj = {
       c = b.ec.get(bi),
       a = b.ec.get(aj);
     this.type = g;
-    this.nA = N(b) || getCoordinates(0, 0);
+    this.nA = N(b) || B(0, 0);
     this.direction = c.direction;
     this.z = a.z;
-    this.velocity = getCoordinates(k.velocity);
+    this.velocity = B(k.velocity);
     this.QI = k.QI;
     this.sI = m.sI;
   },
@@ -5761,10 +5779,10 @@ var jk = function (b) {
       ? 'true' == b.toLowerCase()
         ? !0
         : 'false' == b.toLowerCase()
-        ? !1
-        : 'null' == b.toLowerCase()
-        ? null
-        : b
+          ? !1
+          : 'null' == b.toLowerCase()
+            ? null
+            : b
       : Number(b);
   },
   lk = function (b) {
@@ -5800,7 +5818,7 @@ var nk = /\$[A-z_0-9]+/g,
       m = {};
     g = p(g);
     for (var k = g.next(); !k.done; k = g.next())
-      (k = k.value), (m[k] = getLocalStorageItem(k.replace('$', ''), !1));
+      ((k = k.value), (m[k] = th(k.replace('$', ''), !1)));
     return !!exprEval.Parser.evaluate(b, m);
   },
   qk = function (b) {
@@ -5983,7 +6001,7 @@ var Mk = (function (b) {
 })(Lk);
 var Nk = function () {
   var b = Mk(
-    '<style>\n.ddl-lightbox_{display:-webkit-box;display:-moz-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;position:absolute;top:0;left:0;height:100%;width:100%;overflow:hidden;opacity:0;z-index:1000;background-color:rgba(0,0,0,0.8);visibility:hidden}.ddl-lightboxContainer_{position:relative;height:90%;width:90%}.ddl-lightboxContent_{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;-o-transform-origin:0 0;transform-origin:0 0}.ddl-lightboxEnabled_{opacity:1;visibility:visible}\n</style>'
+    '<style>\n.ddl-lightbox_{display:-webkit-box;display:-moz-box;display:-webkit-flex;display:-ms-flexbox;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;position:absolute;top:0;left:0;height:100%;width:100%;overflow:hidden;opacity:0;z-index:1000;background-color:rgba(0,0,0,0.8);visibility:hidden}.ddl-lightboxContainer_{position:relative;height:90%;width:90%}.ddl-lightboxContent_{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;-o-transform-origin:0 0;transform-origin:0 0}.ddl-lightboxEnabled_{opacity:1;visibility:visible}\n</style>',
   );
   var g = sd(Ta || (Ta = new rd()), 'DIV');
   if (Ja(b))
@@ -19321,7 +19339,8 @@ Qk.prototype.initialize = function (b) {
     this.image = b.sheet.d2[Rk(g)].ha;
     this.sourceRect = new createjs.Rectangle(g[1], g[2], g[3], g[4]);
   } else
-    (this.image = b), (this.sourceRect = new createjs.Rectangle(0, 0, 10, 10));
+    ((this.image = b),
+      (this.sourceRect = new createjs.Rectangle(0, 0, 10, 10)));
 };
 createjs.Bitmap = Qk;
 var Sk = {};
@@ -19329,7 +19348,7 @@ var Tk = Sk;
 (function (b, g) {
   function m() {
     var d = this._cloneProps(
-      new this.constructor(this.mode, this.startPosition, this.loop)
+      new this.constructor(this.mode, this.startPosition, this.loop),
     );
     d.gotoAndStop(this.currentFrame);
     d.paused = this.paused;
@@ -19789,7 +19808,7 @@ var Tk = Sk;
         .to({ x: 34.5 }, 0)
         .wait(3)
         .to({ x: 30.5 }, 0)
-        .wait(4)
+        .wait(4),
     );
     this.g = new a.M9();
     this.g.parent = this;
@@ -19827,7 +19846,7 @@ var Tk = Sk;
     this.instance.parent = this;
     this.instance.setTransform(-1.5, 0);
     this.timeline.addTween(
-      b.Tween.get(this.instance).wait(5).to({ alpha: 0.5898 }, 0).wait(5)
+      b.Tween.get(this.instance).wait(5).to({ alpha: 0.5898 }, 0).wait(5),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-3, -2.5, 3, 5);
@@ -19851,7 +19870,7 @@ var Tk = Sk;
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.SZ();
     this.hitArea.name = 'hitArea';
@@ -19869,7 +19888,7 @@ var Tk = Sk;
       b.Tween.get(this.text)
         .wait(2)
         .to({ color: '#FFFFFF', lineWidth: 68 }, 0)
-        .wait(1)
+        .wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-5.5, -11.5, 218.5, 19);
@@ -19893,7 +19912,7 @@ var Tk = Sk;
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.SZ();
     this.hitArea.name = 'hitArea';
@@ -19911,7 +19930,7 @@ var Tk = Sk;
       b.Tween.get(this.text)
         .wait(2)
         .to({ color: '#FFFFFF', lineWidth: 68 }, 0)
-        .wait(1)
+        .wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-5.5, -11.5, 218.3, 19);
@@ -19935,7 +19954,7 @@ var Tk = Sk;
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.SZ();
     this.hitArea.name = 'hitArea';
@@ -19953,7 +19972,7 @@ var Tk = Sk;
       b.Tween.get(this.text)
         .wait(2)
         .to({ color: '#FFFFFF', lineWidth: 68 }, 0)
-        .wait(1)
+        .wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-5.5, -11.5, 218.5, 19);
@@ -20499,7 +20518,7 @@ var Tk = Sk;
         .to({ state: [{ t: this.xd }] }, 1)
         .to({ state: [{ t: this.yd }] }, 1)
         .to({ state: [{ t: this.Ad }] }, 1)
-        .wait(1)
+        .wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-9, -14, 75, 79);
@@ -20509,7 +20528,7 @@ var Tk = Sk;
     this.instance.parent = this;
     this.instance.setTransform(0, 0, 1, 1, 180, 0, 0, -1.5, 0);
     this.timeline.addTween(
-      b.Tween.get(this.instance).wait(9).to({ alpha: 0.6484 }, 0).wait(5)
+      b.Tween.get(this.instance).wait(9).to({ alpha: 0.6484 }, 0).wait(5),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-1.5, -2.5, 3, 5);
@@ -20534,7 +20553,7 @@ var Tk = Sk;
     this.timeline.addTween(
       b.Tween.get({})
         .to({ state: [{ t: this.o }, { t: this.i }, { t: this.g }] })
-        .wait(1)
+        .wait(1),
     );
     this.text = new b.Text('text', "10px 'PixelMplus10'", '#E7DBAC');
     this.text.name = 'text';
@@ -20889,7 +20908,7 @@ var Uk = Sk;
 (function (b, g) {
   function m() {
     var d = this._cloneProps(
-      new this.constructor(this.mode, this.startPosition, this.loop)
+      new this.constructor(this.mode, this.startPosition, this.loop),
     );
     d.gotoAndStop(this.currentFrame);
     d.paused = this.paused;
@@ -20946,13 +20965,13 @@ var Uk = Sk;
     this.shape.setTransform(57.55, 45);
     this.shape._off = !0;
     this.timeline.addTween(
-      b.Tween.get(this.shape).wait(3).to({ _off: !1 }, 0).wait(1)
+      b.Tween.get(this.shape).wait(3).to({ _off: !1 }, 0).wait(1),
     );
     this.instance = new a.P0a();
     this.instance.parent = this;
     this.instance.setTransform(-33, -33, 3, 3);
     this.timeline.addTween(
-      b.Tween.get(this.instance).to({ _off: !0 }, 3).wait(1)
+      b.Tween.get(this.instance).to({ _off: !0 }, 3).wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-33, -33, 179.1, 155);
@@ -20981,13 +21000,13 @@ var Uk = Sk;
     this.shape.setTransform(1, 1.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      b.Tween.get(this.shape).wait(3).to({ _off: !1 }, 0).wait(1)
+      b.Tween.get(this.shape).wait(3).to({ _off: !1 }, 0).wait(1),
     );
     this.instance = new a.iGa();
     this.instance.parent = this;
     this.instance.setTransform(-33, -33, 3, 3);
     this.timeline.addTween(
-      b.Tween.get(this.instance).to({ _off: !0 }, 3).wait(1)
+      b.Tween.get(this.instance).to({ _off: !0 }, 3).wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-61, -49, 124, 101);
@@ -20997,13 +21016,13 @@ var Uk = Sk;
     this.shape.graphics.f('#00FF00').s().p('EgfPAnEMAAAhOHMA+fAAAMAAABOHg');
     this.shape._off = !0;
     this.timeline.addTween(
-      b.Tween.get(this.shape).wait(3).to({ _off: !1 }, 0).wait(1)
+      b.Tween.get(this.shape).wait(3).to({ _off: !1 }, 0).wait(1),
     );
     this.instance = new a.yBa();
     this.instance.parent = this;
     this.instance.setTransform(-39, -39, 3, 3);
     this.timeline.addTween(
-      b.Tween.get(this.instance).to({ _off: !0 }, 3).wait(1)
+      b.Tween.get(this.instance).to({ _off: !0 }, 3).wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-200, -250, 400, 500);
@@ -21030,7 +21049,7 @@ var Uk = Sk;
     this.instance.setTransform(0, -11, 1, 1, 0, 0, 0, 0, -11);
     this.instance.alpha = 0;
     this.timeline.addTween(
-      b.Tween.get(this.instance).wait(20).to({ alpha: 1 }, 24).wait(1)
+      b.Tween.get(this.instance).wait(20).to({ alpha: 1 }, 24).wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-11, -22, 22, 22);
@@ -21046,7 +21065,7 @@ var Uk = Sk;
       b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.shape }] }, 3)
-        .wait(1)
+        .wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-11, -11, 50.1, 42);
@@ -21133,7 +21152,7 @@ var Uk = Sk;
     this.timeline.addTween(
       b.Tween.get({})
         .to({ state: [{ t: this.H }, { t: this.o }, { t: this.i }] })
-        .wait(1)
+        .wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(483, 273, 474, 228);
@@ -21243,7 +21262,7 @@ var Uk = Sk;
   };
 })((createjs = createjs || {}), (Uk = Uk || {}));
 var Vk = Sk;
-(function (create, g) {
+(function (b, g) {
   var m,
     k = {},
     c = {},
@@ -21251,36 +21270,36 @@ var Vk = Sk;
   k.WH = [];
   (k.pO = function () {
     this.initialize(a.ScrollRotateArt0);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 14, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 14, 14);
   (k.qO = function () {
     this.initialize(a.ScrollRotateArt1);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 10, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 10, 14);
   (k.rO = function () {
     this.initialize(a.ScrollRotateArt2);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 6, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 6, 14);
   (k.sO = function () {
     this.initialize(a.ScrollRotateArt3);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 10, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 10, 14);
   (k.tO = function () {
     this.initialize(a.ScrollRotateArt4);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 14, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 14, 14);
   (k.uO = function () {
     this.initialize(a.ScrollRotateArt5);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 10, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 10, 14);
   (k.vO = function () {
     this.initialize(a.ScrollRotateArt6);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 7, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 7, 14);
   (k.wO = function () {
     this.initialize(a.ScrollRotateArt7);
-  }).prototype = m = new create.Bitmap();
-  m.j = new create.Rectangle(0, 0, 11, 14);
+  }).prototype = m = new b.Bitmap();
+  m.j = new b.Rectangle(0, 0, 11, 14);
   (k.ap = function (n, h, d) {
     this.initialize(n, h, d, {});
     this.instance = new k.pO();
@@ -21308,7 +21327,7 @@ var Vk = Sk;
     this.ka.parent = this;
     this.ka.setTransform(-5.5, -14);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 3)
         .to({ state: [{ t: this.i }] }, 3)
@@ -21317,22 +21336,22 @@ var Vk = Sk;
         .to({ state: [{ t: this.O }] }, 3)
         .to({ state: [{ t: this.$ }] }, 3)
         .to({ state: [{ t: this.ka }] }, 3)
-        .wait(3)
+        .wait(3),
     );
-  }).prototype = m = new create.MovieClip();
-  m.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = m = new b.MovieClip();
+  m.j = new b.Rectangle(-7, -14, 14, 14);
   (k.PM = function (n, h, d) {
     this.initialize(n, h, d, {});
     this.instance = new k.ap();
     this.instance.parent = this;
     this.instance.setTransform(480, 280, 3, 2.9999, 0, 0, 0, 0, -7);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics.f('#000000').s().p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
     this.shape.setTransform(480, 270);
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = m = new create.MovieClip();
-  m.j = new create.Rectangle(480, 270, 480, 270);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = m = new b.MovieClip();
+  m.j = new b.Rectangle(480, 270, 480, 270);
   k.properties = {
     id: '348D233EE4ED48398F13A42B3BD73D9C',
     width: 960,
@@ -21438,10 +21457,10 @@ var Vk = Sk;
   };
 })((createjs = createjs || {}), (Vk = Vk || {}));
 var Wk = Sk;
-(function (create, g) {
+(function (b, g) {
   function m() {
     var d = this._cloneProps(
-      new this.constructor(this.mode, this.startPosition, this.loop)
+      new this.constructor(this.mode, this.startPosition, this.loop),
     );
     d.gotoAndStop(this.currentFrame);
     d.paused = this.paused;
@@ -21449,7 +21468,7 @@ var Wk = Sk;
     return d;
   }
   function k(d, e, f) {
-    d = create.extend(d, create.MovieClip);
+    d = b.extend(d, b.MovieClip);
     d.clone = m;
     d.j = e;
     d.frameBounds = f;
@@ -21462,708 +21481,708 @@ var Wk = Sk;
   a.WH = [];
   (a.cxa = function () {
     this.initialize(h.ArcheryIcon);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.RN = function () {
     this.initialize(h.ArrowArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 3, 5);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 3, 5);
   (a.back = function () {
     this.initialize(h.back);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 22);
   (a.Mfb = function () {
     this.initialize(h.backfocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 22);
   (a.Jza = function () {
     this.initialize(h.Bitmap129);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Kza = function () {
     this.initialize(h.Bitmap129_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Lza = function () {
     this.initialize(h.Bitmap131);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Mza = function () {
     this.initialize(h.Bitmap131_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Nza = function () {
     this.initialize(h.Bitmap132);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Oza = function () {
     this.initialize(h.Bitmap132_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Pza = function () {
     this.initialize(h.Bitmap133);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Qza = function () {
     this.initialize(h.Bitmap133_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Rza = function () {
     this.initialize(h.Bitmap134);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Sza = function () {
     this.initialize(h.Bitmap134_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Tza = function () {
     this.initialize(h.Bitmap135);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Uza = function () {
     this.initialize(h.Bitmap135_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Vza = function () {
     this.initialize(h.Bitmap136);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Wza = function () {
     this.initialize(h.Bitmap136_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Xza = function () {
     this.initialize(h.Bitmap137);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Yza = function () {
     this.initialize(h.Bitmap137_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 27);
   (a.Zza = function () {
     this.initialize(h.Bitmap138);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.$za = function () {
     this.initialize(h.Bitmap138_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.aAa = function () {
     this.initialize(h.Bitmap139);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.bAa = function () {
     this.initialize(h.Bitmap139_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.cAa = function () {
     this.initialize(h.Bitmap140);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.dAa = function () {
     this.initialize(h.Bitmap140_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.eAa = function () {
     this.initialize(h.Bitmap141);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.fAa = function () {
     this.initialize(h.Bitmap141_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.gAa = function () {
     this.initialize(h.Bitmap142);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.hAa = function () {
     this.initialize(h.Bitmap142_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.iAa = function () {
     this.initialize(h.Bitmap143);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.jAa = function () {
     this.initialize(h.Bitmap143_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 27);
   (a.aha = function () {
     this.initialize(h.Bitmap147);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 26);
   (a.bha = function () {
     this.initialize(h.Bitmap148);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 30);
   (a.cha = function () {
     this.initialize(h.Bitmap149);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 30);
   (a.dha = function () {
     this.initialize(h.Bitmap150);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 26);
   (a.eha = function () {
     this.initialize(h.Bitmap151);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 26);
   (a.fha = function () {
     this.initialize(h.Bitmap152);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 26);
   (a.gha = function () {
     this.initialize(h.Bitmap153);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 26);
   (a.kAa = function () {
     this.initialize(h.Bitmap178);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 32);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 32);
   (a.mAa = function () {
     this.initialize(h.Bitmap180);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 29);
   (a.nAa = function () {
     this.initialize(h.Bitmap181);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 29);
   (a.oAa = function () {
     this.initialize(h.Bitmap182);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 29);
   (a.pAa = function () {
     this.initialize(h.Bitmap183);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 16);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 16);
   (a.qAa = function () {
     this.initialize(h.Bitmap186);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 16);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 16);
   (a.rAa = function () {
     this.initialize(h.Bitmap187);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 16);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 16);
   (a.sAa = function () {
     this.initialize(h.Bitmap188);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 16);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 16);
   (a.tAa = function () {
     this.initialize(h.Bitmap189);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 29);
   (a.vAa = function () {
     this.initialize(h.Bitmap191);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 24);
   (a.wAa = function () {
     this.initialize(h.Bitmap192);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 23, 25);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 23, 25);
   (a.xAa = function () {
     this.initialize(h.Bitmap196);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 21, 25);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 21, 25);
   (a.yAa = function () {
     this.initialize(h.Bitmap197);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 23, 25);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 23, 25);
   (a.zAa = function () {
     this.initialize(h.Bitmap198);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 21, 25);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 21, 25);
   (a.I2 = function () {
     this.initialize(h.Bitmap235);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 23);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 23);
   (a.hha = function () {
     this.initialize(h.Bitmap236);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 20);
   (a.iha = function () {
     this.initialize(h.Bitmap237);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 21, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 21, 29);
   (a.J2 = function () {
     this.initialize(h.Bitmap238);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 30);
   (a.i6 = function () {
     this.initialize(h.Bitmap239);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 17, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 17, 22);
   (a.j6 = function () {
     this.initialize(h.Bitmap240);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 17, 21);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 17, 21);
   (a.k6 = function () {
     this.initialize(h.Bitmap241);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 22);
   (a.TAa = function () {
     this.initialize(h.Bitmap242);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 14, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 14, 22);
   (a.l6 = function () {
     this.initialize(h.Bitmap243);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 17, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 17, 22);
   (a.UAa = function () {
     this.initialize(h.Bitmap244);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 17, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 17, 22);
   (a.m6 = function () {
     this.initialize(h.Bitmap245);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 23);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 23);
   (a.n6 = function () {
     this.initialize(h.Bitmap247);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 23, 23);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 23, 23);
   (a.WAa = function () {
     this.initialize(h.Bitmap248);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 26);
   (a.o6 = function () {
     this.initialize(h.Bitmap249);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 23, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 23, 24);
   (a.p6 = function () {
     this.initialize(h.Bitmap250);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 23, 25);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 23, 25);
   (a.q6 = function () {
     this.initialize(h.Bitmap251);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 28);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 28);
   (a.XAa = function () {
     this.initialize(h.Bitmap252);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 30, 31);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 30, 31);
   (a.YAa = function () {
     this.initialize(h.Bitmap253);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 29, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 29, 29);
   (a.r6 = function () {
     this.initialize(h.Bitmap254);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 27, 23);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 27, 23);
   (a.s6 = function () {
     this.initialize(h.Bitmap255);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 28, 23);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 28, 23);
   (a.t6 = function () {
     this.initialize(h.Bitmap256);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 25);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 25);
   (a.u6 = function () {
     this.initialize(h.Bitmap257);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 29);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 29);
   (a.ZAa = function () {
     this.initialize(h.Bitmap258);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 37, 40);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 37, 40);
   (a.$Aa = function () {
     this.initialize(h.Bitmap259);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 25, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 25, 30);
   (a.vI = function () {
     this.initialize(h.Bitmap81);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 20);
   (a.iP = function () {
     this.initialize(h.BlackDotArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 14, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 14, 14);
   (a.DFa = function () {
     this.initialize(h.ClimbIcon1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.qw = function () {
     this.initialize(h.closeButton);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 22);
   (a.hva = function () {
     this.initialize(h.closeButtonFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 22);
   (a.fY = function () {
     this.initialize(h.controllerFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 11);
   (a.Lgb = function () {
     this.initialize(h.controllerIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 11);
   (a.wia = function () {
     this.initialize(h.ControlsButtonBG);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 119, 21);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 119, 21);
   (a.CGa = function () {
     this.initialize(h.ControlsFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.DGa = function () {
     this.initialize(h.ControlsIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.Ogb = function () {
     this.initialize(h.copyFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.Pgb = function () {
     this.initialize(h.copyIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.qHa = function () {
     this.initialize(h.DangoStickArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 133, 8);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 133, 8);
   (a.bhb = function () {
     this.initialize(h.emailFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.chb = function () {
     this.initialize(h.emailIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.fhb = function () {
     this.initialize(h.exitFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.ghb = function () {
     this.initialize(h.exitIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.hhb = function () {
     this.initialize(h.facebookFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.ihb = function () {
     this.initialize(h.facebookIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.r7 = function () {
     this.initialize(h.GreenDangoArt1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 30, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 30, 30);
   (a.s7 = function () {
     this.initialize(h.GreenDangoArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 43);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 43);
   (a.t7 = function () {
     this.initialize(h.GreenDangoArt3);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 34, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 34, 27);
   (a.eKa = function () {
     this.initialize(h.HighlightDotArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 9, 9);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 9, 9);
   (a.tY = function () {
     this.initialize(h.inariArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 20);
   (a.Jhb = function () {
     this.initialize(h.inariArt_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 20);
   (a.x_ = function () {
     this.initialize(h.InariArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 17, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 17, 18);
   (a.uY = function () {
     this.initialize(h.indicatorAction);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.vY = function () {
     this.initialize(h.indicatorActionMobile);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.wY = function () {
     this.initialize(h.indicatorActionMobilePressed);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.xY = function () {
     this.initialize(h.indicatorActionPressed);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 10);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 10);
   (a.yY = function () {
     this.initialize(h.indicatorDown);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.zY = function () {
     this.initialize(h.indicatorJoystick);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 5, 5);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 5, 5);
   (a.AY = function () {
     this.initialize(h.indicatorJoystickBase);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.Khb = function () {
     this.initialize(h.indicatorLeft);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.BY = function () {
     this.initialize(h.indicatorLeft_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.Lhb = function () {
     this.initialize(h.indicatorRight);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.CY = function () {
     this.initialize(h.indicatorRight_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.DY = function () {
     this.initialize(h.indicatorUp);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 11);
   (a.uP = function () {
     this.initialize(h.KappaArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 16);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 16);
   (a.vKa = function () {
     this.initialize(h.KappaArt_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 16);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 16);
   (a.vP = function () {
     this.initialize(h.KappaArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 17);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 17);
   (a.C_ = function () {
     this.initialize(h.KarasuArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 20);
   (a.AKa = function () {
     this.initialize(h.KarasuArt_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 20);
   (a.D_ = function () {
     this.initialize(h.KarasuArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 20);
   (a.LY = function () {
     this.initialize(h.keyboardFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 11);
   (a.Uhb = function () {
     this.initialize(h.keyboardIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 11);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 11);
   (a.SKa = function () {
     this.initialize(h.Koma1Art);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 99, 49);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 99, 49);
   (a.UKa = function () {
     this.initialize(h.Koma2Art);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 91, 51);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 91, 51);
   (a.MLa = function () {
     this.initialize(h.LeaderFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.NLa = function () {
     this.initialize(h.LeaderIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.zP = function () {
     this.initialize(h.LuckyIdleS);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 22);
   (a.lN = function () {
     this.initialize(h.LuckyIdleSArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 22);
   (a.mN = function () {
     this.initialize(h.LuckyIdleSArt3);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 22);
   (a.Ns = function () {
     this.initialize(h.LuckyLocationIconArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 14, 13);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 14, 13);
   (a.oUa = function () {
     this.initialize(h.MarathonIcon);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.C4 = function () {
     this.initialize(h.menuBG);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 308, 168);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 308, 168);
   (a.mib = function () {
     this.initialize(h.menuBGMapBG);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 308, 168);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 308, 168);
   (a.MZa = function () {
     this.initialize(h.NoStarsArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 18, 4);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 18, 4);
   (a.G_a = function () {
     this.initialize(h.OneStarArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 6);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 6);
   (a.e1a = function () {
     this.initialize(h.PinkDangoArt1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 30, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 30, 30);
   (a.f1a = function () {
     this.initialize(h.PinkDangoArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 34, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 34, 27);
   (a.g1a = function () {
     this.initialize(h.PinkDangoArt3);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 43);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 43);
   (a.t1a = function () {
     this.initialize(h.PongIcon1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.Oib = function () {
     this.initialize(h.replayFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.Pib = function () {
     this.initialize(h.replayIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.E6a = function () {
     this.initialize(h.RugbyIcon11);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.pO = function () {
     this.initialize(h.ScrollRotateArt0);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 14, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 14, 14);
   (a.qO = function () {
     this.initialize(h.ScrollRotateArt1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 10, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 10, 14);
   (a.rO = function () {
     this.initialize(h.ScrollRotateArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 6, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 6, 14);
   (a.sO = function () {
     this.initialize(h.ScrollRotateArt3);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 10, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 10, 14);
   (a.tO = function () {
     this.initialize(h.ScrollRotateArt4);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 14, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 14, 14);
   (a.uO = function () {
     this.initialize(h.ScrollRotateArt5);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 10, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 10, 14);
   (a.vO = function () {
     this.initialize(h.ScrollRotateArt6);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 7, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 7, 14);
   (a.wO = function () {
     this.initialize(h.ScrollRotateArt7);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 11, 14);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 11, 14);
   (a.Qib = function () {
     this.initialize(h.searchFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.Rib = function () {
     this.initialize(h.searchIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.xQ = function () {
     this.initialize(h.SelectedIconCircleArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 23, 22);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 23, 22);
   (a.i7a = function () {
     this.initialize(h.SettingsFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.j7a = function () {
     this.initialize(h.SettingsIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.lra = function () {
     this.initialize(h.ShareFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.mra = function () {
     this.initialize(h.ShareIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.l7a = function () {
     this.initialize(h.ShareWindow);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 214, 66);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 214, 66);
   (a.X7a = function () {
     this.initialize(h.SkateIcon1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.ejb = function () {
     this.initialize(h.startBG1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 92, 21);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 92, 21);
   (a.J9a = function () {
     this.initialize(h.StatsMenuBGArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 120, 96);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 120, 96);
   (a.i$a = function () {
     this.initialize(h.SwimIcon1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 18);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 18);
   (a.xab = function () {
     this.initialize(h.ThreeStarArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 6);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 6);
   (a.XH = function () {
     this.initialize(h.tutBG);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 308, 168);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 308, 168);
   (a.rjb = function () {
     this.initialize(h.twitterFocus);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 26, 26);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 26, 26);
   (a.sjb = function () {
     this.initialize(h.twitterIdle);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 24, 24);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 24, 24);
   (a.Edb = function () {
     this.initialize(h.TwoStarsArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 19, 6);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 19, 6);
   (a.uaa = function () {
     this.initialize(h.UshiArt);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 20);
   (a.Xdb = function () {
     this.initialize(h.UshiArt_1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 16, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 16, 20);
   (a.K1 = function () {
     this.initialize(h.UshiArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 20, 19);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 20, 19);
   (a.SA = function () {
     this.initialize(h.valueBG);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 70, 13);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 70, 13);
   (a.FQ = function () {
     this.initialize(h.WhiteCircleFrameArt11);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 21, 20);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 21, 20);
   (a.Sua = function () {
     this.initialize(h.YellowDangoArt1);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 30, 30);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 30, 30);
   (a.Tua = function () {
     this.initialize(h.YellowDangoArt2);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 35, 27);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 35, 27);
   (a.Uua = function () {
     this.initialize(h.YellowDangoArt3);
-  }).prototype = c = new create.Bitmap();
-  c.j = new create.Rectangle(0, 0, 22, 43);
+  }).prototype = c = new b.Bitmap();
+  c.j = new b.Rectangle(0, 0, 22, 43);
   (a.$v = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.Xdb();
@@ -22173,13 +22192,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-10, -19);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 15)
-        .wait(15)
+        .wait(15),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -20, 20, 20);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -20, 20, 20);
   (a.Yv = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.AKa();
@@ -22189,13 +22208,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-10, -20);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 15)
-        .wait(15)
+        .wait(15),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -20, 20, 20);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -20, 20, 20);
   (a.ww = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.vKa();
@@ -22205,13 +22224,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-8, -17);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 15)
-        .wait(15)
+        .wait(15),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-8, -17, 16, 17);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-8, -17, 16, 17);
   (a.Hw = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.tY();
@@ -22221,36 +22240,36 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-8, -18);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 15)
-        .wait(15)
+        .wait(15),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-8, -20, 17, 20);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-8, -20, 17, 20);
   (a.BI = function (d, e, f) {
     this.initialize(d, e, f, {});
-    this.label = new create.Text('Label', "10px 'PixelMplus10'", '#FFFFFF');
+    this.label = new b.Text('Label', "10px 'PixelMplus10'", '#FFFFFF');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 11;
     this.label.lineWidth = 118;
     this.label.parent = this;
     this.label.setTransform(0, -5);
-    this.timeline.addTween(create.Tween.get(this.label).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.label).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics.f('#1D0900').s().p('AprBNIAAiaITXAAIAACag');
     this.shape.setTransform(0, -0.25);
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.BI, new create.Rectangle(-62, -8, 124, 16), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.BI, new b.Rectangle(-62, -8, 124, 16), null);
   (a.OI = function (d, e, f) {
     this.initialize(d, e, f, {});
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(-34.5, 19.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .wait(15)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 9)
@@ -22263,53 +22282,53 @@ var Wk = Sk;
         .wait(27)
         .to({ _off: !1, x: 118.5 }, 0)
         .to({ _off: !0 }, 9)
-        .wait(12)
+        .wait(12),
     );
     this.instance = new a.DY();
     this.instance.parent = this;
     this.instance.setTransform(-51, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(15)
         .to({ y: 3 }, 0)
         .wait(9)
         .to({ y: 0 }, 0)
-        .wait(120)
+        .wait(120),
     );
     this.g = new a.yY();
     this.g.parent = this;
     this.g.setTransform(0, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(51)
         .to({ y: 3 }, 0)
         .wait(9)
         .to({ y: 0 }, 0)
-        .wait(84)
+        .wait(84),
     );
     this.i = new a.BY();
     this.i.parent = this;
     this.i.setTransform(51, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.i)
+      b.Tween.get(this.i)
         .wait(87)
         .to({ y: 3 }, 0)
         .wait(9)
         .to({ y: 0 }, 0)
-        .wait(48)
+        .wait(48),
     );
     this.o = new a.CY();
     this.o.parent = this;
     this.o.setTransform(102, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.o)
+      b.Tween.get(this.o)
         .wait(123)
         .to({ y: 3 }, 0)
         .wait(9)
         .to({ y: 0 }, 0)
-        .wait(12)
+        .wait(12),
     );
-    d = new create.Shape();
+    d = new b.Shape();
     d._off = !0;
     d.graphics.p('AkrHgIAAu/IJXAAIAAO/g');
     d.setTransform(-9, -66);
@@ -22332,7 +22351,7 @@ var Wk = Sk;
     e = [this.H, this.O, this.$, this.ka];
     for (f = 0; f < e.length; f++) e[f].mask = d;
     this.timeline.addTween(
-      create.Tween.get(this.H)
+      b.Tween.get(this.H)
         .wait(3)
         .to({ _off: !1 }, 0)
         .wait(3)
@@ -22356,10 +22375,10 @@ var Wk = Sk;
         .wait(3)
         .to({ y: -150 }, 0)
         .to({ _off: !0 }, 3)
-        .wait(108)
+        .wait(108),
     );
     this.timeline.addTween(
-      create.Tween.get(this.O)
+      b.Tween.get(this.O)
         .wait(39)
         .to({ _off: !1 }, 0)
         .wait(3)
@@ -22383,10 +22402,10 @@ var Wk = Sk;
         .wait(3)
         .to({ y: -150 }, 0)
         .to({ _off: !0 }, 3)
-        .wait(72)
+        .wait(72),
     );
     this.timeline.addTween(
-      create.Tween.get(this.$)
+      b.Tween.get(this.$)
         .wait(75)
         .to({ _off: !1 }, 0)
         .wait(3)
@@ -22410,10 +22429,10 @@ var Wk = Sk;
         .wait(3)
         .to({ y: -150 }, 0)
         .to({ _off: !0 }, 3)
-        .wait(36)
+        .wait(36),
     );
     this.timeline.addTween(
-      create.Tween.get(this.ka)
+      b.Tween.get(this.ka)
         .wait(111)
         .to({ _off: !1 }, 0)
         .wait(3)
@@ -22436,7 +22455,7 @@ var Wk = Sk;
         .to({ y: -138 }, 0)
         .wait(3)
         .to({ y: -150 }, 0)
-        .wait(3)
+        .wait(3),
     );
     this.va = new a.mAa();
     this.va.parent = this;
@@ -22466,7 +22485,7 @@ var Wk = Sk;
     this.Ga.parent = this;
     this.Ga.setTransform(63, -117, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.va }] })
         .to({ state: [{ t: this.wa }] }, 15)
         .to({ state: [{ t: this.ya }] }, 3)
@@ -22484,10 +22503,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.Ga }] }, 3)
         .to({ state: [{ t: this.Fa }] }, 6)
         .to({ state: [{ t: this.va }] }, 3)
-        .wait(9)
+        .wait(9),
     );
     this.timeline.addTween(
-      create.Tween.get(this.va)
+      b.Tween.get(this.va)
         .to({ _off: !0 }, 15)
         .wait(12)
         .to({ _off: !1 }, 0)
@@ -22500,28 +22519,28 @@ var Wk = Sk;
         .to({ _off: !0 }, 24)
         .wait(12)
         .to({ _off: !1 }, 0)
-        .wait(9)
+        .wait(9),
     );
     this.Ia = new a.kAa();
     this.Ia.parent = this;
     this.Ia.setTransform(-39, -114, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.Ia).wait(144));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-51, -117, 186, 153);
+    this.timeline.addTween(b.Tween.get(this.Ia).wait(144));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-51, -117, 186, 153);
   (a.P$ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.XAa();
     this.instance.parent = this;
     this.instance.setTransform(-15, -31);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.P$, new create.Rectangle(-15, -31, 30, 31), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.P$, new b.Rectangle(-15, -31, 30, 31), null);
   (a.N$ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.q6();
     this.instance.parent = this;
     this.instance.setTransform(-12, -28);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.N$, new create.Rectangle(-12, -28, 24, 28), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.N$, new b.Rectangle(-12, -28, 24, 28), null);
   (a.t$ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.p6();
@@ -22534,11 +22553,11 @@ var Wk = Sk;
     this.i.parent = this;
     this.i.setTransform(-10, -27);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }, { t: this.g }, { t: this.instance }] })
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = k(a.t$, new create.Rectangle(-43, -35, 80, 34), null);
+  }).prototype = k(a.t$, new b.Rectangle(-43, -35, 80, 34), null);
   (a.Cpa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.YAa();
@@ -22554,15 +22573,15 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(-8, -32);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 7)
         .to({ state: [{ t: this.i }] }, 4)
         .to({ state: [{ t: this.o }] }, 7)
-        .wait(5)
+        .wait(5),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-9, -32, 35, 32);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-9, -32, 35, 32);
   (a.wpa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.u6();
@@ -22575,15 +22594,15 @@ var Wk = Sk;
     this.i.parent = this;
     this.i.setTransform(-5, -20);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance, p: { y: -29 } }] })
         .to({ state: [{ t: this.instance, p: { y: -31 } }] }, 24)
         .to({ state: [{ t: this.g }] }, 3)
         .to({ state: [{ t: this.i }] }, 1)
-        .wait(19)
+        .wait(19),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-11, -33, 40, 43);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-11, -33, 40, 43);
   (a.Ena = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.i6();
@@ -22605,31 +22624,31 @@ var Wk = Sk;
     this.O.parent = this;
     this.O.setTransform(-1, -21);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 3)
         .to({ state: [{ t: this.i }] }, 3)
         .to({ state: [{ t: this.o }] }, 3)
         .to({ state: [{ t: this.H }] }, 3)
         .to({ state: [{ t: this.O }] }, 3)
-        .wait(3)
+        .wait(3),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-3, -23, 20, 24);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-3, -23, 20, 24);
   (a.a0 = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.m6();
     this.instance.parent = this;
     this.instance.setTransform(-12, -23);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.a0, new create.Rectangle(-12, -23, 24, 23), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.a0, new b.Rectangle(-12, -23, 24, 23), null);
   (a.q8 = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.n6();
     this.instance.parent = this;
     this.instance.setTransform(-11.5, -23);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.q8, new create.Rectangle(-11.5, -23, 23, 23), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.q8, new b.Rectangle(-11.5, -23, 23, 23), null);
   (a.XX = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.aha();
@@ -22654,7 +22673,7 @@ var Wk = Sk;
     this.$.parent = this;
     this.$.setTransform(305, -111, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 6)
         .to({ state: [{ t: this.i }] }, 3)
@@ -22669,7 +22688,7 @@ var Wk = Sk;
         .to({ state: [{ t: this.H }] }, 3)
         .to({ state: [{ t: this.O }] }, 3)
         .to({ state: [{ t: this.$ }] }, 3)
-        .wait(3)
+        .wait(3),
     );
     this.ka = new a.Mza();
     this.ka.parent = this;
@@ -22714,7 +22733,7 @@ var Wk = Sk;
     this.La.parent = this;
     this.La.setTransform(-19, -111, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.ka }] })
         .to({ state: [{ t: this.va }] }, 3)
         .to({ state: [{ t: this.wa }] }, 3)
@@ -22729,7 +22748,7 @@ var Wk = Sk;
         .to({ state: [{ t: this.Ja }] }, 3)
         .to({ state: [{ t: this.Ka }] }, 3)
         .to({ state: [{ t: this.La }] }, 3)
-        .wait(6)
+        .wait(6),
     );
     this.Ma = new a.wY();
     this.Ma.parent = this;
@@ -22738,18 +22757,18 @@ var Wk = Sk;
     this.Na.parent = this;
     this.Na.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.Ma }] })
         .to({ state: [{ t: this.Na }] }, 6)
         .to({ state: [{ t: this.Ma }] }, 18)
         .to({ state: [{ t: this.Na }] }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.Oa = new a.zY();
     this.Oa.parent = this;
     this.Oa.setTransform(37, 9, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.Oa)
+      b.Tween.get(this.Oa)
         .wait(3)
         .to({ x: 49 }, 0)
         .wait(12)
@@ -22768,14 +22787,14 @@ var Wk = Sk;
         .to({ x: 34 }, 0)
         .wait(5)
         .to({ x: 37 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.Pa = new a.AY();
     this.Pa.parent = this;
     this.Pa.setTransform(25, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.Pa).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -111, 381, 147);
+    this.timeline.addTween(b.Tween.get(this.Pa).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -111, 381, 147);
   (a.WX = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.aha();
@@ -22800,7 +22819,7 @@ var Wk = Sk;
     this.$.parent = this;
     this.$.setTransform(305, -111, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 6)
         .to({ state: [{ t: this.i }] }, 3)
@@ -22815,7 +22834,7 @@ var Wk = Sk;
         .to({ state: [{ t: this.H }] }, 3)
         .to({ state: [{ t: this.O }] }, 3)
         .to({ state: [{ t: this.$ }] }, 3)
-        .wait(3)
+        .wait(3),
     );
     this.ka = new a.Lza();
     this.ka.parent = this;
@@ -22860,7 +22879,7 @@ var Wk = Sk;
     this.La.parent = this;
     this.La.setTransform(-19, -111, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.ka }] })
         .to({ state: [{ t: this.va }] }, 3)
         .to({ state: [{ t: this.wa }] }, 3)
@@ -22875,18 +22894,18 @@ var Wk = Sk;
         .to({ state: [{ t: this.Ja }] }, 3)
         .to({ state: [{ t: this.Ka }] }, 3)
         .to({ state: [{ t: this.La }] }, 3)
-        .wait(6)
+        .wait(6),
     );
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(332.5, 16.5);
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .to({ _off: !0 }, 6)
         .wait(18)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.Ma = new a.xY();
     this.Ma.parent = this;
@@ -22895,43 +22914,43 @@ var Wk = Sk;
     this.Na.parent = this;
     this.Na.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.Ma }] })
         .to({ state: [{ t: this.Na }] }, 6)
         .to({ state: [{ t: this.Ma }] }, 18)
         .to({ state: [{ t: this.Na }] }, 6)
-        .wait(18)
+        .wait(18),
     );
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.zf.setTransform(67.5, 19.5);
     this.timeline.addTween(
-      create.Tween.get(this.zf)
+      b.Tween.get(this.zf)
         .to({ _off: !0 }, 18)
         .wait(6)
         .to({ _off: !1, x: 16.5 }, 0)
         .to({ _off: !0 }, 18)
-        .wait(6)
+        .wait(6),
     );
     this.Oa = new a.Khb();
     this.Oa.parent = this;
     this.Oa.setTransform(0, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.Oa)
+      b.Tween.get(this.Oa)
         .wait(24)
         .to({ y: 3 }, 0)
         .wait(18)
         .to({ y: 0 }, 0)
-        .wait(6)
+        .wait(6),
     );
     this.Pa = new a.Lhb();
     this.Pa.parent = this;
     this.Pa.setTransform(51, 3, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.Pa).wait(18).to({ y: 0 }, 0).wait(30)
+      b.Tween.get(this.Pa).wait(18).to({ y: 0 }, 0).wait(30),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -112, 381, 148);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -112, 381, 148);
   (a.M$a = function (d, e, f) {
     this.initialize(d, e, f, { blue: 0, red: 1, green: 2, yellow: 3, none: 4 });
     this.u = function () {
@@ -22951,7 +22970,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(5));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(5));
     this.instance = new a.uaa();
     this.instance.parent = this;
     this.instance.setTransform(-8, -20);
@@ -22964,22 +22983,22 @@ var Wk = Sk;
     this.o = new a.Jhb();
     this.o.parent = this;
     this.o.setTransform(-10, -20);
-    this.text = new create.Text('?', "10px 'PixelMplus10'", '#FFFFFF');
+    this.text = new b.Text('?', "10px 'PixelMplus10'", '#FFFFFF');
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
     this.text.parent = this;
     this.text.setTransform(1.1, -16);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
         .to({ state: [{ t: this.i }] }, 1)
         .to({ state: [{ t: this.o }] }, 1)
         .to({ state: [{ t: this.text }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -20, 18, 20);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -20, 18, 20);
   (a.zQ = function (d, e, f) {
     this.initialize(d, e, f, {
       '0star': 0,
@@ -22990,7 +23009,7 @@ var Wk = Sk;
     this.u = function () {
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(4));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(4));
     this.instance = new a.MZa();
     this.instance.parent = this;
     this.instance.setTransform(-9, -5);
@@ -23004,15 +23023,15 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(-10, -6);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
         .to({ state: [{ t: this.i }] }, 1)
         .to({ state: [{ t: this.o }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -6, 20, 6);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -6, 20, 6);
   (a.ap = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.pO();
@@ -23040,7 +23059,7 @@ var Wk = Sk;
     this.ka.parent = this;
     this.ka.setTransform(-5.5, -14);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 5)
         .to({ state: [{ t: this.i }] }, 5)
@@ -23049,27 +23068,27 @@ var Wk = Sk;
         .to({ state: [{ t: this.O }] }, 5)
         .to({ state: [{ t: this.$ }] }, 5)
         .to({ state: [{ t: this.ka }] }, 5)
-        .wait(5)
+        .wait(5),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.bQ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.eKa();
     this.instance.parent = this;
     this.timeline.addTween(
-      create.Tween.get(this.instance).to({ _off: !0 }, 15).wait(16)
+      b.Tween.get(this.instance).to({ _off: !0 }, 15).wait(16),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(0, 0, 9, 9);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(0, 0, 9, 9);
   (a.MNa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-7, -8);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(30));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -8, 14, 13);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(30));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -8, 14, 13);
   (a.jI = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.zP();
@@ -23082,7 +23101,7 @@ var Wk = Sk;
     this.i.parent = this;
     this.i.setTransform(-11, -20);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 27)
         .to({ state: [{ t: this.i }] }, 1)
@@ -23090,55 +23109,55 @@ var Wk = Sk;
         .to({ state: [{ t: this.g }] }, 2)
         .to({ state: [{ t: this.i }] }, 2)
         .to({ state: [{ t: this.instance }] }, 4)
-        .wait(23)
+        .wait(23),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-11, -20, 18, 22);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-11, -20, 18, 22);
   (a.Xj = function (d, e, f) {
     this.initialize(d, e, f, {});
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics.f('#FF0000').s().p('AwjH+IAAv7MAhHAAAIAAP7g');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Xj, new create.Rectangle(-106, -51, 212, 102), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Xj, new b.Rectangle(-106, -51, 212, 102), null);
   (a.$Z = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.qHa();
     this.instance.parent = this;
     this.instance.setTransform(0, -4);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.$Z, new create.Rectangle(0, -4, 133, 8), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.$Z, new b.Rectangle(0, -4, 133, 8), null);
   (a.xM = function (d, e, f) {
     this.initialize(d, e, f, {});
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('#FF0000').s().p('AwjH+IAAv7MAhHAAAIAAP7g');
-    this.timeline.addTween(create.Tween.get(this.zf).wait(1));
-  }).prototype = k(a.xM, new create.Rectangle(-106, -51, 212, 102), null);
+    this.timeline.addTween(b.Tween.get(this.zf).wait(1));
+  }).prototype = k(a.xM, new b.Rectangle(-106, -51, 212, 102), null);
   (a.L0 = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.RN();
     this.instance.parent = this;
     this.instance.setTransform(-1.5, -2.5);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.L0, new create.Rectangle(-1.5, -2.5, 3, 5), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.L0, new b.Rectangle(-1.5, -2.5, 3, 5), null);
   (a.Map = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.Lf = new a.MNa();
     this.Lf.name = 'player';
     this.Lf.parent = this;
     this.Lf.setTransform(59, 70);
-    this.timeline.addTween(create.Tween.get(this.Lf).wait(1));
+    this.timeline.addTween(b.Tween.get(this.Lf).wait(1));
     this.instance = new a.J9a();
     this.instance.parent = this;
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-  }).prototype = k(a.Map, new create.Rectangle(0, 0, 120, 96), null);
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+  }).prototype = k(a.Map, new b.Rectangle(0, 0, 120, 96), null);
   (a.OH = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'start' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
-    this.label = new create.Text('OKAY', "20px 'PixelMplus10'", '#AF824A');
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
+    this.label = new b.Text('OKAY', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -23146,45 +23165,45 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-2, -22.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-189, -20, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.ejb();
     this.g.parent = this;
     this.g.setTransform(-141, -32, 3, 3);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-0.25, 0, 1.1284, 0.49, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-189, -32, 324, 63);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-189, -32, 324, 63);
   (a.Uta = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutArcheryMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Action Button\nto Shoot',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -23192,21 +23211,17 @@ var Wk = Sk;
     this.Jd.lineWidth = 242;
     this.Jd.parent = this;
     this.Jd.setTransform(291, 51);
-    this.Id = new create.Text(
-      'Joystick\nto Move',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.Id = new b.Text('Joystick\nto Move', "30px 'PixelMplus10'", '#EDE4B5');
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
     this.Id.lineHeight = 36;
     this.Id.lineWidth = 244;
     this.Id.parent = this;
     this.Id.setTransform(1, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Hit targets to outscore the champion before time runs out',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -23214,14 +23229,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Archery', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Archery', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -23229,7 +23244,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -23239,39 +23254,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.XX = new a.XX();
     this.XX.name = 'archerySpritesMobile';
     this.XX.parent = this;
     this.XX.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.XX).wait(1));
+    this.timeline.addTween(b.Tween.get(this.XX).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Uta, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Uta, new b.Rectangle(-480, -270, 960, 540), null);
   (a.Tta = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutArcheryDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Spacebar\nto Shoot',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -23279,10 +23294,10 @@ var Wk = Sk;
     this.Jd.lineWidth = 242;
     this.Jd.parent = this;
     this.Jd.setTransform(291, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Left and Right\nto Move',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -23290,10 +23305,10 @@ var Wk = Sk;
     this.Id.lineWidth = 244;
     this.Id.parent = this;
     this.Id.setTransform(1, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Hit targets to outscore the champion before time runs out',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -23301,14 +23316,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Archery', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Archery', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -23316,7 +23331,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -23326,34 +23341,34 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.WX = new a.WX();
     this.WX.name = 'archerySpritesDesktop';
     this.WX.parent = this;
     this.WX.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.WX).wait(1));
+    this.timeline.addTween(b.Tween.get(this.WX).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Tta, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Tta, new b.Rectangle(-480, -270, 960, 540), null);
   (a.eZ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.P$();
     this.instance.parent = this;
     this.instance.setTransform(325, -68, 3, 3, 0, 0, 0, 0, -15.5);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(48));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(48));
     this.g = new a.N$();
     this.g.parent = this;
     this.g.setTransform(40, -67, 3, 3, 0, 0, 0, 0, -14);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
     this.i = new a.wY();
     this.i.parent = this;
     this.i.setTransform(316, 3, 2.9999, 2.9999);
@@ -23361,18 +23376,18 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 6)
         .to({ state: [{ t: this.i }] }, 18)
         .to({ state: [{ t: this.o }] }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.H = new a.zY();
     this.H.parent = this;
     this.H.setTransform(37, 9, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.H)
+      b.Tween.get(this.H)
         .wait(3)
         .to({ x: 49 }, 0)
         .wait(12)
@@ -23391,34 +23406,34 @@ var Wk = Sk;
         .to({ x: 34 }, 0)
         .wait(5)
         .to({ x: 37 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.O = new a.AY();
     this.O.parent = this;
     this.O.setTransform(25, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -114.5, 389, 150.5);
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -114.5, 389, 150.5);
   (a.dZ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.P$();
     this.instance.parent = this;
     this.instance.setTransform(325, -68, 3, 3, 0, 0, 0, 0, -15.5);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(48));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(48));
     this.g = new a.N$();
     this.g.parent = this;
     this.g.setTransform(40, -67, 3, 3, 0, 0, 0, 0, -14);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(332.5, 16.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .wait(24)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.i = new a.uY();
     this.i.parent = this;
@@ -23427,44 +23442,44 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 3, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 24)
         .to({ state: [{ t: this.i }] }, 6)
-        .wait(18)
+        .wait(18),
     );
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.zf.setTransform(-34.5, 19.5);
-    this.timeline.addTween(create.Tween.get(this.zf).wait(48));
+    this.timeline.addTween(b.Tween.get(this.zf).wait(48));
     this.H = new a.DY();
     this.H.parent = this;
     this.H.setTransform(-51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.H).wait(48));
+    this.timeline.addTween(b.Tween.get(this.H).wait(48));
     this.O = new a.yY();
     this.O.parent = this;
     this.O.setTransform(0, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
     this.$ = new a.BY();
     this.$.parent = this;
     this.$.setTransform(51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.$).wait(48));
+    this.timeline.addTween(b.Tween.get(this.$).wait(48));
     this.ka = new a.CY();
     this.ka.parent = this;
     this.ka.setTransform(102, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.ka).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-51, -114.5, 421, 150.5);
+    this.timeline.addTween(b.Tween.get(this.ka).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-51, -114.5, 421, 150.5);
   (a.bZ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.t$();
     this.instance.parent = this;
     this.instance.setTransform(332.5, -48, 3, 3, 0, 0, 0, 0, -13);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(48));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(48));
     this.g = new a.q8();
     this.g.parent = this;
     this.g.setTransform(33, -57, 3, 3, 0, 0, 0, 0, -11.5);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
     this.i = new a.wY();
     this.i.parent = this;
     this.i.setTransform(316, 3, 2.9999, 2.9999);
@@ -23472,18 +23487,18 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 6)
         .to({ state: [{ t: this.i }] }, 18)
         .to({ state: [{ t: this.o }] }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.H = new a.zY();
     this.H.parent = this;
     this.H.setTransform(37, 9, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.H)
+      b.Tween.get(this.H)
         .wait(3)
         .to({ x: 49 }, 0)
         .wait(12)
@@ -23502,34 +23517,34 @@ var Wk = Sk;
         .to({ x: 34 }, 0)
         .wait(5)
         .to({ x: 37 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.O = new a.AY();
     this.O.parent = this;
     this.O.setTransform(25, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -114, 462.5, 150);
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -114, 462.5, 150);
   (a.aZ = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.t$();
     this.instance.parent = this;
     this.instance.setTransform(332.5, -48, 3, 3, 0, 0, 0, 0, -13);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(48));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(48));
     this.g = new a.q8();
     this.g.parent = this;
     this.g.setTransform(33, -57, 3, 3, 0, 0, 0, 0, -11.5);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(332.5, 16.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .wait(24)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.i = new a.uY();
     this.i.parent = this;
@@ -23538,44 +23553,44 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 3, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 24)
         .to({ state: [{ t: this.i }] }, 6)
-        .wait(18)
+        .wait(18),
     );
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.zf.setTransform(-34.5, 19.5);
-    this.timeline.addTween(create.Tween.get(this.zf).wait(48));
+    this.timeline.addTween(b.Tween.get(this.zf).wait(48));
     this.H = new a.DY();
     this.H.parent = this;
     this.H.setTransform(-51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.H).wait(48));
+    this.timeline.addTween(b.Tween.get(this.H).wait(48));
     this.O = new a.yY();
     this.O.parent = this;
     this.O.setTransform(0, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
     this.$ = new a.BY();
     this.$.parent = this;
     this.$.setTransform(51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.$).wait(48));
+    this.timeline.addTween(b.Tween.get(this.$).wait(48));
     this.ka = new a.CY();
     this.ka.parent = this;
     this.ka.setTransform(102, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.ka).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-51, -114, 494.5, 150);
+    this.timeline.addTween(b.Tween.get(this.ka).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-51, -114, 494.5, 150);
   (a.VY = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.wpa();
     this.instance.parent = this;
     this.instance.setTransform(312, -76, 3, 3, 0, 0, 0, 0, -14.5);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(48));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(48));
     this.g = new a.Cpa();
     this.g.parent = this;
     this.g.setTransform(17, -65, 3, 3, 0, 0, 0, 0, -14.5);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
     this.i = new a.wY();
     this.i.parent = this;
     this.i.setTransform(316, 3, 2.9999, 2.9999);
@@ -23583,18 +23598,18 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 6)
         .to({ state: [{ t: this.i }] }, 18)
         .to({ state: [{ t: this.o }] }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.H = new a.zY();
     this.H.parent = this;
     this.H.setTransform(37, 9, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.H)
+      b.Tween.get(this.H)
         .wait(3)
         .to({ x: 49 }, 0)
         .wait(12)
@@ -23613,34 +23628,34 @@ var Wk = Sk;
         .to({ x: 34 }, 0)
         .wait(5)
         .to({ x: 37 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.O = new a.AY();
     this.O.parent = this;
     this.O.setTransform(25, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -119.5, 381, 155.5);
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -119.5, 381, 155.5);
   (a.UY = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.wpa();
     this.instance.parent = this;
     this.instance.setTransform(312, -76, 3, 3, 0, 0, 0, 0, -14.5);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(48));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(48));
     this.g = new a.Cpa();
     this.g.parent = this;
     this.g.setTransform(17, -65, 3, 3, 0, 0, 0, 0, -14.5);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(332.5, 16.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .wait(24)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.i = new a.uY();
     this.i.parent = this;
@@ -23649,46 +23664,46 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 3, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 24)
         .to({ state: [{ t: this.i }] }, 6)
-        .wait(18)
+        .wait(18),
     );
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.zf.setTransform(-34.5, 19.5);
-    this.timeline.addTween(create.Tween.get(this.zf).wait(48));
+    this.timeline.addTween(b.Tween.get(this.zf).wait(48));
     this.H = new a.DY();
     this.H.parent = this;
     this.H.setTransform(-51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.H).wait(48));
+    this.timeline.addTween(b.Tween.get(this.H).wait(48));
     this.O = new a.yY();
     this.O.parent = this;
     this.O.setTransform(0, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
     this.$ = new a.BY();
     this.$.parent = this;
     this.$.setTransform(51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.$).wait(48));
+    this.timeline.addTween(b.Tween.get(this.$).wait(48));
     this.ka = new a.CY();
     this.ka.parent = this;
     this.ka.setTransform(102, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.ka).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-51, -119.5, 413, 155.5);
+    this.timeline.addTween(b.Tween.get(this.ka).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-51, -119.5, 413, 155.5);
   (a.RY = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.a0();
     this.instance.parent = this;
     this.instance.setTransform(323, -58, 3, 3, 0, 0, 0, 0, -11.5);
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(24).to({ alpha: 0.3008 }, 0).wait(24)
+      b.Tween.get(this.instance).wait(24).to({ alpha: 0.3008 }, 0).wait(24),
     );
     this.g = new a.a0();
     this.g.parent = this;
     this.g.setTransform(35, -56, 3, 3, 0, 0, 0, 0, -11.5);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
     this.i = new a.wY();
     this.i.parent = this;
     this.i.setTransform(316, 3, 2.9999, 2.9999);
@@ -23696,18 +23711,18 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 6)
         .to({ state: [{ t: this.i }] }, 18)
         .to({ state: [{ t: this.o }] }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.H = new a.zY();
     this.H.parent = this;
     this.H.setTransform(37, 9, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.H)
+      b.Tween.get(this.H)
         .wait(3)
         .to({ x: 49 }, 0)
         .wait(12)
@@ -23726,36 +23741,36 @@ var Wk = Sk;
         .to({ x: 34 }, 0)
         .wait(5)
         .to({ x: 37 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.O = new a.AY();
     this.O.parent = this;
     this.O.setTransform(25, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -112, 381, 148);
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -112, 381, 148);
   (a.QY = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.a0();
     this.instance.parent = this;
     this.instance.setTransform(323, -58, 3, 3, 0, 0, 0, 0, -11.5);
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(24).to({ alpha: 0.3008 }, 0).wait(24)
+      b.Tween.get(this.instance).wait(24).to({ alpha: 0.3008 }, 0).wait(24),
     );
     this.g = new a.a0();
     this.g.parent = this;
     this.g.setTransform(35, -56, 3, 3, 0, 0, 0, 0, -11.5);
-    this.timeline.addTween(create.Tween.get(this.g).wait(48));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.g).wait(48));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(332.5, 16.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .wait(24)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.i = new a.uY();
     this.i.parent = this;
@@ -23764,34 +23779,34 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(316, 3, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }] })
         .to({ state: [{ t: this.o }] }, 24)
         .to({ state: [{ t: this.i }] }, 6)
-        .wait(18)
+        .wait(18),
     );
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.zf.setTransform(-34.5, 19.5);
-    this.timeline.addTween(create.Tween.get(this.zf).wait(48));
+    this.timeline.addTween(b.Tween.get(this.zf).wait(48));
     this.H = new a.DY();
     this.H.parent = this;
     this.H.setTransform(-51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.H).wait(48));
+    this.timeline.addTween(b.Tween.get(this.H).wait(48));
     this.O = new a.yY();
     this.O.parent = this;
     this.O.setTransform(0, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.O).wait(48));
+    this.timeline.addTween(b.Tween.get(this.O).wait(48));
     this.$ = new a.BY();
     this.$.parent = this;
     this.$.setTransform(51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.$).wait(48));
+    this.timeline.addTween(b.Tween.get(this.$).wait(48));
     this.ka = new a.CY();
     this.ka.parent = this;
     this.ka.setTransform(102, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.ka).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-51, -112, 413, 148);
+    this.timeline.addTween(b.Tween.get(this.ka).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-51, -112, 413, 148);
   (a.dY = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.I2();
@@ -23807,7 +23822,7 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(307, -125, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 24)
         .to({ state: [{ t: this.i }] }, 4)
@@ -23816,12 +23831,12 @@ var Wk = Sk;
         .to({ state: [{ t: this.o, p: { y: -125 } }] }, 3)
         .to({ state: [{ t: this.i }] }, 3)
         .to({ state: [{ t: this.g }] }, 4)
-        .wait(4)
+        .wait(4),
     );
     this.H = new a.Ena();
     this.H.parent = this;
     this.H.setTransform(20.5, -112, 3, 3, 0, 0, 0, 0, -33);
-    this.timeline.addTween(create.Tween.get(this.H).wait(48));
+    this.timeline.addTween(b.Tween.get(this.H).wait(48));
     this.O = new a.wY();
     this.O.parent = this;
     this.O.setTransform(316, 3, 2.9999, 2.9999);
@@ -23829,18 +23844,18 @@ var Wk = Sk;
     this.$.parent = this;
     this.$.setTransform(316, 0, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.O }] })
         .to({ state: [{ t: this.$ }] }, 6)
         .to({ state: [{ t: this.O }] }, 18)
         .to({ state: [{ t: this.$ }] }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.ka = new a.zY();
     this.ka.parent = this;
     this.ka.setTransform(37, 9, 3, 3);
     this.timeline.addTween(
-      create.Tween.get(this.ka)
+      b.Tween.get(this.ka)
         .wait(3)
         .to({ x: 49 }, 0)
         .wait(12)
@@ -23859,14 +23874,14 @@ var Wk = Sk;
         .to({ x: 34 }, 0)
         .wait(5)
         .to({ x: 37 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.va = new a.AY();
     this.va.parent = this;
     this.va.setTransform(25, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.va).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-19, -128, 383, 164);
+    this.timeline.addTween(b.Tween.get(this.va).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-19, -128, 383, 164);
   (a.cY = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.I2();
@@ -23882,7 +23897,7 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(307, -125, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 24)
         .to({ state: [{ t: this.i }] }, 4)
@@ -23891,22 +23906,22 @@ var Wk = Sk;
         .to({ state: [{ t: this.o, p: { y: -125 } }] }, 3)
         .to({ state: [{ t: this.i }] }, 3)
         .to({ state: [{ t: this.g }] }, 4)
-        .wait(4)
+        .wait(4),
     );
     this.H = new a.Ena();
     this.H.parent = this;
     this.H.setTransform(20.5, -112, 3, 3, 0, 0, 0, 0, -33);
-    this.timeline.addTween(create.Tween.get(this.H).wait(48));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.H).wait(48));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.shape.setTransform(332.5, 16.5);
     this.shape._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.shape)
+      b.Tween.get(this.shape)
         .wait(24)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 6)
-        .wait(18)
+        .wait(18),
     );
     this.O = new a.uY();
     this.O.parent = this;
@@ -23915,412 +23930,412 @@ var Wk = Sk;
     this.$.parent = this;
     this.$.setTransform(316, 3, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.O }] })
         .to({ state: [{ t: this.$ }] }, 24)
         .to({ state: [{ t: this.O }] }, 6)
-        .wait(18)
+        .wait(18),
     );
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(29,9,0,0.247)').s().p('AikClIAAlJIFJAAIAAFJg');
     this.zf.setTransform(-34.5, 19.5);
-    this.timeline.addTween(create.Tween.get(this.zf).wait(48));
+    this.timeline.addTween(b.Tween.get(this.zf).wait(48));
     this.ka = new a.DY();
     this.ka.parent = this;
     this.ka.setTransform(-51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.ka).wait(48));
+    this.timeline.addTween(b.Tween.get(this.ka).wait(48));
     this.va = new a.yY();
     this.va.parent = this;
     this.va.setTransform(0, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.va).wait(48));
+    this.timeline.addTween(b.Tween.get(this.va).wait(48));
     this.wa = new a.BY();
     this.wa.parent = this;
     this.wa.setTransform(51, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.wa).wait(48));
+    this.timeline.addTween(b.Tween.get(this.wa).wait(48));
     this.ya = new a.CY();
     this.ya.parent = this;
     this.ya.setTransform(102, 0, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.ya).wait(48));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-51, -128, 415, 164);
+    this.timeline.addTween(b.Tween.get(this.ya).wait(48));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-51, -128, 415, 164);
   (a.b$a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'swim' }, keyboardNav: { order: 3 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(75, 74);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(34, 10.5, 1, 1, 0, 0, 0, 0, -4.5);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -8);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -7 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -7);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -6 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -6 }, 0).wait(1),
     );
     this.o = new a.i$a();
     this.o.parent = this;
     this.o.setTransform(-11, -6);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -5 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -5 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, 2.9, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-13, -8, 150, 90);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-13, -8, 150, 90);
   (a.M7a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'skate' }, keyboardNav: { order: 4 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(75, 46);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(48, 12.5, 1, 1, 0, 0, 0, 0, -4.5);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -10);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -9 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -9);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1),
     );
     this.o = new a.X7a();
     this.o.parent = this;
     this.o.setTransform(-11, -8);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, 0.9, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-13, -10, 150, 64);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-13, -10, 150, 64);
   (a.r6a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'rugby' }, keyboardNav: { order: 7 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(-79, 45);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(-52.1, -5.1, 1, 1, 0, 0, 0, -0.1, -0.1);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -11);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -10 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -10);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -9 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -9 }, 0).wait(1),
     );
     this.o = new a.E6a();
     this.o.parent = this;
     this.o.setTransform(-11, -9);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -8 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -8 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, -0.1, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-141, -11, 151, 64);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-141, -11, 151, 64);
   (a.Y0a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'pingpong' }, keyboardNav: { order: 6 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(-79, 72);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(-56.5, 4, 1, 1, 0, 0, 0, 4.5, 5);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -10);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -9 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -9);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1),
     );
     this.o = new a.t1a();
     this.o.parent = this;
     this.o.setTransform(-11, -8);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, 0.9, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-141, -10, 151, 90);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-141, -10, 151, 90);
   (a.jUa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'marathon' }, keyboardNav: { order: 8 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(-79, 18);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(-61.5, -7.5, 1, 1, 0, 0, 0, 4.5, 4.5);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -12);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -11 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -11);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -10 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -10 }, 0).wait(1),
     );
     this.o = new a.oUa();
     this.o.parent = this;
     this.o.setTransform(-11, -10);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -9 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -9 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, -1.1, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-141, -12, 151, 38);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-141, -12, 151, 38);
   (a.HFa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'climbing' }, keyboardNav: { order: 5 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(-79, 98);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(-84, 13.5, 1, 1, 0, 0, 0, 0, -4.5);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -10);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -9 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -9);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1),
     );
     this.o = new a.DFa();
     this.o.parent = this;
     this.o.setTransform(-11, -8);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, 0.9, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-141, -10, 151, 116);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-141, -10, 151, 116);
   (a.Xwa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'archery' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(75, 98);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.bQ();
     this.instance.parent = this;
     this.instance.setTransform(30, 0.5, 1, 1, 0, 0, 0, 0, -4.5);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.xQ();
     this.g.parent = this;
     this.g.setTransform(-13, -10);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .wait(1)
         .to({ y: -9 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.FQ();
     this.i.parent = this;
     this.i.setTransform(-12, -9);
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1)
+      b.Tween.get(this.i).wait(2).to({ y: -8 }, 0).wait(1),
     );
     this.o = new a.cxa();
     this.o.parent = this;
     this.o.setTransform(-11, -8);
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1)
+      b.Tween.get(this.o).wait(2).to({ y: -7 }, 0).wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-1.95, 0.9, 0.104, 0.2155, 0, 0, 0, 0.5, -0.5);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-13, -10, 150, 116);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-13, -10, 150, 116);
   (a.k$a = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24340,7 +24355,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24348,13 +24363,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.a8a = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24374,7 +24389,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24382,13 +24397,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.J6a = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24408,7 +24423,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24416,13 +24431,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.E1a = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24442,7 +24457,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24450,13 +24465,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.sUa = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24476,7 +24491,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24484,13 +24499,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.FFa = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24510,7 +24525,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24518,13 +24533,13 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.ixa = function (d, e, f) {
     this.initialize(d, e, f, { noScroll: 0, scroll: 1 });
     this.u = function () {
@@ -24544,7 +24559,7 @@ var Wk = Sk;
       };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(2));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(2));
     this.instance = new a.iP();
     this.instance.parent = this;
     this.instance.setTransform(-7, -14);
@@ -24552,20 +24567,20 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(0, -7, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-7, -14, 14, 14);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-7, -14, 14, 14);
   (a.b7a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'srp' }, keyboardNav: { order: 6 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Rib();
     this.instance.parent = this;
     this.instance.setTransform(-10, -10);
@@ -24573,34 +24588,34 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-11, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(2.1, 1.9, 0.113, 0.2353, 0, 0, 0, 0.9, -0.4);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-11, -11, 26, 27);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-11, -11, 26, 27);
   (a.kra = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'share' }, keyboardNav: { order: 13 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(-50, -29);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.mra();
     this.instance.parent = this;
@@ -24609,34 +24624,34 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-13, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, 1, 0.1132, 0.2352, 0, 0, 0, 0.5, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-112, -37, 125, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-112, -37, 125, 52);
   (a.hra = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'settings' }, keyboardNav: { order: 10 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(50, -29);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.j7a();
     this.instance.parent = this;
@@ -24645,34 +24660,34 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-13, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, 1, 0.1132, 0.2352, 0, 0, 0, 0.5, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-13, -37, 125, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-13, -37, 125, 52);
   (a.Ska = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'leader' }, keyboardNav: { order: 12 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(-17, -29);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.NLa();
     this.instance.parent = this;
@@ -24681,34 +24696,34 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-13, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, 1, 0.1132, 0.2352, 0, 0, 0, 0.5, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-79, -37, 124, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-79, -37, 124, 52);
   (a.via = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'controls' }, keyboardNav: { order: 11 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.label = new a.BI();
     this.label.name = 'label';
     this.label.parent = this;
     this.label.setTransform(16, -29);
     this.label.visible = !1;
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ visible: !0 }, 0).wait(2),
     );
     this.instance = new a.DGa();
     this.instance.parent = this;
@@ -24717,27 +24732,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-13, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, 0.95, 0.1132, 0.2352, 0, 0, 0, 0.5, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-46, -37, 124, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-46, -37, 124, 52);
   (a.UN = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'close' }, keyboardNav: { order: 1 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.qw();
     this.instance.parent = this;
     this.instance.setTransform(-11, -12);
@@ -24745,27 +24760,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-11, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, -1, 0.1029, 0.2161, 0, 0, 0, 1, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-11, -12, 22, 24);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-11, -12, 22, 24);
   (a.Y5 = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'back' }, keyboardNav: { order: 1 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.back();
     this.instance.parent = this;
     this.instance.setTransform(-11, -12);
@@ -24773,27 +24788,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-11, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, -1, 0.1029, 0.2161, 0, 0, 0, 1, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-11, -12, 22, 24);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-11, -12, 22, 24);
   (a.Ddb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'twitter' }, keyboardNav: { order: 4 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.sjb();
     this.instance.parent = this;
     this.instance.setTransform(-9, -10);
@@ -24801,27 +24816,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-10, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(3.1, 1.95, 0.113, 0.2351, 0, 0, 0, 0.9, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -11, 26, 27);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -11, 26, 27);
   (a.gUa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'mail' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.chb();
     this.instance.parent = this;
     this.instance.setTransform(-9, -10);
@@ -24829,27 +24844,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-10, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(3.1, 1.95, 0.113, 0.2351, 0, 0, 0, 0.9, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -11, 26, 27);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -11, 26, 27);
   (a.XIa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'facebook' }, keyboardNav: { order: 3 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.ihb();
     this.instance.parent = this;
     this.instance.setTransform(-9, -10);
@@ -24857,27 +24872,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-10, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(3.1, 1.95, 0.113, 0.2351, 0, 0, 0, 0.9, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -11, 26, 27);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -11, 26, 27);
   (a.JGa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'copy' }, keyboardNav: { order: 5 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Pgb();
     this.instance.parent = this;
     this.instance.setTransform(-9, -10);
@@ -24885,27 +24900,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-10, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -11 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(3.1, 1.95, 0.113, 0.2351, 0, 0, 0, 0.9, -0.2);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-10, -11, 26, 27);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-10, -11, 26, 27);
   (a.jGa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'closeShare' }, keyboardNav: { order: 1 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.qw();
     this.instance.parent = this;
     this.instance.setTransform(-11, -12);
@@ -24913,27 +24928,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-11, -12);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -12 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -10 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.05, -1, 0.1029, 0.2161, 0, 0, 0, 1, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-11, -12, 22, 24);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-11, -12, 22, 24);
   (a.k7a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'share' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.mra();
     this.instance.parent = this;
     this.instance.setTransform(-36, -36, 3, 3);
@@ -24941,27 +24956,27 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-39, -39, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -39 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -36 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.1, -0.05, 0.3396, 0.7057, 0, 0, 0, 0.3, -0.1);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-39, -39, 78, 81);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-39, -39, 78, 81);
   (a.$5a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'replay' }, keyboardNav: { order: 1 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Pib();
     this.instance.parent = this;
     this.instance.setTransform(-36, -36, 3, 3);
@@ -24969,28 +24984,26 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-39, -39, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -39 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -36 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.1, -0.05, 0.3396, 0.7057, 0, 0, 0, 0.3, -0.1);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-39, -39, 78, 81);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-39, -39, 78, 81);
   (a.j5a = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.uhb = function () {
       this.stop();
     };
-    this.timeline.addTween(
-      create.Tween.get(this).wait(33).call(this.uhb).wait(1)
-    );
+    this.timeline.addTween(b.Tween.get(this).wait(33).call(this.uhb).wait(1));
     this.instance = new a.f1a();
     this.instance.parent = this;
     this.instance.setTransform(108, -16);
@@ -25002,7 +25015,7 @@ var Wk = Sk;
     this.i.parent = this;
     this.i.setTransform(16, -15);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [] })
         .to({ state: [{ t: this.instance }] }, 24)
         .to({ state: [{ t: this.instance }] }, 1)
@@ -25011,10 +25024,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.i, p: { x: 16, y: -15 } }] }, 2)
         .to({ state: [{ t: this.instance }] }, 2)
         .to({ state: [{ t: this.i, p: { x: 21, y: -16 } }] }, 2)
-        .wait(1)
+        .wait(1),
     );
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(24)
         .to({ _off: !1 }, 0)
         .wait(1)
@@ -25025,7 +25038,7 @@ var Wk = Sk;
         .wait(4)
         .to({ _off: !1, x: 19, y: -14 }, 0)
         .to({ _off: !0 }, 2)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.Tua();
     this.o.parent = this;
@@ -25038,7 +25051,7 @@ var Wk = Sk;
     this.O.parent = this;
     this.O.setTransform(-19, -16);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [] })
         .to({ state: [{ t: this.o }] }, 18)
         .to({ state: [{ t: this.o }] }, 1)
@@ -25051,10 +25064,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.O, p: { x: -17, y: -15 } }] }, 2)
         .to({ state: [{ t: this.o }] }, 1)
         .to({ state: [{ t: this.O, p: { x: -15, y: -16 } }] }, 2)
-        .wait(2)
+        .wait(2),
     );
     this.timeline.addTween(
-      create.Tween.get(this.o)
+      b.Tween.get(this.o)
         .wait(18)
         .to({ _off: !1 }, 0)
         .wait(1)
@@ -25068,7 +25081,7 @@ var Wk = Sk;
         .wait(5)
         .to({ _off: !1, y: -14 }, 0)
         .to({ _off: !0 }, 2)
-        .wait(2)
+        .wait(2),
     );
     this.$ = new a.t7();
     this.$.parent = this;
@@ -25081,7 +25094,7 @@ var Wk = Sk;
     this.va.parent = this;
     this.va.setTransform(-51, -16);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [] })
         .to({ state: [{ t: this.$ }] }, 11)
         .to({ state: [{ t: this.$ }] }, 1)
@@ -25096,10 +25109,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.ka, p: { x: -51 } }] }, 3)
         .to({ state: [{ t: this.$ }] }, 2)
         .to({ state: [{ t: this.va }] }, 2)
-        .wait(3)
+        .wait(3),
     );
     this.timeline.addTween(
-      create.Tween.get(this.$)
+      b.Tween.get(this.$)
         .wait(11)
         .to({ _off: !1 }, 0)
         .wait(1)
@@ -25118,18 +25131,18 @@ var Wk = Sk;
         .wait(5)
         .to({ _off: !1, x: -51, y: -14 }, 0)
         .to({ _off: !0 }, 2)
-        .wait(3)
+        .wait(3),
     );
     this.wa = new a.$Z();
     this.wa.parent = this;
     this.wa.setTransform(-203.5, 0, 1, 1, 0, 0, 0, 66.5, 0);
     this.wa._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.wa)
+      b.Tween.get(this.wa)
         .wait(3)
         .to({ _off: !1 }, 0)
-        .to({ x: -9.35 }, 8, create.Ease.backOut)
-        .wait(23)
+        .to({ x: -9.35 }, 8, b.Ease.backOut)
+        .wait(23),
     );
     this.ya = new a.vI();
     this.ya.parent = this;
@@ -25141,20 +25154,18 @@ var Wk = Sk;
     this.Ba.parent = this;
     this.Ba.setTransform(-46, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.Ba }, { t: this.Aa }, { t: this.ya }] })
-        .wait(34)
+        .wait(34),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-270, -22, 441, 43);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-270, -22, 441, 43);
   (a.i5a = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.phb = function () {
       this.stop();
     };
-    this.timeline.addTween(
-      create.Tween.get(this).wait(25).call(this.phb).wait(1)
-    );
+    this.timeline.addTween(b.Tween.get(this).wait(25).call(this.phb).wait(1));
     this.instance = new a.Tua();
     this.instance.parent = this;
     this.instance.setTransform(136, -15);
@@ -25166,7 +25177,7 @@ var Wk = Sk;
     this.i.parent = this;
     this.i.setTransform(-19, -16);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [] })
         .to({ state: [{ t: this.instance }] }, 17)
         .to({ state: [{ t: this.instance }] }, 1)
@@ -25175,10 +25186,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.i, p: { x: -19 } }] }, 2)
         .to({ state: [{ t: this.instance }] }, 1)
         .to({ state: [{ t: this.i, p: { x: -15 } }] }, 2)
-        .wait(1)
+        .wait(1),
     );
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(17)
         .to({ _off: !1 }, 0)
         .wait(1)
@@ -25189,7 +25200,7 @@ var Wk = Sk;
         .wait(3)
         .to({ _off: !1, x: -17 }, 0)
         .to({ _off: !0 }, 2)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.t7();
     this.o.parent = this;
@@ -25202,7 +25213,7 @@ var Wk = Sk;
     this.O.parent = this;
     this.O.setTransform(-51, -16);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [] })
         .to({ state: [{ t: this.o }] }, 10)
         .to({ state: [{ t: this.o }] }, 1)
@@ -25214,10 +25225,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.H }] }, 2)
         .to({ state: [{ t: this.o }] }, 2)
         .to({ state: [{ t: this.O }] }, 2)
-        .wait(2)
+        .wait(2),
     );
     this.timeline.addTween(
-      create.Tween.get(this.o)
+      b.Tween.get(this.o)
         .wait(10)
         .to({ _off: !1 }, 0)
         .wait(1)
@@ -25233,18 +25244,18 @@ var Wk = Sk;
         .wait(4)
         .to({ _off: !1, x: -53 }, 0)
         .to({ _off: !0 }, 2)
-        .wait(2)
+        .wait(2),
     );
     this.$ = new a.$Z();
     this.$.parent = this;
     this.$.setTransform(-210.5, 0, 1, 1, 0, 0, 0, 66.5, 0);
     this.$._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.$)
+      b.Tween.get(this.$)
         .wait(3)
         .to({ _off: !1 }, 0)
-        .to({ x: -9.35 }, 7, create.Ease.backOut)
-        .wait(16)
+        .to({ x: -9.35 }, 7, b.Ease.backOut)
+        .wait(16),
     );
     this.ka = new a.vI();
     this.ka.parent = this;
@@ -25256,20 +25267,18 @@ var Wk = Sk;
     this.wa.parent = this;
     this.wa.setTransform(-46, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.wa }, { t: this.va }, { t: this.ka }] })
-        .wait(26)
+        .wait(26),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-277, -22, 448, 43);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-277, -22, 448, 43);
   (a.h5a = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.nhb = function () {
       this.stop();
     };
-    this.timeline.addTween(
-      create.Tween.get(this).wait(19).call(this.nhb).wait(1)
-    );
+    this.timeline.addTween(b.Tween.get(this).wait(19).call(this.nhb).wait(1));
     this.instance = new a.t7();
     this.instance.parent = this;
     this.instance.setTransform(136, -15);
@@ -25281,7 +25290,7 @@ var Wk = Sk;
     this.i.parent = this;
     this.i.setTransform(-51, -16);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [] })
         .to({ state: [{ t: this.instance }] }, 11)
         .to({ state: [{ t: this.instance }] }, 1)
@@ -25290,10 +25299,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.g }] }, 1)
         .to({ state: [{ t: this.instance }] }, 2)
         .to({ state: [{ t: this.i }] }, 2)
-        .wait(1)
+        .wait(1),
     );
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(11)
         .to({ _off: !1 }, 0)
         .wait(1)
@@ -25306,18 +25315,18 @@ var Wk = Sk;
         .wait(2)
         .to({ _off: !1, x: -51 }, 0)
         .to({ _off: !0 }, 2)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.$Z();
     this.o.parent = this;
     this.o.setTransform(-170.5, 0, 1, 1, 0, 0, 0, 66.5, 0);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o)
+      b.Tween.get(this.o)
         .wait(3)
         .to({ _off: !1 }, 0)
-        .to({ x: -9.35 }, 8, create.Ease.backOut)
-        .wait(9)
+        .to({ x: -9.35 }, 8, b.Ease.backOut)
+        .wait(9),
     );
     this.H = new a.vI();
     this.H.parent = this;
@@ -25329,30 +25338,28 @@ var Wk = Sk;
     this.$.parent = this;
     this.$.setTransform(-46, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.$ }, { t: this.O }, { t: this.H }] })
-        .wait(20)
+        .wait(20),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-237, -22, 407, 43);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-237, -22, 407, 43);
   (a.g5a = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.lhb = function () {
       this.stop();
     };
-    this.timeline.addTween(
-      create.Tween.get(this).wait(11).call(this.lhb).wait(1)
-    );
+    this.timeline.addTween(b.Tween.get(this).wait(11).call(this.lhb).wait(1));
     this.instance = new a.$Z();
     this.instance.parent = this;
     this.instance.setTransform(-168.5, 0, 1, 1, 0, 0, 0, 66.5, 0);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(3)
         .to({ _off: !1 }, 0)
-        .to({ x: -9.35 }, 6, create.Ease.backOut)
-        .wait(3)
+        .to({ x: -9.35 }, 6, b.Ease.backOut)
+        .wait(3),
     );
     this.g = new a.vI();
     this.g.parent = this;
@@ -25364,19 +25371,19 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(-46, -11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.o }, { t: this.i }, { t: this.g }] })
-        .wait(12)
+        .wait(12),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-235, -11, 306.3, 20);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-235, -11, 306.3, 20);
   (a.q0a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'overworld' }, keyboardNav: { order: 3 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.ghb();
     this.instance.parent = this;
     this.instance.setTransform(-36, -36, 3, 3);
@@ -25384,35 +25391,35 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-39, -39, 3, 3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.instance }] })
         .to({ state: [{ t: this.g, p: { y: -39 } }] }, 1)
         .to({ state: [{ t: this.g, p: { y: -36 } }] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(0.1, -0.05, 0.3396, 0.7057, 0, 0, 0, 0.3, -0.1);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-39, -39, 78, 81);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-39, -39, 78, 81);
   (a.Wua = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'yes' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-257, -17, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.label = new create.Text('YES', "20px 'PixelMplus10'", '#AF824A');
+    this.label = new b.Text('YES', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -25420,31 +25427,31 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-0.05, -19.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-2.85, 0, 1.1284, 0.49, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-257, -25, 472, 54);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-257, -25, 472, 54);
   (a.b6a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'resume' }, keyboardNav: { order: 1 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-257, -19, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.label = new create.Text('CONTINUE', "20px 'PixelMplus10'", '#AF824A');
+    this.label = new b.Text('CONTINUE', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -25452,31 +25459,31 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-0.05, -21.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-2.85, 0, 1.1284, 0.49, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-257, -25, 472, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-257, -25, 472, 52);
   (a.a6a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'restart' }, keyboardNav: { order: 3 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-257, -19, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.label = new create.Text('RESTART', "20px 'PixelMplus10'", '#AF824A');
+    this.label = new b.Text('RESTART', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -25484,31 +25491,31 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-0.05, -21.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-3.35, 0, 1.1332, 0.4912, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-257, -25, 472, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-257, -25, 472, 52);
   (a.D4a = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'quit' }, keyboardNav: { order: 4 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-257, -19, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.label = new create.Text('QUIT', "20px 'PixelMplus10'", '#AF824A');
+    this.label = new b.Text('QUIT', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -25516,31 +25523,31 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-0.05, -21.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-3.35, 0, 1.1329, 0.4912, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-257, -25, 472, 52);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-257, -25, 472, 52);
   (a.toa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'no' }, keyboardNav: { order: 1 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-257, -17, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.label = new create.Text('NO', "20px 'PixelMplus10'", '#AF824A');
+    this.label = new b.Text('NO', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -25548,26 +25555,26 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-0.05, -19.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-2.85, 0, 1.1284, 0.49, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-257, -25, 472, 54);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-257, -25, 472, 54);
   (a.soa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'newgame' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
-    this.title = new create.Text(
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
+    this.title = new b.Text(
       ' Start a new game?',
       "60px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.title.name = 'title';
     this.title.textAlign = 'center';
@@ -25575,11 +25582,11 @@ var Wk = Sk;
     this.title.lineWidth = 924;
     this.title.parent = this;
     this.title.setTransform(0, -189);
-    this.timeline.addTween(create.Tween.get(this.title).wait(1));
-    this.prompt = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.title).wait(1));
+    this.prompt = new b.Text(
       'This will erase your progress permanetly and start you over from the beginning.',
       "40px 'PixelMplus10'",
-      '#AF824A'
+      '#AF824A',
     );
     this.prompt.name = 'prompt';
     this.prompt.textAlign = 'center';
@@ -25596,36 +25603,32 @@ var Wk = Sk;
     this.B5.parent = this;
     this.B5.setTransform(0.1, 177.4, 1, 1, 0, 0, 0, 0.1, 0.4);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.B5 }, { t: this.F4 }, { t: this.prompt }] })
-        .wait(1)
+        .wait(1),
     );
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.soa, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.soa, new b.Rectangle(-480, -270, 960, 540), null);
   (a.mKa = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'how' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-257, -17, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.label = new create.Text(
-      'HOW TO PLAY',
-      "20px 'PixelMplus10'",
-      '#AF824A'
-    );
+    this.label = new b.Text('HOW TO PLAY', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -25633,93 +25636,89 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-0.05, -19.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.label).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-2.85, 0, 1.1284, 0.49, 0, 0, 0, -0.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-257, -25, 472, 54);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-257, -25, 472, 54);
   (a.Uka = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'leaderboard' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.back = new a.Y5();
     this.back.name = 'back';
     this.back.parent = this;
     this.back.setTransform(-148, -77.5, 1, 1, 0, 0, 0, 0, -0.5);
-    this.timeline.addTween(create.Tween.get(this.back).wait(1));
-    this.title = new create.Text(
-      'Leaderboard',
-      "20px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.timeline.addTween(b.Tween.get(this.back).wait(1));
+    this.title = new b.Text('Leaderboard', "20px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 24;
     this.title.lineWidth = 282;
     this.title.parent = this;
     this.title.setTransform(0, -75);
-    this.timeline.addTween(create.Tween.get(this.title).wait(1));
-    this.TW = new create.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
+    this.timeline.addTween(b.Tween.get(this.title).wait(1));
+    this.TW = new b.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
     this.TW.name = 'teamScore3';
     this.TW.textAlign = 'right';
     this.TW.lineHeight = 18;
     this.TW.lineWidth = 126;
     this.TW.parent = this;
     this.TW.setTransform(139.35, 46);
-    this.SW = new create.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
+    this.SW = new b.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
     this.SW.name = 'teamScore2';
     this.SW.textAlign = 'right';
     this.SW.lineHeight = 18;
     this.SW.lineWidth = 126;
     this.SW.parent = this;
     this.SW.setTransform(139.35, 18);
-    this.RW = new create.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
+    this.RW = new b.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
     this.RW.name = 'teamScore1';
     this.RW.textAlign = 'right';
     this.RW.lineHeight = 18;
     this.RW.lineWidth = 126;
     this.RW.parent = this;
     this.RW.setTransform(139.35, -10);
-    this.QW = new create.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
+    this.QW = new b.Text('***', "16px 'PixelMplus10'", '#FFFFFF');
     this.QW.name = 'teamScore0';
     this.QW.textAlign = 'right';
     this.QW.lineHeight = 18;
     this.QW.lineWidth = 126;
     this.QW.parent = this;
     this.QW.setTransform(139, -38);
-    this.lZ = new create.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
+    this.lZ = new b.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
     this.lZ.name = 'teamName3';
     this.lZ.lineHeight = 18;
     this.lZ.lineWidth = 126;
     this.lZ.parent = this;
     this.lZ.setTransform(-115.85, 46);
-    this.kZ = new create.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
+    this.kZ = new b.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
     this.kZ.name = 'teamName2';
     this.kZ.lineHeight = 18;
     this.kZ.lineWidth = 126;
     this.kZ.parent = this;
     this.kZ.setTransform(-115.85, 18);
-    this.jZ = new create.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
+    this.jZ = new b.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
     this.jZ.name = 'teamName1';
     this.jZ.lineHeight = 18;
     this.jZ.lineWidth = 126;
     this.jZ.parent = this;
     this.jZ.setTransform(-115.85, -10);
-    this.iZ = new create.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
+    this.iZ = new b.Text('Team Name', "16px 'PixelMplus10'", '#FFFFFF');
     this.iZ.name = 'teamName0';
     this.iZ.lineHeight = 18;
     this.iZ.lineWidth = 126;
     this.iZ.parent = this;
     this.iZ.setTransform(-116, -38);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.iZ },
@@ -25732,7 +25731,7 @@ var Wk = Sk;
             { t: this.TW },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.instance = new a.ww();
     this.instance.parent = this;
@@ -25747,7 +25746,7 @@ var Wk = Sk;
     this.o.parent = this;
     this.o.setTransform(-130, -30, 1, 1, 0, 0, 0, 0, -10);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.o },
@@ -25756,67 +25755,67 @@ var Wk = Sk;
             { t: this.instance },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
-    this.PM = new create.Text('Loading...', "12px 'PixelMplus10'", '#AF824A');
+    this.PM = new b.Text('Loading...', "12px 'PixelMplus10'", '#AF824A');
     this.PM.name = 'loading';
     this.PM.textAlign = 'center';
     this.PM.lineHeight = 13;
     this.PM.lineWidth = 291;
     this.PM.parent = this;
     this.PM.setTransform(0, -2);
-    this.timeline.addTween(create.Tween.get(this.PM).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.PM).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(0,0,0,0.498)').s().p('A3lJYIAAyvMAvLAAAIAASvg');
     this.shape.setTransform(0, 12);
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
     this.H = new a.C4();
     this.H.parent = this;
     this.H.setTransform(-154, -84);
-    this.timeline.addTween(create.Tween.get(this.H).wait(1));
-    this.zf = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.H).wait(1));
+    this.zf = new b.Shape();
     this.zf.graphics.f('rgba(0,0,0,0.749)').s().p('A4/OEIAA8HMAx/AAAIAAcHg');
-    this.timeline.addTween(create.Tween.get(this.zf).wait(1));
-  }).prototype = k(a.Uka, new create.Rectangle(-160, -90, 320, 180), null);
+    this.timeline.addTween(b.Tween.get(this.zf).wait(1));
+  }).prototype = k(a.Uka, new b.Rectangle(-160, -90, 320, 180), null);
   (a.Ht = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.instance = new a.L0();
     this.instance.parent = this;
     this.instance.setTransform(-1.5, 0);
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(5).to({ alpha: 0.5898 }, 0).wait(5)
+      b.Tween.get(this.instance).wait(5).to({ alpha: 0.5898 }, 0).wait(5),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-3, -2.5, 3, 5);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-3, -2.5, 3, 5);
   (a.Xhb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.LY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -35);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-166, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -25824,57 +25823,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-166, -35, 202, 42);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-166, -35, 202, 42);
   (a.Whb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.LY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -77);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-166, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -25882,57 +25881,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-166, -77, 202, 84);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-166, -77, 202, 84);
   (a.Vhb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.LY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -63);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-166, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -25940,57 +25939,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-166, -63, 202, 70);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-166, -63, 202, 70);
   (a.Thb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.LY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -49);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-166, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -25998,57 +25997,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-166, -49, 202, 56);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-166, -49, 202, 56);
   (a.Shb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.LY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -105);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-166, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26056,57 +26055,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-166, -105, 202, 112);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-166, -105, 202, 112);
   (a.Rhb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.LY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -91);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-166, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26114,57 +26113,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-166, -91, 202, 98);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-166, -91, 202, 98);
   (a.Hhb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.fY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -35);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-250, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26172,57 +26171,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-250, -35, 286, 42);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-250, -35, 286, 42);
   (a.Ghb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.fY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -77);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-250, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26230,57 +26229,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-250, -77, 286, 84);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-250, -77, 286, 84);
   (a.Fhb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.fY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -63);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-250, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26288,57 +26287,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-250, -63, 286, 70);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-250, -63, 286, 70);
   (a.Ehb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.fY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -49);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-250, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26346,57 +26345,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-250, -49, 286, 56);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-250, -49, 286, 56);
   (a.Dhb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.fY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -105);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-250, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26404,57 +26403,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-250, -105, 286, 112);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-250, -105, 286, 112);
   (a.Chb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: '' }, keyboardNav: { order: 0 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.fY();
     this.instance.parent = this;
     this.instance.setTransform(-9, -91);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.Ht();
     this.g.parent = this;
     this.g.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.i = new a.Ns();
     this.i.parent = this;
     this.i.setTransform(-250, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.i).wait(1).to({ _off: !1 }, 0).wait(2),
     );
-    this.text = new create.Text('Space', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Space', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -26462,36 +26461,36 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text)
+      b.Tween.get(this.text)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ text: 'Selecting', color: '#483218' }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.o = new a.SA();
     this.o.parent = this;
     this.o.setTransform(-34, -7);
     this.o._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.o).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-250, -91, 286, 98);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-250, -91, 286, 98);
   (a.Ngb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'defaults' }, keyboardNav: { order: 7 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
-    this.label = new create.Text('DEFAULTS', "20px 'PixelMplus10'", '#AF824A');
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
+    this.label = new b.Text('DEFAULTS', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -26499,43 +26498,43 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(-3.1, -22.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label)
+      b.Tween.get(this.label)
         .wait(1)
         .to({ color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ x: -2.989 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-227, -20, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.wia();
     this.g.parent = this;
     this.g.setTransform(-180, -33, 3, 3);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-0.1, 0, 1.6501, 0.49, 0, 0, 0, -0.1, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-227, -33, 404, 63);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-227, -33, 404, 63);
   (a.Mgb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'okay' }, keyboardNav: { order: 6 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
-    this.label = new create.Text('OKAY', "20px 'PixelMplus10'", '#AF824A');
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
+    this.label = new b.Text('OKAY', "20px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 24;
@@ -26543,41 +26542,41 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(2.45, -22.15, 1.9341, 1.9341);
     this.timeline.addTween(
-      create.Tween.get(this.label)
+      b.Tween.get(this.label)
         .wait(1)
         .to({ x: 2.4626, color: '#FFFFFF' }, 0)
         .wait(1)
         .to({ x: 2.45 }, 0)
-        .wait(1)
+        .wait(1),
     );
     this.instance = new a.Ns();
     this.instance.parent = this;
     this.instance.setTransform(-221, -20, 3, 3);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.instance).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.g = new a.wia();
     this.g.parent = this;
     this.g.setTransform(-175, -32, 3, 3);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2)
+      b.Tween.get(this.g).wait(1).to({ _off: !1 }, 0).wait(2),
     );
     this.hitArea = new a.xM();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-0.1, 0, 1.5555, 0.49, 0, 0, 0, -0.1, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-221, -32, 403, 63);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-221, -32, 403, 63);
   (a.Jra = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'skip' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.NN = new a.hra();
     this.NN.name = 'settings';
     this.NN.parent = this;
@@ -26602,10 +26601,10 @@ var Wk = Sk;
       0,
       0,
       -0.1,
-      0.1
+      0.1,
     );
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.controls },
@@ -26614,7 +26613,7 @@ var Wk = Sk;
             { t: this.NN },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.instance = new a.toa();
     this.instance.parent = this;
@@ -26622,11 +26621,7 @@ var Wk = Sk;
     this.g = new a.Wua();
     this.g.parent = this;
     this.g.setTransform(0, 50, 1, 1, 0, 0, 0, 0, 2);
-    this.label = new create.Text(
-      'SKIP TUTORIAL?',
-      "40px 'PixelMplus10'",
-      '#AF824A'
-    );
+    this.label = new b.Text('SKIP TUTORIAL?', "40px 'PixelMplus10'", '#AF824A');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 46;
@@ -26634,32 +26629,32 @@ var Wk = Sk;
     this.label.parent = this;
     this.label.setTransform(0, -155);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.label }, { t: this.g }, { t: this.instance }] })
-        .wait(1)
+        .wait(1),
     );
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Jra, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Jra, new b.Rectangle(-480, -270, 960, 540), null);
   (a.jua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutSwimMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Avoid hitting wrong Beats',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -26667,21 +26662,17 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(291, -30.5);
-    this.Id = new create.Text(
-      'Tap Arrow Buttons',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.Id = new b.Text('Tap Arrow Buttons', "30px 'PixelMplus10'", '#EDE4B5');
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
     this.Id.lineHeight = 36;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Hit the matching beats in time with the music for a high score',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -26689,17 +26680,17 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text(
+    this.title = new b.Text(
       'Synchronized Swimming',
       "60px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.title.name = 'title';
     this.title.textAlign = 'center';
@@ -26708,7 +26699,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -26718,39 +26709,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.OI = new a.OI();
     this.OI.name = 'swimSpritesDesktop';
     this.OI.parent = this;
     this.OI.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.OI).wait(1));
+    this.timeline.addTween(b.Tween.get(this.OI).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.jua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.jua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.iua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutSwimDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Avoid hitting wrong Beats',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -26758,10 +26749,10 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(291, -30.5);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Direction Keys\nfor Arrow Beats',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -26769,10 +26760,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Hit the matching beats in time with the music for a high score',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -26780,17 +26771,17 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text(
+    this.title = new b.Text(
       'Synchronized Swimming',
       "60px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.title.name = 'title';
     this.title.textAlign = 'center';
@@ -26799,7 +26790,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -26809,39 +26800,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.OI = new a.OI();
     this.OI.name = 'swimSpritesDesktop';
     this.OI.parent = this;
     this.OI.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.OI).wait(1));
+    this.timeline.addTween(b.Tween.get(this.OI).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.iua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.iua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.hua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutSkateMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Action Button\nto Jump / Tricks',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -26849,10 +26840,10 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Joystick\nto Move / Tricks',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -26860,10 +26851,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Do tricks for a high score before time runs out',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -26871,14 +26862,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Skating', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Skating', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -26886,7 +26877,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -26896,39 +26887,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.eZ = new a.eZ();
     this.eZ.name = 'skateSpritesMobile';
     this.eZ.parent = this;
     this.eZ.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.eZ).wait(1));
+    this.timeline.addTween(b.Tween.get(this.eZ).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.hua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.hua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.gua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutSkateDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.c5 = new a.OH();
     this.c5.name = 'startButton';
     this.c5.parent = this;
     this.c5.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.c5).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.c5).wait(1));
+    this.Jd = new b.Text(
       'Spacebar\nto Jump / Tricks',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -26936,10 +26927,10 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Direction Keys\nto Move / Tricks',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -26947,10 +26938,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Do tricks for a high score before time runs out',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -26958,14 +26949,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Skating', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Skating', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -26973,7 +26964,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -26983,39 +26974,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.dZ = new a.dZ();
     this.dZ.name = 'skateSpritesDesktop';
     this.dZ.parent = this;
     this.dZ.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.dZ).wait(1));
+    this.timeline.addTween(b.Tween.get(this.dZ).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.gua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.gua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.fua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutRugbyMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Action Button\nto Pass',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -27023,21 +27014,17 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
-      'Joystick\nto Move',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.Id = new b.Text('Joystick\nto Move', "30px 'PixelMplus10'", '#EDE4B5');
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
     this.Id.lineHeight = 36;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Avoid obstacles and enemies to get the ball across the field',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27045,14 +27032,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Rugby', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Rugby', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27060,7 +27047,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27070,50 +27057,46 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.bZ = new a.bZ();
     this.bZ.name = 'rugbySpritesMobile';
     this.bZ.parent = this;
     this.bZ.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.bZ).wait(1));
+    this.timeline.addTween(b.Tween.get(this.bZ).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.fua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.fua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.eua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutRugbyDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
-      'Spacebar\nto Pass',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text('Spacebar\nto Pass', "30px 'PixelMplus10'", '#EDE4B5');
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
     this.Jd.lineHeight = 36;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Direction Keys\nto Move',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -27121,10 +27104,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Avoid obstacles and enemies to get the ball across the field',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27132,14 +27115,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Rugby', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Rugby', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27147,7 +27130,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27157,39 +27140,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.aZ = new a.aZ();
     this.aZ.name = 'rugbySpritesDesktop';
     this.aZ.parent = this;
     this.aZ.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.aZ).wait(1));
+    this.timeline.addTween(b.Tween.get(this.aZ).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.eua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.eua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.bua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutPingpongMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Action Button\nfor Power Shot',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -27197,21 +27180,17 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
-      'Joystick\nto Move',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.Id = new b.Text('Joystick\nto Move', "30px 'PixelMplus10'", '#EDE4B5');
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
     this.Id.lineHeight = 36;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Move to the ball to return shots, first to 30 wins the match  ',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27219,18 +27198,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text(
-      'Table Tennis',
-      "60px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.title = new b.Text('Table Tennis', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27238,7 +27213,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27248,39 +27223,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.VY = new a.VY();
     this.VY.name = 'pingpongSpritesMobile';
     this.VY.parent = this;
     this.VY.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.VY).wait(1));
+    this.timeline.addTween(b.Tween.get(this.VY).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.bua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.bua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.aua = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutPingpongDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Spacebar\nfor Power Shot',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -27288,10 +27263,10 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Direction Keys\nto Move',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -27299,10 +27274,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Move to the ball to return shots, first to 30 wins the match  ',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27310,18 +27285,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text(
-      'Table Tennis',
-      "60px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.title = new b.Text('Table Tennis', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27329,7 +27300,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27339,39 +27310,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.UY = new a.UY();
     this.UY.name = 'pingpongSpritesDesktop';
     this.UY.parent = this;
     this.UY.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.UY).wait(1));
+    this.timeline.addTween(b.Tween.get(this.UY).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.aua, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.aua, new b.Rectangle(-480, -270, 960, 540), null);
   (a.Zta = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutMarathonMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Action Button\nto Dodge',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -27379,21 +27350,17 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
-      'Joystick\nto Move',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.Id = new b.Text('Joystick\nto Move', "30px 'PixelMplus10'", '#EDE4B5');
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
     this.Id.lineHeight = 36;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Avoid obstacles to go faster and win the race',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27401,14 +27368,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Marathon', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Marathon', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27416,7 +27383,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27426,39 +27393,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.RY = new a.RY();
     this.RY.name = 'marathonSpritesMobile';
     this.RY.parent = this;
     this.RY.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.RY).wait(1));
+    this.timeline.addTween(b.Tween.get(this.RY).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Zta, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Zta, new b.Rectangle(-480, -270, 960, 540), null);
   (a.Yta = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutMarathonDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Spacebar\nto Dodge',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -27466,10 +27433,10 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Direction Keys\nto Move',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -27477,10 +27444,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Avoid obstacles to go faster and win the race',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27488,14 +27455,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Marathon', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Marathon', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27503,7 +27470,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27513,39 +27480,39 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.QY = new a.QY();
     this.QY.name = 'marathonSpritesDesktop';
     this.QY.parent = this;
     this.QY.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.QY).wait(1));
+    this.timeline.addTween(b.Tween.get(this.QY).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Yta, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Yta, new b.Rectangle(-480, -270, 960, 540), null);
   (a.Wta = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutClimbingMobile' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text(
       'Action Button\nto Jump',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
@@ -27553,21 +27520,17 @@ var Wk = Sk;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
-      'Joystick\nto Move',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.Id = new b.Text('Joystick\nto Move', "30px 'PixelMplus10'", '#EDE4B5');
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
     this.Id.lineHeight = 36;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Climb to the top as fast as you can and avoid obstacles',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27575,14 +27538,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Climbing', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Climbing', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27590,7 +27553,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27600,50 +27563,46 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.dY = new a.dY();
     this.dY.name = 'climbingSpritesMobile';
     this.dY.parent = this;
     this.dY.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.dY).wait(1));
+    this.timeline.addTween(b.Tween.get(this.dY).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Wta, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Wta, new b.Rectangle(-480, -270, 960, 540), null);
   (a.Vta = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'tutClimbingDesktop' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.Of = new a.OH();
     this.Of.name = 'continueButton';
     this.Of.parent = this;
     this.Of.setTransform(3, 194.1, 1, 1, 0, 0, 0, 0.2, 0.1);
-    this.timeline.addTween(create.Tween.get(this.Of).wait(1));
-    this.Jd = new create.Text(
-      'Spacebar\nto Jump',
-      "30px 'PixelMplus10'",
-      '#EDE4B5'
-    );
+    this.timeline.addTween(b.Tween.get(this.Of).wait(1));
+    this.Jd = new b.Text('Spacebar\nto Jump', "30px 'PixelMplus10'", '#EDE4B5');
     this.Jd.name = 'control2';
     this.Jd.textAlign = 'center';
     this.Jd.lineHeight = 36;
     this.Jd.lineWidth = 241;
     this.Jd.parent = this;
     this.Jd.setTransform(290.5, 51);
-    this.Id = new create.Text(
+    this.Id = new b.Text(
       'Direction Keys\nto Move',
       "30px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.Id.name = 'control1';
     this.Id.textAlign = 'center';
@@ -27651,10 +27610,10 @@ var Wk = Sk;
     this.Id.lineWidth = 241;
     this.Id.parent = this;
     this.Id.setTransform(-0.5, 51);
-    this.Kd = new create.Text(
+    this.Kd = new b.Text(
       'Climb to the top as fast as you can and avoid obstacles',
       "30px 'PixelMplus10'",
-      '#AF8147'
+      '#AF8147',
     );
     this.Kd.name = 'rulesContent';
     this.Kd.textAlign = 'center';
@@ -27662,14 +27621,14 @@ var Wk = Sk;
     this.Kd.lineWidth = 241;
     this.Kd.parent = this;
     this.Kd.setTransform(-291.5, -57);
-    this.Md = new create.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
+    this.Md = new b.Text('Rules', "30px 'PixelMplus10'", '#EDE4B5');
     this.Md.name = 'rulesLabel';
     this.Md.textAlign = 'center';
     this.Md.lineHeight = 36;
     this.Md.lineWidth = 241;
     this.Md.parent = this;
     this.Md.setTransform(-291.5, -111);
-    this.title = new create.Text('Climbing', "60px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Climbing', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
@@ -27677,7 +27636,7 @@ var Wk = Sk;
     this.title.parent = this;
     this.title.setTransform(-0.5, -225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.title },
@@ -27687,30 +27646,30 @@ var Wk = Sk;
             { t: this.Jd },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.cY = new a.cY();
     this.cY.name = 'climbingSpritesDesktop';
     this.cY.parent = this;
     this.cY.setTransform(-25.5, 16.5, 1, 1, 0, 0, 0, 16.5, 16.5);
-    this.timeline.addTween(create.Tween.get(this.cY).wait(1));
+    this.timeline.addTween(b.Tween.get(this.cY).wait(1));
     this.instance = new a.XH();
     this.instance.parent = this;
     this.instance.setTransform(-462, -252, 3, 3);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Vta, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Vta, new b.Rectangle(-480, -270, 960, 540), null);
   (a.Vsa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'stats' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.NN = new a.hra();
     this.NN.name = 'settings';
     this.NN.parent = this;
@@ -27760,7 +27719,7 @@ var Wk = Sk;
     this.bY.parent = this;
     this.bY.setTransform(79, -66, 1, 1, 0, 0, 0, 0, -1);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.bY },
@@ -27777,12 +27736,12 @@ var Wk = Sk;
             { t: this.NN },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
-    this.label = new create.Text(
+    this.label = new b.Text(
       'Champion Island',
       "10px 'PixelMplus10'",
-      '#AE8046'
+      '#AE8046',
     );
     this.label.name = 'label';
     this.label.textAlign = 'center';
@@ -27790,67 +27749,67 @@ var Wk = Sk;
     this.label.lineWidth = 118;
     this.label.parent = this;
     this.label.setTransform(0, 28);
-    this.QO = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.QO = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.QO.name = 'marathonScore';
     this.QO.textAlign = 'center';
     this.QO.lineHeight = 11;
     this.QO.lineWidth = 40;
     this.QO.parent = this;
     this.QO.setTransform(112, 4);
-    this.$O = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.$O = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.$O.name = 'syncswimScore';
     this.$O.textAlign = 'center';
     this.$O.lineHeight = 11;
     this.$O.lineWidth = 40;
     this.$O.parent = this;
     this.$O.setTransform(-111, -48);
-    this.TO = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.TO = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.TO.name = 'rugbyScore';
     this.TO.textAlign = 'center';
     this.TO.lineHeight = 11;
     this.TO.lineWidth = 40;
     this.TO.parent = this;
     this.TO.setTransform(112, -22);
-    this.GO = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.GO = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.GO.name = 'archeryScore';
     this.GO.textAlign = 'center';
     this.GO.lineHeight = 11;
     this.GO.lineWidth = 40;
     this.GO.parent = this;
     this.GO.setTransform(-111, -74);
-    this.RO = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.RO = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.RO.name = 'pingpongScore';
     this.RO.textAlign = 'center';
     this.RO.lineHeight = 11;
     this.RO.lineWidth = 40;
     this.RO.parent = this;
     this.RO.setTransform(112, -48);
-    this.XO = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.XO = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.XO.name = 'skateScore';
     this.XO.textAlign = 'center';
     this.XO.lineHeight = 11;
     this.XO.lineWidth = 40;
     this.XO.parent = this;
     this.XO.setTransform(-111, -22);
-    this.IO = new create.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
+    this.IO = new b.Text('???', "10px 'PixelMplus10'", '#FFFFFF');
     this.IO.name = 'climbingScore';
     this.IO.textAlign = 'center';
     this.IO.lineHeight = 11;
     this.IO.lineWidth = 40;
     this.IO.parent = this;
     this.IO.setTransform(112, -74);
-    this.teamName = new create.Text('???', "10px 'PixelMplus10'", '#EDE4B5');
-    this.teamName.name = 'teamName';
-    this.teamName.textAlign = 'center';
-    this.teamName.lineHeight = 11;
-    this.teamName.lineWidth = 64;
-    this.teamName.parent = this;
-    this.teamName.setTransform(102, 58);
+    this.ON = new b.Text('???', "10px 'PixelMplus10'", '#EDE4B5');
+    this.ON.name = 'teamName';
+    this.ON.textAlign = 'center';
+    this.ON.lineHeight = 11;
+    this.ON.lineWidth = 64;
+    this.ON.parent = this;
+    this.ON.setTransform(102, 58);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
-            { t: this.teamName },
+            { t: this.ON },
             { t: this.IO },
             { t: this.XO },
             { t: this.RO },
@@ -27861,7 +27820,7 @@ var Wk = Sk;
             { t: this.label },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.B4 = new a.sUa();
     this.B4.name = 'marathonScroll';
@@ -27892,7 +27851,7 @@ var Wk = Sk;
     this.L4.parent = this;
     this.L4.setTransform(-86, 30, 1, 1, 0, 0, 0, 0, -7);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.L4 },
@@ -27904,16 +27863,16 @@ var Wk = Sk;
             { t: this.B4 },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.instance = new a.M$a();
     this.instance.parent = this;
     this.instance.setTransform(101, 46, 1, 1, 0, 0, 0, 0, -10);
-    this.timeline.addTween(create.Tween.get(this.instance).wait(1));
+    this.timeline.addTween(b.Tween.get(this.instance).wait(1));
     this.g = new a.jI();
     this.g.parent = this;
     this.g.setTransform(-105, 42.9, 1, 1, 0, 0, 0, -2, -9);
-    this.timeline.addTween(create.Tween.get(this.g).wait(1));
+    this.timeline.addTween(b.Tween.get(this.g).wait(1));
     this.h2 = new a.zQ();
     this.h2.name = 'marathonStars';
     this.h2.parent = this;
@@ -27943,7 +27902,7 @@ var Wk = Sk;
     this.T1.parent = this;
     this.T1.setTransform(-112, -59, 1, 1, 0, 0, 0, 0, -3);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.T1 },
@@ -27955,27 +27914,27 @@ var Wk = Sk;
             { t: this.h2 },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.map = new a.Map();
     this.map.name = 'map';
     this.map.parent = this;
     this.map.setTransform(-60, -73);
-    this.timeline.addTween(create.Tween.get(this.map).wait(1));
+    this.timeline.addTween(b.Tween.get(this.map).wait(1));
     this.i = new a.mib();
     this.i.parent = this;
     this.i.setTransform(-154, -84);
-    this.timeline.addTween(create.Tween.get(this.i).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.i).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(0,0,0,0.749)').s().p('A4/OEIAA8HMAx/AAAIAAcHg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.Vsa, new create.Rectangle(-160, -90, 320, 180), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.Vsa, new b.Rectangle(-160, -90, 320, 180), null);
   (a.nra = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'share' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.j4 = new a.jGa();
     this.j4.name = 'closeShareButton';
     this.j4.parent = this;
@@ -27996,7 +27955,7 @@ var Wk = Sk;
     this.H.parent = this;
     this.H.setTransform(-28.5, -7.5, 1, 1, 0, 0, 0, 3.5, 3.5);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.H },
@@ -28007,51 +27966,51 @@ var Wk = Sk;
             { t: this.j4 },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
-    this.label = new create.Text('Share', "12px 'PixelMplus10'", '#EDE4B5');
+    this.label = new b.Text('Share', "12px 'PixelMplus10'", '#EDE4B5');
     this.label.name = 'label';
     this.label.textAlign = 'center';
     this.label.lineHeight = 13;
     this.label.lineWidth = 201;
     this.label.parent = this;
     this.label.setTransform(2.8, -43);
-    this.timeline.addTween(create.Tween.get(this.label).wait(1));
+    this.timeline.addTween(b.Tween.get(this.label).wait(1));
     this.O = new a.l7a();
     this.O.parent = this;
     this.O.setTransform(-104, -52);
-    this.timeline.addTween(create.Tween.get(this.O).wait(1));
-  }).prototype = k(a.nra, new create.Rectangle(-109, -57, 219, 71), null);
+    this.timeline.addTween(b.Tween.get(this.O).wait(1));
+  }).prototype = k(a.nra, new b.Rectangle(-109, -57, 219, 71), null);
   (a.njb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'textRetro' }, keyboardNav: { order: 5 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ht();
     this.instance.parent = this;
     this.instance.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.g = new a.Ns();
     this.g.parent = this;
     this.g.setTransform(-149, -7);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
-    this.text = new create.Text('Retro', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Retro', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -28059,57 +28018,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.i = new a.SA();
     this.i.parent = this;
     this.i.setTransform(-34, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i)
+      b.Tween.get(this.i)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-149, -8, 185, 15);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-149, -8, 185, 15);
   (a.mjb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'textModern' }, keyboardNav: { order: 6 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ht();
     this.instance.parent = this;
     this.instance.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.g = new a.Ns();
     this.g.parent = this;
     this.g.setTransform(-233, -7);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
-    this.text = new create.Text('Modern', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Modern', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -28117,57 +28076,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.i = new a.SA();
     this.i.parent = this;
     this.i.setTransform(-34, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i)
+      b.Tween.get(this.i)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-233, -8, 269, 15);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-233, -8, 269, 15);
   (a.ajb = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'soundOn' }, keyboardNav: { order: 3 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ht();
     this.instance.parent = this;
     this.instance.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.g = new a.Ns();
     this.g.parent = this;
     this.g.setTransform(-149, -7);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
-    this.text = new create.Text('On', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('On', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -28175,57 +28134,57 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.i = new a.SA();
     this.i.parent = this;
     this.i.setTransform(-34, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i)
+      b.Tween.get(this.i)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-149, -8, 185, 15);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-149, -8, 185, 15);
   (a.$ib = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'soundOff' }, keyboardNav: { order: 4 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ht();
     this.instance.parent = this;
     this.instance.setTransform(-38.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.g = new a.Ns();
     this.g.parent = this;
     this.g.setTransform(-233, -7);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
-    this.text = new create.Text('Off', "10px 'PixelMplus10'", '#AF824A');
+    this.text = new b.Text('Off', "10px 'PixelMplus10'", '#AF824A');
     this.text.name = 'text';
     this.text.textAlign = 'center';
     this.text.lineHeight = 11;
@@ -28233,60 +28192,60 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(1, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.i = new a.SA();
     this.i.parent = this;
     this.i.setTransform(-34, -7);
     this.i._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.i)
+      b.Tween.get(this.i)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(1.45, -0.5, 0.3301, 0.1467, 0, 0, 0, 1.4, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-233, -8, 269, 15);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-233, -8, 269, 15);
   (a.rib = function (d, e, f) {
     this.initialize(d, e, f, { idle: 0, focus: 1, down: 2 });
     this.u = function () {
       this.T = { button: { eventId: 'newGame' }, keyboardNav: { order: 2 } };
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(3));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(3));
     this.instance = new a.Ht();
     this.instance.parent = this;
     this.instance.setTransform(-128.5, -0.5, 1, 1, 180, 0, 0, -1.5, 0);
     this.instance._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.instance)
+      b.Tween.get(this.instance)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.g = new a.Ns();
     this.g.parent = this;
     this.g.setTransform(-149, -7);
     this.g._off = !0;
     this.timeline.addTween(
-      create.Tween.get(this.g)
+      b.Tween.get(this.g)
         .wait(1)
         .to({ _off: !1 }, 0)
         .to({ _off: !0 }, 1)
-        .wait(1)
+        .wait(1),
     );
-    this.text = new create.Text(
+    this.text = new b.Text(
       'Start a new game',
       "10px 'PixelMplus10'",
-      '#EDE4B5'
+      '#EDE4B5',
     );
     this.text.name = 'text';
     this.text.lineHeight = 11;
@@ -28294,22 +28253,22 @@ var Wk = Sk;
     this.text.parent = this;
     this.text.setTransform(-114.45, -6);
     this.timeline.addTween(
-      create.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2)
+      b.Tween.get(this.text).wait(1).to({ color: '#FFFFFF' }, 0).wait(2),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
     this.hitArea.parent = this;
     this.hitArea.setTransform(-73, -0.5, 0.4009, 0.1467, 0, 0, 0, 1.2, 0);
     this.hitArea.visible = !1;
-    this.timeline.addTween(create.Tween.get(this.hitArea).wait(3));
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-149, -8, 265, 16.1);
+    this.timeline.addTween(b.Tween.get(this.hitArea).wait(3));
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-149, -8, 265, 16.1);
   (a.k5a = function (d, e, f) {
     this.initialize(d, e, f, { zero: 0, rating1: 1, rating2: 2, rating3: 3 });
     this.u = function () {
       this.stop();
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(4));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(4));
     this.mV = new a.g5a();
     this.mV.name = 'rating0';
     this.mV.parent = this;
@@ -28327,29 +28286,29 @@ var Wk = Sk;
     this.pV.parent = this;
     this.pV.setTransform(-66, -1, 1, 1, 0, 0, 0, -66, -1);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.mV }] })
         .to({ state: [{ t: this.nV }] }, 1)
         .to({ state: [{ t: this.oV }] }, 1)
         .to({ state: [{ t: this.pV }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(-46, -11, 92, 20);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(-46, -11, 92, 20);
   (a.spa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'pause' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
-    this.title = new create.Text('Paused', "60px 'PixelMplus10'", '#EDE4B5');
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
+    this.title = new b.Text('Paused', "60px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 68;
     this.title.lineWidth = 924;
     this.title.parent = this;
     this.title.setTransform(0, -189);
-    this.timeline.addTween(create.Tween.get(this.title).wait(1));
+    this.timeline.addTween(b.Tween.get(this.title).wait(1));
     this.t4 = new a.mKa();
     this.t4.name = 'how';
     this.t4.parent = this;
@@ -28367,7 +28326,7 @@ var Wk = Sk;
     this.LO.parent = this;
     this.LO.setTransform(0, 140);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.LO },
@@ -28376,21 +28335,21 @@ var Wk = Sk;
             { t: this.t4 },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics
       .f('rgba(0,0,0,0.749)')
       .s()
       .p('EhK/AqMMAAAhUXMCV/AAAMAAABUXg');
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.spa, new create.Rectangle(-480, -270, 960, 540), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.spa, new b.Rectangle(-480, -270, 960, 540), null);
   (a.xia = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'controls' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.eY = new a.Mgb();
     this.eY.name = 'confirmButton';
     this.eY.parent = this;
@@ -28404,54 +28363,54 @@ var Wk = Sk;
     this.back.parent = this;
     this.back.setTransform(-148, -77.5, 1, 1, 0, 0, 0, 0, -0.5);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.back }, { t: this.gY }, { t: this.eY }] })
-        .wait(1)
+        .wait(1),
     );
-    this.YX = new create.Text('Cancel', "10px 'PixelMplus10'", '#EDE4B5');
+    this.YX = new b.Text('Cancel', "10px 'PixelMplus10'", '#EDE4B5');
     this.YX.name = 'cancelLabel';
     this.YX.lineHeight = 11;
     this.YX.lineWidth = 76;
     this.YX.parent = this;
     this.YX.setTransform(-115, 31.05, 1, 1.0225);
-    this.UX = new create.Text('Action', "10px 'PixelMplus10'", '#EDE4B5');
+    this.UX = new b.Text('Action', "10px 'PixelMplus10'", '#EDE4B5');
     this.UX.name = 'actionLabel';
     this.UX.lineHeight = 11;
     this.UX.lineWidth = 76;
     this.UX.parent = this;
     this.UX.setTransform(-115, 17.05, 1, 1.0225);
-    this.ZY = new create.Text('Right', "10px 'PixelMplus10'", '#EDE4B5');
+    this.ZY = new b.Text('Right', "10px 'PixelMplus10'", '#EDE4B5');
     this.ZY.name = 'rightLabel';
     this.ZY.lineHeight = 11;
     this.ZY.lineWidth = 76;
     this.ZY.parent = this;
     this.ZY.setTransform(-115, 3.05, 1, 1.0225);
-    this.NY = new create.Text('Left', "10px 'PixelMplus10'", '#EDE4B5');
+    this.NY = new b.Text('Left', "10px 'PixelMplus10'", '#EDE4B5');
     this.NY.name = 'leftLabel';
     this.NY.lineHeight = 11;
     this.NY.lineWidth = 76;
     this.NY.parent = this;
     this.NY.setTransform(-115, -10.95, 1, 1.0225);
-    this.downLabel = new create.Text('Down', "10px 'PixelMplus10'", '#EDE4B5');
+    this.downLabel = new b.Text('Down', "10px 'PixelMplus10'", '#EDE4B5');
     this.downLabel.name = 'downLabel';
     this.downLabel.lineHeight = 11;
     this.downLabel.lineWidth = 76;
     this.downLabel.parent = this;
     this.downLabel.setTransform(-115, -24.95, 1, 1.0225);
-    this.tZ = new create.Text('Up', "10px 'PixelMplus10'", '#EDE4B5');
+    this.tZ = new b.Text('Up', "10px 'PixelMplus10'", '#EDE4B5');
     this.tZ.name = 'upLabel';
     this.tZ.lineHeight = 11;
     this.tZ.lineWidth = 76;
     this.tZ.parent = this;
     this.tZ.setTransform(-115, -38.95, 1, 1.0225);
-    this.MQ = new create.Text('Controls', "20px 'PixelMplus10'", '#EDE4B5');
+    this.MQ = new b.Text('Controls', "20px 'PixelMplus10'", '#EDE4B5');
     this.MQ.name = 'controlsLabel';
     this.MQ.lineHeight = 24;
     this.MQ.lineWidth = 116;
     this.MQ.parent = this;
     this.MQ.setTransform(-115, -75);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.MQ },
@@ -28463,7 +28422,7 @@ var Wk = Sk;
             { t: this.YX },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.kY = new a.Dhb();
     this.kY.name = 'gpCancel';
@@ -28514,7 +28473,7 @@ var Wk = Sk;
     this.KY.parent = this;
     this.KY.setTransform(30.5, -31.1, 1, 1, 0, 0, 0, 3.5, 1.9);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.KY },
@@ -28531,7 +28490,7 @@ var Wk = Sk;
             { t: this.kY },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.instance = new a.Lgb();
     this.instance.parent = this;
@@ -28540,58 +28499,58 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(18, -68);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.g }, { t: this.instance }] })
-        .wait(1)
+        .wait(1),
     );
-    this.shape = new create.Shape();
+    this.shape = new b.Shape();
     this.shape.graphics.f('#582E11').s().dr(-0.5, -10.5, 1, 21);
     this.shape.setTransform(-0.5, 64.5);
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('#1D0900').s().dr(-14.5, -14.5, 29, 29);
     this.zf.setTransform(0.0025, 1.5051, 10.4307, 3.2078);
     this.i = new a.C4();
     this.i.parent = this;
     this.i.setTransform(-154, -84);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.i }, { t: this.zf }, { t: this.shape }] })
-        .wait(1)
+        .wait(1),
     );
-    this.Ft = new create.Shape();
+    this.Ft = new b.Shape();
     this.Ft.graphics.f('rgba(0,0,0,0.749)').s().p('A4/OEIAA8HMAx/AAAIAAcHg');
-    this.timeline.addTween(create.Tween.get(this.Ft).wait(1));
-  }).prototype = k(a.xia, new create.Rectangle(-160, -90, 320, 180), null);
+    this.timeline.addTween(b.Tween.get(this.Ft).wait(1));
+  }).prototype = k(a.xia, new b.Rectangle(-160, -90, 320, 180), null);
   (a.ora = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.share = new a.nra();
     this.share.name = 'share';
     this.share.parent = this;
     this.share.setTransform(466, 348.5, 3, 3, 0, 0, 0, 0, -23.5);
-    this.timeline.addTween(create.Tween.get(this.share).wait(1));
-  }).prototype = k(a.ora, new create.Rectangle(139, 248, 657, 213), null);
+    this.timeline.addTween(b.Tween.get(this.share).wait(1));
+  }).prototype = k(a.ora, new b.Rectangle(139, 248, 657, 213), null);
   (a.ira = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'settings' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
-    this.UW = new create.Text('Text Style', "10px 'PixelMplus10'", '#EDE4B5');
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
+    this.UW = new b.Text('Text Style', "10px 'PixelMplus10'", '#EDE4B5');
     this.UW.name = 'textStyleLabel';
     this.UW.lineHeight = 11;
     this.UW.lineWidth = 76;
     this.UW.parent = this;
     this.UW.setTransform(-115, 25.05, 1, 1.0225);
-    this.KW = new create.Text('Sound', "10px 'PixelMplus10'", '#EDE4B5');
+    this.KW = new b.Text('Sound', "10px 'PixelMplus10'", '#EDE4B5');
     this.KW.name = 'soundLabel';
     this.KW.lineHeight = 11;
     this.KW.lineWidth = 76;
     this.KW.parent = this;
     this.KW.setTransform(-115, 4.05, 1, 1.0225);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.KW }, { t: this.UW }] })
-        .wait(1)
+        .wait(1),
     );
     this.i5 = new a.mjb();
     this.i5.name = 'textStyleModern';
@@ -28614,7 +28573,7 @@ var Wk = Sk;
     this.X4.parent = this;
     this.X4.setTransform(13.5, 11.9, 1, 1, 0, 0, 0, 3.5, 1.9);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [
             { t: this.X4 },
@@ -28624,47 +28583,47 @@ var Wk = Sk;
             { t: this.i5 },
           ],
         })
-        .wait(1)
+        .wait(1),
     );
     this.back = new a.Y5();
     this.back.name = 'back';
     this.back.parent = this;
     this.back.setTransform(-148, -77.5, 1, 1, 0, 0, 0, 0, -0.5);
-    this.timeline.addTween(create.Tween.get(this.back).wait(1));
-    this.WO = new create.Text('Settings', "20px 'PixelMplus10'", '#EDE4B5');
+    this.timeline.addTween(b.Tween.get(this.back).wait(1));
+    this.WO = new b.Text('Settings', "20px 'PixelMplus10'", '#EDE4B5');
     this.WO.name = 'settingsLabel';
     this.WO.textAlign = 'center';
     this.WO.lineHeight = 24;
     this.WO.lineWidth = 282;
     this.WO.parent = this;
     this.WO.setTransform(0, -75);
-    this.timeline.addTween(create.Tween.get(this.WO).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.WO).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics.f('#582E11').s().p('AiFABIAAgCIELAAIAAACg');
     this.shape.setTransform(0.0085, -7.5035, 10.4291, 3.3682);
-    this.zf = new create.Shape();
+    this.zf = new b.Shape();
     this.zf.graphics.f('#1D0900').s().p('AiQCRIAAkhIEhAAIAAEhg');
     this.zf.setTransform(0.0025, 1.5051, 10.4307, 3.2078);
     this.instance = new a.C4();
     this.instance.parent = this;
     this.instance.setTransform(-154, -84);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({
           state: [{ t: this.instance }, { t: this.zf }, { t: this.shape }],
         })
-        .wait(1)
+        .wait(1),
     );
-    this.Ft = new create.Shape();
+    this.Ft = new b.Shape();
     this.Ft.graphics.f('rgba(0,0,0,0.749)').s().p('A4/OEIAA8HMAx/AAAIAAcHg');
-    this.timeline.addTween(create.Tween.get(this.Ft).wait(1));
-  }).prototype = k(a.ira, new create.Rectangle(-160, -90, 320, 180), null);
+    this.timeline.addTween(b.Tween.get(this.Ft).wait(1));
+  }).prototype = k(a.ira, new b.Rectangle(-160, -90, 320, 180), null);
   (a.vqa = function (d, e, f) {
     this.initialize(d, e, f, {});
     this.u = function () {
       this.T = { menu: { id: 'results' } };
     };
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(1));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(1));
     this.share = new a.k7a();
     this.share.name = 'share';
     this.share.parent = this;
@@ -28678,37 +28637,33 @@ var Wk = Sk;
     this.P4.parent = this;
     this.P4.setTransform(111.95, 145.05, 0.3333, 0.3333, 0, 0, 0, -0.1, 0.1);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.P4 }, { t: this.TY }, { t: this.share }] })
-        .wait(1)
+        .wait(1),
     );
-    this.title = new create.Text('Results', "20px 'PixelMplus10'", '#EDE4B5');
+    this.title = new b.Text('Results', "20px 'PixelMplus10'", '#EDE4B5');
     this.title.name = 'title';
     this.title.textAlign = 'center';
     this.title.lineHeight = 24;
     this.title.lineWidth = 282;
     this.title.parent = this;
     this.title.setTransform(144.05, 7.05);
-    this.timeline.addTween(create.Tween.get(this.title).wait(1));
-    this.MO = new create.Text(
-      'Your High Score',
-      "10px 'PixelMplus10'",
-      '#AF824A'
-    );
+    this.timeline.addTween(b.Tween.get(this.title).wait(1));
+    this.MO = new b.Text('Your High Score', "10px 'PixelMplus10'", '#AF824A');
     this.MO.name = 'highScoreLabel';
     this.MO.textAlign = 'center';
     this.MO.lineHeight = 13;
     this.MO.lineWidth = 156;
     this.MO.parent = this;
     this.MO.setTransform(143.95, 35.95);
-    this.LI = new create.Text('???', "12px 'PixelMplus10'", '#AF824A');
+    this.LI = new b.Text('???', "12px 'PixelMplus10'", '#AF824A');
     this.LI.name = 'highScore';
     this.LI.textAlign = 'center';
     this.LI.lineHeight = 15;
     this.LI.lineWidth = 156;
     this.LI.parent = this;
     this.LI.setTransform(144, 51);
-    this.ig = new create.Text('???', "20px 'PixelMplus10'", '#F4FFF0');
+    this.ig = new b.Text('???', "20px 'PixelMplus10'", '#F4FFF0');
     this.ig.name = 'score';
     this.ig.textAlign = 'center';
     this.ig.lineHeight = 24;
@@ -28716,9 +28671,9 @@ var Wk = Sk;
     this.ig.parent = this;
     this.ig.setTransform(144, 69);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.ig }, { t: this.LI }, { t: this.MO }] })
-        .wait(1)
+        .wait(1),
     );
     this.MN = new a.k5a();
     this.MN.name = 'ratings';
@@ -28731,19 +28686,19 @@ var Wk = Sk;
     this.g.parent = this;
     this.g.setTransform(-17, 11);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.g }, { t: this.instance }, { t: this.MN }] })
-        .wait(1)
+        .wait(1),
     );
     this.i = new a.C4();
     this.i.parent = this;
     this.i.setTransform(-10, -2);
-    this.timeline.addTween(create.Tween.get(this.i).wait(1));
-    this.shape = new create.Shape();
+    this.timeline.addTween(b.Tween.get(this.i).wait(1));
+    this.shape = new b.Shape();
     this.shape.graphics.f('rgba(0,0,0,0.749)').s().p('A4/OEIAA8HMAx/AAAIAAcHg');
     this.shape.setTransform(144, 82);
-    this.timeline.addTween(create.Tween.get(this.shape).wait(1));
-  }).prototype = k(a.vqa, new create.Rectangle(-17, -8, 331, 180), null);
+    this.timeline.addTween(b.Tween.get(this.shape).wait(1));
+  }).prototype = k(a.vqa, new b.Rectangle(-17, -8, 331, 180), null);
   (a.nib = function (d, e, f) {
     this.initialize(d, e, f, {
       stats: 0,
@@ -28770,7 +28725,7 @@ var Wk = Sk;
       tutPingpongMobile: 21,
     });
     this.u = function () {};
-    this.timeline.addTween(create.Tween.get(this).call(this.u).wait(22));
+    this.timeline.addTween(b.Tween.get(this).call(this.u).wait(22));
     this.NW = new a.Vsa();
     this.NW.name = 'statsMenu';
     this.NW.parent = this;
@@ -28830,7 +28785,7 @@ var Wk = Sk;
     this.u5.name = 'tutRugbyDesktopPause';
     this.u5.parent = this;
     this.u5.setTransform(480, 270);
-    this.text = new create.Text('', "20px 'PixelMplus10-Regular'", '#AF824A');
+    this.text = new b.Text('', "20px 'PixelMplus10-Regular'", '#AF824A');
     this.text.textAlign = 'center';
     this.text.lineHeight = 24;
     this.text.lineWidth = 100;
@@ -28865,7 +28820,7 @@ var Wk = Sk;
     this.t5.parent = this;
     this.t5.setTransform(480, 270);
     this.timeline.addTween(
-      create.Tween.get({})
+      b.Tween.get({})
         .to({ state: [{ t: this.NW }] })
         .to({ state: [{ t: this.instance }] }, 1)
         .to({ state: [{ t: this.dA }] }, 1)
@@ -28888,10 +28843,10 @@ var Wk = Sk;
         .to({ state: [{ t: this.z5 }] }, 1)
         .to({ state: [{ t: this.s5 }] }, 1)
         .to({ state: [{ t: this.t5 }] }, 1)
-        .wait(1)
+        .wait(1),
     );
-  }).prototype = c = new create.MovieClip();
-  c.j = new create.Rectangle(477, 270, 513, 270.1);
+  }).prototype = c = new b.MovieClip();
+  c.j = new b.Rectangle(477, 270, 513, 270.1);
   a.properties = {
     id: '1754741A4A3841C2AB73BD915D793487',
     width: 960,
@@ -29189,7 +29144,7 @@ var Xk = Sk;
 (function (b, g) {
   function m() {
     var d = this._cloneProps(
-      new this.constructor(this.mode, this.startPosition, this.loop)
+      new this.constructor(this.mode, this.startPosition, this.loop),
     );
     d.gotoAndStop(this.currentFrame);
     d.paused = this.paused;
@@ -29248,7 +29203,7 @@ var Xk = Sk;
         .to({ state: [{ t: this.g }] }, 1)
         .to({ state: [{ t: this.instance }] }, 1)
         .to({ state: [] }, 1)
-        .wait(1)
+        .wait(1),
     );
     this.hitArea = new a.Xj();
     this.hitArea.name = 'hitArea';
@@ -29257,7 +29212,7 @@ var Xk = Sk;
     this.hitArea._off = !0;
     this.hitArea.visible = !1;
     this.timeline.addTween(
-      b.Tween.get(this.hitArea).wait(3).to({ _off: !1 }, 0).wait(1)
+      b.Tween.get(this.hitArea).wait(3).to({ _off: !1 }, 0).wait(1),
     );
   }).prototype = c = new b.MovieClip();
   c.j = new b.Rectangle(-12.6, -10, 25.1, 19);
@@ -29391,13 +29346,13 @@ var Yk = new Map(),
     this.ova = b;
     this.next = g;
     this.text = m;
-    this.ha = getLocalizedString(b.V + b.nodeName + 'opt' + k, m || '') || null;
+    this.ha = L(b.V + b.nodeName + 'opt' + k, m || '') || null;
   },
   al = function (b, g, m, k, c) {
     this.V = b;
     this.nodeName = g;
     this.text = m;
-    this.ha = getLocalizedString(b + g, m);
+    this.ha = L(b + g, m);
     this.U = [];
     for (b = 0; b < k.length; b++)
       this.U.push(new $k(this, k[b].next, k[b].text, b));
@@ -29663,426 +29618,426 @@ var ll = [
   V = new Map();
 V.set(
   'animate_exports/images_loading/ScrollRotateArt0.png',
-  [0, 0, 183, 14, 14]
+  [0, 0, 183, 14, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt1.png',
-  [0, 48, 183, 10, 14]
+  [0, 48, 183, 10, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt2.png',
-  [0, 109, 183, 6, 14]
+  [0, 109, 183, 6, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt3.png',
-  [0, 61, 183, 10, 14]
+  [0, 61, 183, 10, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt4.png',
-  [0, 17, 183, 14, 14]
+  [0, 17, 183, 14, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt5.png',
-  [0, 74, 183, 10, 14]
+  [0, 74, 183, 10, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt6.png',
-  [0, 99, 183, 7, 14]
+  [0, 99, 183, 7, 14],
 );
 V.set(
   'animate_exports/images_loading/ScrollRotateArt7.png',
-  [0, 34, 183, 11, 14]
+  [0, 34, 183, 11, 14],
 );
 V.set('animate_exports/images_video/CloseIcon.png', [0, 87, 183, 9, 7]);
 V.set('animate_exports/images_video/videoframe.png', [0, 0, 0, 320, 180]);
 V.set('animate_exports/images_dialog/ArrowArt.png', nl);
 V.set(
   'animate_exports/images_dialog/ArrowCollectorNeutralArt.png',
-  [1, 0, 391, 56, 68]
+  [1, 0, 391, 56, 68],
 );
 V.set(
   'animate_exports/images_dialog/Baker_Portrait_001.png',
-  [1, 418, 576, 48, 59]
+  [1, 418, 576, 48, 59],
 );
 V.set(
   'animate_exports/images_dialog/Baker_Retired_Portait_001.png',
-  [1, 501, 493, 50, 66]
+  [1, 501, 493, 50, 66],
 );
 V.set(
   'animate_exports/images_dialog/BigCatNeutralArt.png',
-  [1, 244, 734, 44, 44]
+  [1, 244, 734, 44, 44],
 );
 V.set('animate_exports/images_dialog/Bitmap123.png', [1, 678, 163, 12, 8]);
 V.set('animate_exports/images_dialog/Bitmap12311.png', [1, 292, 372, 12, 8]);
 V.set(
   'animate_exports/images_dialog/BlueOniNeutralArt.png',
-  [1, 656, 610, 46, 54]
+  [1, 656, 610, 46, 54],
 );
 V.set(
   'animate_exports/images_dialog/CoachNeutralArt.png',
-  [1, 656, 345, 58, 52]
+  [1, 656, 345, 58, 52],
 );
 V.set(
   'animate_exports/images_dialog/ConviniNeutralArt.png',
-  [1, 554, 494, 50, 63]
+  [1, 554, 494, 50, 63],
 );
 V.set(
   'animate_exports/images_dialog/DialogueFillArt1.png',
-  [1, 311, 171, 228, 68]
+  [1, 311, 171, 228, 68],
 );
 V.set(
   'animate_exports/images_dialog/InariNeutralArt.png',
-  [1, 216, 542, 49, 52]
+  [1, 216, 542, 49, 52],
 );
 V.set(
   'animate_exports/images_dialog/InvisibleOctopusNeutral.png',
-  [1, 109, 491, 51, 45]
+  [1, 109, 491, 51, 45],
 );
 V.set(
   'animate_exports/images_dialog/KappaNeutralArt.png',
-  [1, 59, 444, 54, 44]
+  [1, 59, 444, 54, 44],
 );
 V.set(
   'animate_exports/images_dialog/KarasuNeutralArt.png',
-  [1, 624, 447, 53, 49]
+  [1, 624, 447, 53, 49],
 );
 V.set(
   'animate_exports/images_dialog/Koma1NeutralArt.png',
-  [1, 680, 447, 53, 47]
+  [1, 680, 447, 53, 47],
 );
 V.set(
   'animate_exports/images_dialog/Koma2NeutralArt.png',
-  [1, 230, 490, 51, 49]
+  [1, 230, 490, 51, 49],
 );
 V.set(
   'animate_exports/images_dialog/LittleMonkeyNeutral.png',
-  [1, 59, 391, 56, 50]
+  [1, 59, 391, 56, 50],
 );
 V.set(
   'animate_exports/images_dialog/LuckyAnnoyedArt11.png',
-  [1, 576, 654, 44, 51]
+  [1, 576, 654, 44, 51],
 );
 V.set('animate_exports/images_dialog/LuckyGrinArt.png', [1, 455, 665, 44, 51]);
 V.set('animate_exports/images_dialog/LuckyHappyArt.png', [1, 623, 667, 44, 51]);
 V.set('animate_exports/images_dialog/LuckyHideArt.png', [1, 94, 740, 44, 44]);
 V.set(
   'animate_exports/images_dialog/LuckyNeutralArt11111.png',
-  [1, 670, 667, 44, 51]
+  [1, 670, 667, 44, 51],
 );
 V.set('animate_exports/images_dialog/LuckyRawrArt.png', [1, 150, 670, 44, 51]);
 V.set(
   'animate_exports/images_dialog/LuckyShockedArt.png',
-  [1, 502, 670, 44, 51]
+  [1, 502, 670, 44, 51],
 );
 V.set(
   'animate_exports/images_dialog/LuckySmileSweatArt.png',
-  [1, 0, 673, 44, 51]
+  [1, 0, 673, 44, 51],
 );
 V.set(
   'animate_exports/images_dialog/LuckyStatuteArt.png',
-  [1, 252, 680, 44, 51]
+  [1, 252, 680, 44, 51],
 );
 V.set(
   'animate_exports/images_dialog/LuckyWideEyedSweatArt.png',
-  [1, 96, 686, 44, 51]
+  [1, 96, 686, 44, 51],
 );
 V.set(
   'animate_exports/images_dialog/LuckyWorriedArt.png',
-  [1, 408, 693, 44, 51]
+  [1, 408, 693, 44, 51],
 );
 V.set('animate_exports/images_dialog/MapArt.png', [1, 542, 182, 128, 106]);
 V.set('animate_exports/images_dialog/MapDotsArt.png', [1, 311, 311, 77, 69]);
 V.set(
   'animate_exports/images_dialog/MomoNeutralArt.png',
-  [1, 690, 721, 44, 46]
+  [1, 690, 721, 44, 46],
 );
 V.set(
   'animate_exports/images_dialog/MonkeyNeutralArt.png',
-  [1, 311, 485, 51, 51]
+  [1, 311, 485, 51, 51],
 );
 V.set('animate_exports/images_dialog/NoodleCookArt.png', [1, 52, 598, 47, 48]);
 V.set('animate_exports/images_dialog/OniBakerArt.png', [1, 607, 499, 50, 51]);
 V.set(
   'animate_exports/images_dialog/OniPortraitArt.png',
-  [1, 607, 553, 49, 51]
+  [1, 607, 553, 49, 51],
 );
 V.set(
   'animate_exports/images_dialog/OverworldMenuButtonBrown.png',
-  [1, 697, 799, 22, 22]
+  [1, 697, 799, 22, 22],
 );
 V.set('animate_exports/images_dialog/OwlNeutralArt.png', [1, 592, 345, 61, 46]);
 V.set(
   'animate_exports/images_dialog/PortraitBlackWolfie.png',
-  [1, 143, 724, 44, 46]
+  [1, 143, 724, 44, 46],
 );
 V.set('animate_exports/images_dialog/PortraitCrab.png', [1, 651, 400, 56, 44]);
 V.set(
   'animate_exports/images_dialog/PortraitDustyScroll.png',
-  [1, 408, 747, 44, 44]
+  [1, 408, 747, 44, 44],
 );
 V.set(
   'animate_exports/images_dialog/PortraitFroggy.png',
-  [1, 268, 586, 48, 44]
+  [1, 268, 586, 48, 44],
 );
 V.set(
   'animate_exports/images_dialog/PortraitKijiDad.png',
-  [1, 391, 311, 65, 49]
+  [1, 391, 311, 65, 49],
 );
 V.set(
   'animate_exports/images_dialog/PortraitKijiDad1.png',
-  [1, 459, 311, 65, 49]
+  [1, 459, 311, 65, 49],
 );
 V.set(
   'animate_exports/images_dialog/PortraitKijiKid.png',
-  [1, 136, 342, 65, 45]
+  [1, 136, 342, 65, 45],
 );
 V.set(
   'animate_exports/images_dialog/PortraitMomoDog.png',
-  [1, 361, 695, 44, 51]
+  [1, 361, 695, 44, 51],
 );
 V.set(
   'animate_exports/images_dialog/PortraitMomoMonkey.png',
-  [1, 156, 623, 46, 44]
+  [1, 156, 623, 46, 44],
 );
 V.set(
   'animate_exports/images_dialog/PortraitMomobird.png',
-  [1, 299, 696, 44, 51]
+  [1, 299, 696, 44, 51],
 );
 V.set(
   'animate_exports/images_dialog/PortraitMomodadneutral.png',
-  [1, 197, 699, 44, 50]
+  [1, 197, 699, 44, 50],
 );
 V.set(
   'animate_exports/images_dialog/PortraitMomomomneutral.png',
-  [1, 346, 749, 44, 44]
+  [1, 346, 749, 44, 44],
 );
 V.set(
   'animate_exports/images_dialog/PortraitMomotaro.png',
-  [1, 162, 571, 49, 49]
+  [1, 162, 571, 49, 49],
 );
 V.set(
   'animate_exports/images_dialog/PortraitOtohimeNeutral.png',
-  [1, 408, 638, 44, 52]
+  [1, 408, 638, 44, 52],
 );
 V.set(
   'animate_exports/images_dialog/PortraitRacerAmad.png',
-  [1, 447, 470, 51, 53]
+  [1, 447, 470, 51, 53],
 );
 V.set(
   'animate_exports/images_dialog/PortraitRacerAneutral.png',
-  [1, 368, 474, 51, 53]
+  [1, 368, 474, 51, 53],
 );
 V.set(
   'animate_exports/images_dialog/PortraitSupermountaingirl.png',
-  [1, 55, 491, 51, 48]
+  [1, 55, 491, 51, 48],
 );
 V.set(
   'animate_exports/images_dialog/PortraitWolfie.png',
-  [1, 469, 615, 46, 47]
+  [1, 469, 615, 46, 47],
 );
 V.set(
   'animate_exports/images_dialog/Portraitbirthdaykidhappy.png',
-  [1, 196, 401, 55, 53]
+  [1, 196, 401, 55, 53],
 );
 V.set(
   'animate_exports/images_dialog/Portraitbirthdaykidsad.png',
-  [1, 452, 414, 55, 53]
+  [1, 452, 414, 55, 53],
 );
 V.set(
   'animate_exports/images_dialog/Portraitbirthdaymom.png',
-  [1, 265, 633, 46, 44]
+  [1, 265, 633, 46, 44],
 );
 V.set(
   'animate_exports/images_dialog/Portraitblueleader.png',
-  [1, 592, 394, 56, 50]
+  [1, 592, 394, 56, 50],
 );
 V.set(
   'animate_exports/images_dialog/Portraitgreenleader.png',
-  [1, 513, 398, 56, 45]
+  [1, 513, 398, 56, 45],
 );
 V.set(
   'animate_exports/images_dialog/Portraitkijimunastatue.png',
-  [1, 0, 342, 65, 46]
+  [1, 0, 342, 65, 46],
 );
 V.set(
   'animate_exports/images_dialog/Portraitkijimunastatue1.png',
-  [1, 68, 342, 65, 46]
+  [1, 68, 342, 65, 46],
 );
 V.set(
   'animate_exports/images_dialog/Portraitotohimestatue.png',
-  [1, 205, 644, 44, 52]
+  [1, 205, 644, 44, 52],
 );
 V.set(
   'animate_exports/images_dialog/Portraitowlstatue.png',
-  [1, 673, 182, 72, 46]
+  [1, 673, 182, 72, 46],
 );
 V.set(
   'animate_exports/images_dialog/PortraitracerBmad.png',
-  [1, 659, 557, 49, 50]
+  [1, 659, 557, 49, 50],
 );
 V.set(
   'animate_exports/images_dialog/PortraitracerBneutral.png',
-  [1, 554, 560, 49, 50]
+  [1, 554, 560, 49, 50],
 );
 V.set(
   'animate_exports/images_dialog/Portraitredleader.png',
-  [1, 643, 721, 44, 47]
+  [1, 643, 721, 44, 47],
 );
 V.set(
   'animate_exports/images_dialog/Portraitrugbystatue.png',
-  [1, 389, 418, 55, 53]
+  [1, 389, 418, 55, 53],
 );
 V.set(
   'animate_exports/images_dialog/Portraittanukistatue.png',
-  [1, 109, 539, 50, 44]
+  [1, 109, 539, 50, 44],
 );
 V.set(
   'animate_exports/images_dialog/Portraittengustatue.png',
-  [1, 269, 383, 57, 47]
+  [1, 269, 383, 57, 47],
 );
 V.set(
   'animate_exports/images_dialog/Portraityoichistatue.png',
-  [1, 510, 446, 54, 44]
+  [1, 510, 446, 54, 44],
 );
 V.set(
   'animate_exports/images_dialog/RainBoyNeutralArt.png',
-  [1, 314, 638, 44, 55]
+  [1, 314, 638, 44, 55],
 );
 V.set(
   'animate_exports/images_dialog/RedOniNeutralArt.png',
-  [1, 53, 542, 49, 53]
+  [1, 53, 542, 49, 53],
 );
 V.set(
   'animate_exports/images_dialog/SleepyCatNeutral.png',
-  [1, 502, 724, 44, 46]
+  [1, 502, 724, 44, 46],
 );
 V.set(
   'animate_exports/images_dialog/SnowOwlAvatarArt.png',
-  [1, 291, 750, 44, 44]
+  [1, 291, 750, 44, 44],
 );
 V.set(
   'animate_exports/images_dialog/TanookiNeutralArt.png',
-  [1, 284, 539, 50, 44]
+  [1, 284, 539, 50, 44],
 );
 V.set(
   'animate_exports/images_dialog/TenguNeutralArt.png',
-  [1, 329, 383, 57, 47]
+  [1, 329, 383, 57, 47],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_bat_portrait.png',
-  [1, 527, 613, 46, 54]
+  [1, 527, 613, 46, 54],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_fish_handicap_portrait.png',
-  [1, 105, 586, 48, 46]
+  [1, 105, 586, 48, 46],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_fish_portrait.png',
-  [1, 365, 530, 50, 45]
+  [1, 365, 530, 50, 45],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_grandpa_portrait.png',
-  [1, 337, 578, 48, 57]
+  [1, 337, 578, 48, 57],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_hare_portrait.png',
-  [1, 606, 607, 47, 44]
+  [1, 606, 607, 47, 44],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_kid_portrait.png',
-  [1, 254, 433, 54, 54]
+  [1, 254, 433, 54, 54],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_nova_portrait.png',
-  [1, 0, 462, 52, 54]
+  [1, 0, 462, 52, 54],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_pango_portrait.png',
-  [1, 214, 597, 48, 44]
+  [1, 214, 597, 48, 44],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_seahorse_portrait.png',
-  [1, 163, 519, 50, 49]
+  [1, 163, 519, 50, 49],
 );
 V.set(
   'animate_exports/images_dialog/Town_people_shiba_portrait.png',
-  [1, 0, 623, 46, 47]
+  [1, 0, 623, 46, 47],
 );
 V.set('animate_exports/images_dialog/TrainWorkerArt.png', [1, 0, 519, 50, 50]);
 V.set(
   'animate_exports/images_dialog/TraineeNoodlesArt1.png',
-  [1, 391, 363, 58, 52]
+  [1, 391, 363, 58, 52],
 );
 V.set(
   'animate_exports/images_dialog/TraineeRunArt1.png',
-  [1, 527, 343, 62, 52]
+  [1, 527, 343, 62, 52],
 );
 V.set(
   'animate_exports/images_dialog/TrophyMasterArt.png',
-  [1, 475, 562, 49, 50]
+  [1, 475, 562, 49, 50],
 );
 V.set(
   'animate_exports/images_dialog/UrashimaANeutralrt1.png',
-  [1, 49, 649, 44, 52]
+  [1, 49, 649, 44, 52],
 );
 V.set(
   'animate_exports/images_dialog/UrashimaMomNeutral.png',
-  [1, 455, 719, 44, 48]
+  [1, 455, 719, 44, 48],
 );
 V.set(
   'animate_exports/images_dialog/UshiNeutralArt1.png',
-  [1, 311, 433, 54, 49]
+  [1, 311, 433, 54, 49],
 );
 V.set(
   'animate_exports/images_dialog/WhiteOniAvatarArt.png',
-  [1, 175, 457, 52, 59]
+  [1, 175, 457, 52, 59],
 );
 V.set(
   'animate_exports/images_dialog/YouichiNeutralArt.png',
-  [1, 567, 447, 54, 44]
+  [1, 567, 447, 54, 44],
 );
 V.set(
   'animate_exports/images_dialog/YoungArcherNeutralArt.png',
-  [1, 452, 363, 58, 48]
+  [1, 452, 363, 58, 48],
 );
 V.set('animate_exports/images_dialog/deer_portrait.png', [1, 204, 342, 62, 56]);
 V.set(
   'animate_exports/images_dialog/gatekeeper_portrait.png',
-  [1, 596, 721, 44, 48]
+  [1, 596, 721, 44, 48],
 );
 V.set(
   'animate_exports/images_dialog/kijimunaNeutralArt.png',
-  [1, 118, 439, 54, 49]
+  [1, 118, 439, 54, 49],
 );
 V.set(
   'animate_exports/images_dialog/locksmith_portrait.png',
-  [1, 0, 572, 49, 48]
+  [1, 0, 572, 49, 48],
 );
 V.set(
   'animate_exports/images_dialog/luckyCuriousArt.png',
-  [1, 47, 704, 44, 50]
+  [1, 47, 704, 44, 50],
 );
 V.set('animate_exports/images_dialog/momoBlueArt.png', [1, 0, 727, 44, 46]);
 V.set(
   'animate_exports/images_dialog/otter_portrait.png',
-  [1, 361, 638, 44, 54]
+  [1, 361, 638, 44, 54],
 );
 V.set(
   'animate_exports/images_dialog/porcupine_portrait.png',
-  [1, 673, 231, 71, 52]
+  [1, 673, 231, 71, 52],
 );
 V.set('animate_exports/images_dialog/portait_angry.png', [1, 136, 390, 57, 46]);
 V.set(
   'animate_exports/images_dialog/sister1_portrait.png',
-  [1, 102, 635, 45, 48]
+  [1, 102, 635, 45, 48],
 );
 V.set(
   'animate_exports/images_dialog/sister2_portrait.png',
-  [1, 549, 708, 44, 49]
+  [1, 549, 708, 44, 49],
 );
 V.set(
   'animate_exports/images_dialog/sister3_portrait.png',
-  [1, 422, 526, 50, 47]
+  [1, 422, 526, 50, 47],
 );
 V.set('animate_exports/images_dialog/yellowleader.png', [1, 680, 497, 50, 57]);
 V.set('animate_exports/images_hud/Bitmap4.png', [1, 726, 847, 18, 18]);
@@ -30091,7 +30046,7 @@ V.set('animate_exports/images_hud/Bitmap6.png', [1, 388, 578, 26, 26]);
 V.set('animate_exports/images_hud/CloseButtonBrown.png', [1, 722, 799, 22, 22]);
 V.set(
   'animate_exports/images_hud/OverworldMenuButtonBrown.png',
-  [1, 637, 800, 22, 22]
+  [1, 637, 800, 22, 22],
 );
 V.set('animate_exports/images_hud/PauseButtonBrown.png', [1, 569, 801, 22, 22]);
 V.set('animate_exports/images_menus/ArcheryIcon.png', [1, 567, 826, 19, 18]);
@@ -30174,7 +30129,7 @@ V.set('animate_exports/images_menus/BlackDotArt.png', [1, 118, 391, 14, 14]);
 V.set('animate_exports/images_menus/ClimbIcon1.png', [1, 589, 826, 19, 18]);
 V.set(
   'animate_exports/images_menus/ControlsButtonBG.png',
-  [1, 622, 99, 119, 21]
+  [1, 622, 99, 119, 21],
 );
 V.set('animate_exports/images_menus/ControlsFocus.png', [1, 388, 607, 26, 26]);
 V.set('animate_exports/images_menus/ControlsIdle.png', [1, 724, 317, 24, 24]);
@@ -30199,7 +30154,7 @@ V.set('animate_exports/images_menus/LuckyIdleSArt2.png', [1, 684, 847, 18, 22]);
 V.set('animate_exports/images_menus/LuckyIdleSArt3.png', [1, 705, 847, 18, 22]);
 V.set(
   'animate_exports/images_menus/LuckyLocationIconArt.png',
-  [1, 733, 497, 14, 13]
+  [1, 733, 497, 14, 13],
 );
 V.set('animate_exports/images_menus/MarathonIcon.png', [1, 116, 827, 19, 18]);
 V.set('animate_exports/images_menus/NoStarsArt.png', [1, 622, 163, 18, 4]);
@@ -30211,39 +30166,39 @@ V.set('animate_exports/images_menus/PongIcon1.png', [1, 138, 827, 19, 18]);
 V.set('animate_exports/images_menus/RugbyIcon11.png', [1, 472, 827, 19, 18]);
 V.set(
   'animate_exports/images_menus/ScrollRotateArt0.png',
-  [1, 118, 408, 14, 14]
+  [1, 118, 408, 14, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt1.png',
-  [1, 528, 242, 10, 14]
+  [1, 528, 242, 10, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt2.png',
-  [1, 742, 123, 6, 14]
+  [1, 742, 123, 6, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt3.png',
-  [1, 528, 259, 10, 14]
+  [1, 528, 259, 10, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt4.png',
-  [1, 175, 439, 14, 14]
+  [1, 175, 439, 14, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt5.png',
-  [1, 513, 363, 10, 14]
+  [1, 513, 363, 10, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt6.png',
-  [1, 739, 379, 7, 14]
+  [1, 739, 379, 7, 14],
 );
 V.set(
   'animate_exports/images_menus/ScrollRotateArt7.png',
-  [1, 254, 401, 11, 14]
+  [1, 254, 401, 11, 14],
 );
 V.set(
   'animate_exports/images_menus/SelectedIconCircleArt.png',
-  [1, 304, 797, 23, 22]
+  [1, 304, 797, 23, 22],
 );
 V.set('animate_exports/images_menus/SettingsFocus.png', [1, 455, 770, 26, 26]);
 V.set('animate_exports/images_menus/SettingsIdle.png', [1, 251, 781, 24, 24]);
@@ -30260,30 +30215,30 @@ V.set('animate_exports/images_menus/UshiArt2.png', [1, 527, 590, 20, 19]);
 V.set('animate_exports/images_menus/UshiArt_1.png', [1, 572, 421, 16, 20]);
 V.set(
   'animate_exports/images_menus/WhiteCircleFrameArt11.png',
-  [1, 251, 808, 21, 20]
+  [1, 251, 808, 21, 20],
 );
 V.set(
   'animate_exports/images_menus/YellowDangoArt1.png',
-  [1, 190, 752, 30, 30]
+  [1, 190, 752, 30, 30],
 );
 V.set(
   'animate_exports/images_menus/YellowDangoArt2.png',
-  [1, 695, 147, 35, 27]
+  [1, 695, 147, 35, 27],
 );
 V.set(
   'animate_exports/images_menus/YellowDangoArt3.png',
-  [1, 672, 799, 22, 43]
+  [1, 672, 799, 22, 43],
 );
 V.set('animate_exports/images_menus/back.png', [1, 594, 801, 22, 22]);
 V.set('animate_exports/images_menus/backfocus.png', [1, 137, 802, 22, 22]);
 V.set('animate_exports/images_menus/closeButton.png', [1, 722, 799, 22, 22]);
 V.set(
   'animate_exports/images_menus/closeButtonFocus.png',
-  [1, 472, 802, 22, 22]
+  [1, 472, 802, 22, 22],
 );
 V.set(
   'animate_exports/images_menus/controllerFocus.png',
-  [1, 110, 848, 18, 11]
+  [1, 110, 848, 18, 11],
 );
 V.set('animate_exports/images_menus/controllerIdle.png', [1, 131, 848, 18, 11]);
 V.set('animate_exports/images_menus/copyFocus.png', [1, 719, 770, 26, 26]);
@@ -30298,38 +30253,38 @@ V.set('animate_exports/images_menus/inariArt.png', [1, 660, 499, 16, 20]);
 V.set('animate_exports/images_menus/inariArt_1.png', [1, 660, 499, 16, 20]);
 V.set(
   'animate_exports/images_menus/indicatorAction.png',
-  [1, 254, 418, 11, 11]
+  [1, 254, 418, 11, 11],
 );
 V.set(
   'animate_exports/images_menus/indicatorActionMobile.png',
-  [1, 736, 443, 11, 11]
+  [1, 736, 443, 11, 11],
 );
 V.set(
   'animate_exports/images_menus/indicatorActionMobilePressed.png',
-  [1, 736, 457, 11, 11]
+  [1, 736, 457, 11, 11],
 );
 V.set(
   'animate_exports/images_menus/indicatorActionPressed.png',
-  [1, 118, 425, 11, 10]
+  [1, 118, 425, 11, 10],
 );
 V.set('animate_exports/images_menus/indicatorDown.png', [1, 368, 458, 11, 11]);
 V.set(
   'animate_exports/images_menus/indicatorJoystick.png',
-  [1, 643, 163, 5, 5]
+  [1, 643, 163, 5, 5],
 );
 V.set(
   'animate_exports/images_menus/indicatorJoystickBase.png',
-  [1, 736, 471, 11, 11]
+  [1, 736, 471, 11, 11],
 );
 V.set('animate_exports/images_menus/indicatorLeft.png', [1, 733, 513, 11, 11]);
 V.set(
   'animate_exports/images_menus/indicatorLeft_1.png',
-  [1, 733, 513, 11, 11]
+  [1, 733, 513, 11, 11],
 );
 V.set('animate_exports/images_menus/indicatorRight.png', [1, 733, 527, 11, 11]);
 V.set(
   'animate_exports/images_menus/indicatorRight_1.png',
-  [1, 733, 527, 11, 11]
+  [1, 733, 527, 11, 11],
 );
 V.set('animate_exports/images_menus/indicatorUp.png', [1, 268, 542, 11, 11]);
 V.set('animate_exports/images_menus/keyboardFocus.png', [1, 717, 379, 19, 11]);
@@ -30348,59 +30303,59 @@ V.set('animate_exports/images_menus/twitterIdle.png', [1, 420, 794, 24, 24]);
 V.set('animate_exports/images_menus/valueBG.png', [1, 622, 147, 70, 13]);
 V.set(
   'animate_exports/images_cutscene/ARcheryGravel1Edge1Art.png',
-  [2, 414, 956, 16, 16]
+  [2, 414, 956, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryArrowBoulder1Art.png',
-  [2, 696, 905, 42, 48]
+  [2, 696, 905, 42, 48],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryBoulder3Art.png',
-  [2, 880, 360, 28, 31]
+  [2, 880, 360, 28, 31],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryBoulder4Art.png',
-  [2, 51, 839, 37, 39]
+  [2, 51, 839, 37, 39],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryDock1Art.png',
-  [2, 433, 956, 16, 16]
+  [2, 433, 956, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryLargeGravel1Art.png',
-  [2, 744, 803, 48, 48]
+  [2, 744, 803, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/ArcherySignArt.png',
-  [2, 299, 690, 19, 18]
+  [2, 299, 690, 19, 18],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryTree1Art.png',
-  [2, 508, 905, 42, 52]
+  [2, 508, 905, 42, 52],
 );
 V.set(
   'animate_exports/images_cutscene/ArcheryTree2Art.png',
-  [2, 207, 796, 52, 60]
+  [2, 207, 796, 52, 60],
 );
 V.set(
   'animate_exports/images_cutscene/BambooTree1Art.png',
-  [2, 297, 741, 64, 108]
+  [2, 297, 741, 64, 108],
 );
 V.set(
   'animate_exports/images_cutscene/BambooTree2Art.png',
-  [2, 646, 665, 103, 76]
+  [2, 646, 665, 103, 76],
 );
 V.set(
   'animate_exports/images_cutscene/BambooTree3Art.png',
-  [2, 93, 794, 52, 84]
+  [2, 93, 794, 52, 84],
 );
 V.set(
   'animate_exports/images_cutscene/BigCatNeutralArt.png',
-  [2, 297, 903, 44, 44]
+  [2, 297, 903, 44, 44],
 );
 V.set(
   'animate_exports/images_cutscene/BirdgeShadowArt.png',
-  [2, 695, 956, 16, 16]
+  [2, 695, 956, 16, 16],
 );
 V.set('animate_exports/images_cutscene/Bitmap204.png', [2, 507, 0, 320, 180]);
 V.set('animate_exports/images_cutscene/Bitmap205.png', [2, 323, 549, 320, 61]);
@@ -30449,118 +30404,118 @@ V.set('animate_exports/images_cutscene/Bitmap727.png', [2, 415, 896, 48, 3]);
 V.set('animate_exports/images_cutscene/BoundBitmap.png', [2, 830, 182, 72, 72]);
 V.set(
   'animate_exports/images_cutscene/BoundBitmap_1.png',
-  [2, 830, 182, 72, 72]
+  [2, 830, 182, 72, 72],
 );
 V.set('animate_exports/images_cutscene/Bridgefloor.png', [2, 231, 952, 16, 16]);
 V.set(
   'animate_exports/images_cutscene/BuildingShadowArt.png',
-  [2, 830, 257, 66, 53]
+  [2, 830, 257, 66, 53],
 );
 V.set('animate_exports/images_cutscene/Bush.png', [2, 461, 341, 33, 21]);
 V.set(
   'animate_exports/images_cutscene/ChampionFacingPlayer_011.png',
-  [2, 741, 917, 40, 50]
+  [2, 741, 917, 40, 50],
 );
 V.set(
   'animate_exports/images_cutscene/ChampionFacingPlayer_1.png',
-  [2, 784, 917, 40, 50]
+  [2, 784, 917, 40, 50],
 );
 V.set(
   'animate_exports/images_cutscene/ChampionStandin.png',
-  [2, 827, 917, 39, 46]
+  [2, 827, 917, 39, 46],
 );
 V.set(
   'animate_exports/images_cutscene/CharacterShadowArt.png',
-  [2, 895, 423, 12, 3]
+  [2, 895, 423, 12, 3],
 );
 V.set('animate_exports/images_cutscene/CloseIcon.png', [2, 820, 788, 9, 7]);
 V.set(
   'animate_exports/images_cutscene/CrabSpriteArt1.png',
-  [2, 481, 950, 16, 23]
+  [2, 481, 950, 16, 23],
 );
 V.set(
   'animate_exports/images_cutscene/CrabSpriteArt2.png',
-  [2, 543, 793, 12, 18]
+  [2, 543, 793, 12, 18],
 );
 V.set(
   'animate_exports/images_cutscene/CreditsDistantIslandArt01.png',
-  [2, 0, 130, 504, 127]
+  [2, 0, 130, 504, 127],
 );
 V.set(
   'animate_exports/images_cutscene/CreditsDockArt.png',
-  [2, 323, 341, 135, 16]
+  [2, 323, 341, 135, 16],
 );
 V.set(
   'animate_exports/images_cutscene/CreditsLuckyBoatArt01.png',
-  [2, 193, 910, 42, 39]
+  [2, 193, 910, 42, 39],
 );
 V.set(
   'animate_exports/images_cutscene/CreditsSeaArt.png',
-  [2, 323, 613, 320, 61]
+  [2, 323, 613, 320, 61],
 );
 V.set(
   'animate_exports/images_cutscene/CreditsSkyArt.png',
-  [2, 507, 0, 320, 180]
+  [2, 507, 0, 320, 180],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt1.png',
-  [2, 190, 973, 16, 14]
+  [2, 190, 973, 16, 14],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt2.png',
-  [2, 318, 972, 16, 12]
+  [2, 318, 972, 16, 12],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt3.png',
-  [2, 752, 716, 16, 5]
+  [2, 752, 716, 16, 5],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt4.png',
-  [2, 880, 394, 16, 4]
+  [2, 880, 394, 16, 4],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt5.png',
-  [2, 598, 972, 16, 10]
+  [2, 598, 972, 16, 10],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt6.png',
-  [2, 209, 973, 16, 13]
+  [2, 209, 973, 16, 13],
 );
 V.set(
   'animate_exports/images_cutscene/DarkBeachWaveArt7.png',
-  [2, 876, 423, 16, 7]
+  [2, 876, 423, 16, 7],
 );
 V.set(
   'animate_exports/images_cutscene/DarkSandWaveArt1.png',
-  [2, 212, 952, 16, 17]
+  [2, 212, 952, 16, 17],
 );
 V.set(
   'animate_exports/images_cutscene/DarkSandWaveArt2.png',
-  [2, 617, 954, 16, 17]
+  [2, 617, 954, 16, 17],
 );
 V.set(
   'animate_exports/images_cutscene/DarkSandWaveArt3.png',
-  [2, 250, 957, 16, 16]
+  [2, 250, 957, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/DarkSandWaveArt4.png',
-  [2, 269, 957, 16, 16]
+  [2, 269, 957, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/DarkSandWaveArt5.png',
-  [2, 553, 958, 16, 16]
+  [2, 553, 958, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/DarkSandWaveArt6.png',
-  [2, 18, 975, 15, 15]
+  [2, 18, 975, 15, 15],
 );
 V.set(
   'animate_exports/images_cutscene/DialogueFillArt.png',
-  [2, 646, 434, 210, 49]
+  [2, 646, 434, 210, 49],
 );
 V.set(
   'animate_exports/images_cutscene/DialogueFrameArt.png',
-  [2, 646, 486, 210, 49]
+  [2, 646, 486, 210, 49],
 );
 V.set('animate_exports/images_cutscene/FanArt1.png', [2, 416, 975, 14, 17]);
 V.set('animate_exports/images_cutscene/FanArt2.png', [2, 433, 975, 14, 17]);
@@ -30568,245 +30523,245 @@ V.set('animate_exports/images_cutscene/Field1Art.png', [2, 500, 960, 16, 16]);
 V.set('animate_exports/images_cutscene/Field1Art_1.png', [2, 500, 960, 16, 16]);
 V.set(
   'animate_exports/images_cutscene/Field1SideEdgeArt.png',
-  [2, 415, 822, 9, 16]
+  [2, 415, 822, 9, 16],
 );
 V.set('animate_exports/images_cutscene/Field2Art.png', [2, 519, 960, 16, 16]);
 V.set(
   'animate_exports/images_cutscene/Field2SideEdgeArt.png',
-  [2, 897, 834, 8, 16]
+  [2, 897, 834, 8, 16],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroBodyArt1.png',
-  [2, 777, 638, 118, 84]
+  [2, 777, 638, 118, 84],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroBodyArt2.png',
-  [2, 777, 556, 128, 79]
+  [2, 777, 556, 128, 79],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroHeadArt1.png',
-  [2, 687, 744, 61, 28]
+  [2, 687, 744, 61, 28],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroHeadArt2.png',
-  [2, 559, 741, 61, 30]
+  [2, 559, 741, 61, 30],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroHeadArt3.png',
-  [2, 830, 313, 64, 27]
+  [2, 830, 313, 64, 27],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroHeadArt4.png',
-  [2, 751, 746, 58, 38]
+  [2, 751, 746, 58, 38],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroHeadArt5.png',
-  [2, 559, 774, 55, 53]
+  [2, 559, 774, 55, 53],
 );
 V.set(
   'animate_exports/images_cutscene/FukuroHeadArt6.png',
-  [2, 623, 744, 61, 29]
+  [2, 623, 744, 61, 29],
 );
 V.set(
   'animate_exports/images_cutscene/Grass1DiagonalCornerEdge1Art.png',
-  [2, 231, 971, 16, 15]
+  [2, 231, 971, 16, 15],
 );
 V.set(
   'animate_exports/images_cutscene/Grass1TopEdge1.png',
-  [2, 299, 732, 16, 3]
+  [2, 299, 732, 16, 3],
 );
 V.set(
   'animate_exports/images_cutscene/Grass2SideEdgeArt.png',
-  [2, 93, 735, 4, 16]
+  [2, 93, 735, 4, 16],
 );
 V.set(
   'animate_exports/images_cutscene/Grass2TopEdgeArt.png',
-  [2, 801, 788, 16, 3]
+  [2, 801, 788, 16, 3],
 );
 V.set(
   'animate_exports/images_cutscene/HalfPavement1Art.png',
-  [2, 770, 854, 16, 8]
+  [2, 770, 854, 16, 8],
 );
 V.set(
   'animate_exports/images_cutscene/InariNeutralArt.png',
-  [2, 859, 434, 49, 52]
+  [2, 859, 434, 49, 52],
 );
 V.set('animate_exports/images_cutscene/KappaArt.png', [2, 380, 962, 16, 16]);
 V.set('animate_exports/images_cutscene/KappaArt2.png', [2, 636, 954, 16, 17]);
 V.set(
   'animate_exports/images_cutscene/KappaNeutralArt.png',
-  [2, 617, 776, 54, 44]
+  [2, 617, 776, 54, 44],
 );
 V.set(
   'animate_exports/images_cutscene/KarasuNeutralArt.png',
-  [2, 431, 793, 53, 49]
+  [2, 431, 793, 53, 49],
 );
 V.set(
   'animate_exports/images_cutscene/KijimunaIdleArt1.png',
-  [2, 752, 665, 20, 27]
+  [2, 752, 665, 20, 27],
 );
 V.set(
   'animate_exports/images_cutscene/KijimunaIdleArt2.png',
-  [2, 389, 909, 22, 26]
+  [2, 389, 909, 22, 26],
 );
 V.set('animate_exports/images_cutscene/Koma1Art11.png', [2, 598, 951, 16, 18]);
 V.set('animate_exports/images_cutscene/Koma1Art2.png', [2, 0, 955, 16, 17]);
 V.set(
   'animate_exports/images_cutscene/Koma1NeutralArt.png',
-  [2, 487, 793, 53, 47]
+  [2, 487, 793, 53, 47],
 );
 V.set('animate_exports/images_cutscene/Koma2Art1.png', [2, 318, 950, 18, 19]);
 V.set('animate_exports/images_cutscene/Koma2Art211.png', [2, 339, 951, 18, 19]);
 V.set(
   'animate_exports/images_cutscene/Koma2NeutralArt.png',
-  [2, 148, 797, 51, 49]
+  [2, 148, 797, 51, 49],
 );
 V.set(
   'animate_exports/images_cutscene/LArgeMountainBottomEdgeWaterArt1.png',
-  [2, 0, 890, 48, 8]
+  [2, 0, 890, 48, 8],
 );
 V.set(
   'animate_exports/images_cutscene/LArgeMountainSideEdgeArt1.png',
-  [2, 905, 182, 3, 48]
+  [2, 905, 182, 3, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LArgeWater2Art3.png',
-  [2, 364, 807, 48, 48]
+  [2, 364, 807, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeCobblestone1Art.png',
-  [2, 795, 815, 48, 48]
+  [2, 795, 815, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeDarkGrass1Art.png',
-  [2, 846, 815, 48, 48]
+  [2, 846, 815, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeField1Art.png',
-  [2, 617, 823, 48, 48]
+  [2, 617, 823, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeField1Art1.png',
-  [2, 617, 823, 48, 48]
+  [2, 617, 823, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeField1SideEdge1Art.png',
-  [2, 899, 257, 9, 48]
+  [2, 899, 257, 9, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeField1SideEdge1Art11.png',
-  [2, 898, 638, 10, 48]
+  [2, 898, 638, 10, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeField2Art.png',
-  [2, 668, 827, 48, 48]
+  [2, 668, 827, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeField2SideEdgeArt.png',
-  [2, 674, 776, 9, 48]
+  [2, 674, 776, 9, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGardenGrassBottomEdgeArt.png',
-  [2, 466, 894, 48, 8]
+  [2, 466, 894, 48, 8],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass1Art.png',
-  [2, 543, 830, 48, 48]
+  [2, 543, 830, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass1Art_1.png',
-  [2, 543, 830, 48, 48]
+  [2, 543, 830, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass1Side1Art.png',
-  [2, 674, 929, 18, 48]
+  [2, 674, 929, 18, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass1SideEdge2Art.png',
-  [2, 288, 957, 4, 48]
+  [2, 288, 957, 4, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass1TopEdge1Art.png',
-  [2, 859, 523, 48, 10]
+  [2, 859, 523, 48, 10],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass1TopEdge1Art_1.png',
-  [2, 859, 523, 48, 10]
+  [2, 859, 523, 48, 10],
 );
 V.set(
   'animate_exports/images_cutscene/LargeGrass2TopEdgeArt.png',
-  [2, 538, 881, 48, 10]
+  [2, 538, 881, 48, 10],
 );
 V.set(
   'animate_exports/images_cutscene/LargeHotSpringArt2.png',
-  [2, 462, 905, 43, 42]
+  [2, 462, 905, 43, 42],
 );
 V.set(
   'animate_exports/images_cutscene/LargeHotSpringArt3.png',
-  [2, 51, 898, 45, 41]
+  [2, 51, 898, 45, 41],
 );
 V.set(
   'animate_exports/images_cutscene/LargeMountain2Art2.png',
-  [2, 0, 839, 48, 48]
+  [2, 0, 839, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeMountain2TopEdgeShadowArt.png',
-  [2, 51, 881, 48, 14]
+  [2, 51, 881, 48, 14],
 );
 V.set(
   'animate_exports/images_cutscene/LargeMountainBottomEdgeWaterArt2.png',
-  [2, 517, 894, 48, 8]
+  [2, 517, 894, 48, 8],
 );
 V.set('animate_exports/images_cutscene/LargeWa.png', [2, 487, 843, 48, 48]);
 V.set(
   'animate_exports/images_cutscene/LargeWater1Art2.png',
-  [2, 415, 845, 48, 48]
+  [2, 415, 845, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeWater1Art3.png',
-  [2, 148, 849, 48, 48]
+  [2, 148, 849, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeWater1Art4.png',
-  [2, 415, 845, 48, 48]
+  [2, 415, 845, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeWater1Art5.png',
-  [2, 262, 852, 48, 48]
+  [2, 262, 852, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeWater2Art1.png',
-  [2, 719, 854, 48, 48]
+  [2, 719, 854, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeWater3Art1.png',
-  [2, 487, 843, 48, 48]
+  [2, 487, 843, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LargeWater3Art2.png',
-  [2, 313, 852, 48, 48]
+  [2, 313, 852, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/LuckyAnnoyedArt1.png',
-  [2, 0, 901, 44, 51]
+  [2, 0, 901, 44, 51],
 );
 V.set(
   'animate_exports/images_cutscene/LuckyIdleNArt.png',
-  [2, 579, 951, 16, 21]
+  [2, 579, 951, 16, 21],
 );
 V.set('animate_exports/images_cutscene/LuckyIdleS.png', [2, 719, 827, 18, 22]);
 V.set(
   'animate_exports/images_cutscene/LuckyNeutralArt.png',
-  [2, 415, 902, 44, 51]
+  [2, 415, 902, 44, 51],
 );
 V.set(
   'animate_exports/images_cutscene/LuckyWalkSArt4.png',
-  [2, 0, 975, 15, 20]
+  [2, 0, 975, 15, 20],
 );
 V.set('animate_exports/images_cutscene/LuckyWinArt.png', [2, 696, 878, 18, 21]);
 V.set(
   'animate_exports/images_cutscene/LuckyWorriedArt.png',
-  [2, 250, 903, 44, 51]
+  [2, 250, 903, 44, 51],
 );
 V.set('animate_exports/images_cutscene/MapArt.png', [2, 646, 556, 128, 106]);
 V.set('animate_exports/images_cutscene/MapDotsArt.png', [2, 830, 0, 77, 69]);
@@ -30814,734 +30769,734 @@ V.set('animate_exports/images_cutscene/MapleTree.png', [2, 101, 690, 96, 84]);
 V.set('animate_exports/images_cutscene/MapleTree2.png', [2, 851, 725, 57, 70]);
 V.set(
   'animate_exports/images_cutscene/MossyRockArt.png',
-  [2, 102, 881, 24, 11]
+  [2, 102, 881, 24, 11],
 );
 V.set(
   'animate_exports/images_cutscene/Mountain2Art.png',
-  [2, 869, 964, 16, 16]
+  [2, 869, 964, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/Mountain2SideEdge2Art.png',
-  [2, 905, 233, 2, 16]
+  [2, 905, 233, 2, 16],
 );
 V.set(
   'animate_exports/images_cutscene/Mountain2TopEdgeShadow1Art.png',
-  [2, 337, 973, 16, 12]
+  [2, 337, 973, 16, 12],
 );
 V.set(
   'animate_exports/images_cutscene/MountainBottomEdgeWaterArt1.png',
-  [2, 617, 974, 16, 10]
+  [2, 617, 974, 16, 10],
 );
 V.set(
   'animate_exports/images_cutscene/MountainBottomEdgeWaterArt2.png',
-  [2, 636, 974, 16, 10]
+  [2, 636, 974, 16, 10],
 );
 V.set(
   'animate_exports/images_cutscene/NewLArgeWater1Art1.png',
-  [2, 364, 858, 48, 48]
+  [2, 364, 858, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/NewLargeWater1Art2.png',
-  [2, 199, 859, 48, 48]
+  [2, 199, 859, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/NewLargeWater2Art.png',
-  [2, 770, 866, 48, 48]
+  [2, 770, 866, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/NewWater1Art1.png',
-  [2, 888, 964, 16, 16]
+  [2, 888, 964, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/NewWater1Art2.png',
-  [2, 38, 966, 16, 16]
+  [2, 38, 966, 16, 16],
 );
 V.set('animate_exports/images_cutscene/OtohimeArt1.png', [2, 99, 898, 44, 70]);
 V.set('animate_exports/images_cutscene/OtohimeArt2.png', [2, 146, 900, 44, 69]);
 V.set(
   'animate_exports/images_cutscene/PavementArt1.png',
-  [2, 827, 966, 16, 16]
+  [2, 827, 966, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/PavementArt1111.png',
-  [2, 827, 966, 16, 16]
+  [2, 827, 966, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/PineTree2Art11.png',
-  [2, 462, 950, 16, 30]
+  [2, 462, 950, 16, 30],
 );
 V.set(
   'animate_exports/images_cutscene/PineTree3Art11.png',
-  [2, 264, 780, 28, 51]
+  [2, 264, 780, 28, 51],
 );
 V.set(
   'animate_exports/images_cutscene/PineTreeArt111.png',
-  [2, 472, 260, 30, 57]
+  [2, 472, 260, 30, 57],
 );
 V.set('animate_exports/images_cutscene/PingPongBall.png', [2, 497, 353, 4, 4]);
 V.set(
   'animate_exports/images_cutscene/PingPongTable1Art.png',
-  [2, 364, 741, 64, 63]
+  [2, 364, 741, 64, 63],
 );
 V.set(
   'animate_exports/images_cutscene/PlayButtonArt1.png',
-  [2, 389, 938, 22, 21]
+  [2, 389, 938, 22, 21],
 );
 V.set('animate_exports/images_cutscene/PortalCircle.png', [2, 887, 343, 17, 9]);
 V.set(
   'animate_exports/images_cutscene/PortalGlowArt.png',
-  [2, 466, 845, 17, 24]
+  [2, 466, 845, 17, 24],
 );
 V.set(
   'animate_exports/images_cutscene/PortalSparklesArt1.png',
-  [2, 553, 932, 23, 23]
+  [2, 553, 932, 23, 23],
 );
 V.set(
   'animate_exports/images_cutscene/PortalSparklesArt2.png',
-  [2, 466, 872, 17, 17]
+  [2, 466, 872, 17, 17],
 );
 V.set(
   'animate_exports/images_cutscene/PortalSparklesArt3.png',
-  [2, 360, 951, 17, 21]
+  [2, 360, 951, 17, 21],
 );
 V.set(
   'animate_exports/images_cutscene/RedBridgeRail1Art.png',
-  [2, 193, 952, 16, 18]
+  [2, 193, 952, 16, 18],
 );
 V.set('animate_exports/images_cutscene/RedCircleArt.png', [2, 47, 942, 22, 21]);
 V.set('animate_exports/images_cutscene/RedGate1Art.png', [2, 431, 741, 61, 49]);
 V.set(
   'animate_exports/images_cutscene/RedOniIdleArt1.png',
-  [2, 812, 746, 34, 39]
+  [2, 812, 746, 34, 39],
 );
 V.set(
   'animate_exports/images_cutscene/RedOniIdleArt2.png',
-  [2, 872, 866, 36, 38]
+  [2, 872, 866, 36, 38],
 );
 V.set(
   'animate_exports/images_cutscene/Rock1SideShadowSmallArt.png',
-  [2, 655, 954, 15, 48]
+  [2, 655, 954, 15, 48],
 );
 V.set(
   'animate_exports/images_cutscene/RockPeak1Art.png',
-  [2, 869, 917, 39, 44]
+  [2, 869, 917, 39, 44],
 );
 V.set(
   'animate_exports/images_cutscene/RockSideEdge1Art.png',
-  [2, 450, 975, 7, 48]
+  [2, 450, 975, 7, 48],
 );
 V.set('animate_exports/images_cutscene/Sand2WaveArt.png', [2, 19, 955, 16, 17]);
 V.set(
   'animate_exports/images_cutscene/Sand2WaveArt2.png',
-  [2, 538, 977, 13, 13]
+  [2, 538, 977, 13, 13],
 );
 V.set(
   'animate_exports/images_cutscene/Sand2WaveArt3.png',
-  [2, 846, 966, 16, 16]
+  [2, 846, 966, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/Sand2WaveArt4.png',
-  [2, 733, 970, 16, 16]
+  [2, 733, 970, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt0.png',
-  [2, 572, 975, 14, 14]
+  [2, 572, 975, 14, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt1.png',
-  [2, 898, 536, 10, 14]
+  [2, 898, 536, 10, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt2.png',
-  [2, 497, 336, 6, 14]
+  [2, 497, 336, 6, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt3.png',
-  [2, 898, 689, 10, 14]
+  [2, 898, 689, 10, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt4.png',
-  [2, 695, 975, 14, 14]
+  [2, 695, 975, 14, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt5.png',
-  [2, 898, 706, 10, 14]
+  [2, 898, 706, 10, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt6.png',
-  [2, 250, 882, 7, 14]
+  [2, 250, 882, 7, 14],
 );
 V.set(
   'animate_exports/images_cutscene/ScrollRotateArt7.png',
-  [2, 897, 313, 11, 14]
+  [2, 897, 313, 11, 14],
 );
 V.set('animate_exports/images_cutscene/SeaNightArt.png', [2, 0, 626, 320, 61]);
 V.set(
   'animate_exports/images_cutscene/SeaSunsetArt.png',
-  [2, 323, 677, 320, 61]
+  [2, 323, 677, 320, 61],
 );
 V.set(
   'animate_exports/images_cutscene/SkyNightArt.png',
-  [2, 507, 183, 320, 180]
+  [2, 507, 183, 320, 180],
 );
 V.set(
   'animate_exports/images_cutscene/SkyNightArt11.png',
-  [2, 0, 260, 320, 180]
+  [2, 0, 260, 320, 180],
 );
 V.set(
   'animate_exports/images_cutscene/SkySunsetArt.png',
-  [2, 323, 366, 320, 180]
+  [2, 323, 366, 320, 180],
 );
 V.set(
   'animate_exports/images_cutscene/SpeechBubbleArt1.png',
-  [2, 752, 970, 16, 16]
+  [2, 752, 970, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/SpeechBubbleArt2.png',
-  [2, 771, 970, 16, 16]
+  [2, 771, 970, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/SpeechBubbleArt3.png',
-  [2, 790, 970, 16, 16]
+  [2, 790, 970, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/SpeechBubbleArt4.png',
-  [2, 57, 971, 16, 16]
+  [2, 57, 971, 16, 16],
 );
 V.set('animate_exports/images_cutscene/Stone3Art.png', [2, 553, 905, 37, 24]);
 V.set(
   'animate_exports/images_cutscene/StoneGateArt11.png',
-  [2, 495, 741, 61, 49]
+  [2, 495, 741, 61, 49],
 );
 V.set(
   'animate_exports/images_cutscene/StoneLantern1Art.png',
-  [2, 594, 830, 18, 34]
+  [2, 594, 830, 18, 34],
 );
 V.set(
   'animate_exports/images_cutscene/StoneLantern1Art11.png',
-  [2, 594, 830, 18, 34]
+  [2, 594, 830, 18, 34],
 );
 V.set(
   'animate_exports/images_cutscene/StoneStairs2Art.png',
-  [2, 76, 971, 16, 16]
+  [2, 76, 971, 16, 16],
 );
 V.set('animate_exports/images_cutscene/SwimSignArt.png', [2, 752, 695, 19, 18]);
 V.set(
   'animate_exports/images_cutscene/TableTennisSignArt.png',
-  [2, 299, 711, 19, 18]
+  [2, 299, 711, 19, 18],
 );
 V.set('animate_exports/images_cutscene/TargetArt2.png', [2, 297, 950, 18, 25]);
 V.set(
   'animate_exports/images_cutscene/TargetArt2copy.png',
-  [2, 72, 942, 18, 26]
+  [2, 72, 942, 18, 26],
 );
 V.set('animate_exports/images_cutscene/Tengu1.png', [2, 830, 127, 75, 52]);
 V.set('animate_exports/images_cutscene/Tengu2.png', [2, 830, 72, 77, 52]);
 V.set(
   'animate_exports/images_cutscene/UshiNeutralArt.png',
-  [2, 687, 775, 54, 49]
+  [2, 687, 775, 54, 49],
 );
 V.set('animate_exports/images_cutscene/Water1Art2.png', [2, 95, 971, 16, 16]);
 V.set('animate_exports/images_cutscene/Water1Art4.png', [2, 114, 971, 16, 16]);
 V.set('animate_exports/images_cutscene/Water1Art5.png', [2, 133, 972, 16, 16]);
 V.set(
   'animate_exports/images_cutscene/WillowTree1Art.png',
-  [2, 0, 735, 90, 101]
+  [2, 0, 735, 90, 101],
 );
 V.set(
   'animate_exports/images_cutscene/WoodLanternPoleArt.png',
-  [2, 399, 975, 14, 38]
+  [2, 399, 975, 14, 38],
 );
 V.set(
   'animate_exports/images_cutscene/WoodLanternPoleArt_1.png',
-  [2, 399, 975, 14, 38]
+  [2, 399, 975, 14, 38],
 );
 V.set(
   'animate_exports/images_cutscene/_1x1DarkSand1.png',
-  [2, 152, 972, 16, 16]
+  [2, 152, 972, 16, 16],
 );
 V.set(
   'animate_exports/images_cutscene/_3x3GardenGrass.png',
-  [2, 821, 866, 48, 48]
+  [2, 821, 866, 48, 48],
 );
 V.set(
   'animate_exports/images_cutscene/_3x3Syncwater.png',
-  [2, 594, 874, 48, 48]
+  [2, 594, 874, 48, 48],
 );
 V.set('animate_exports/images_cutscene/_3x3water.png', [2, 645, 878, 48, 48]);
 V.set('animate_exports/images_cutscene/grass1art.png', [2, 171, 972, 16, 16]);
 V.set('animate_exports/images_cutscene/videoframe.png', [2, 0, 443, 320, 180]);
 V.set(
   'animate_exports/images_interior/ARcadeBGArt.png',
-  [3, 1762, 2932, 193, 157]
+  [3, 1762, 2932, 193, 157],
 );
 V.set(
   'animate_exports/images_interior/ARcadeBackCabinetARt.png',
-  [3, 832, 3243, 28, 46]
+  [3, 832, 3243, 28, 46],
 );
 V.set(
   'animate_exports/images_interior/ARcadeDomeArt.png',
-  [3, 502, 3200, 51, 40]
+  [3, 502, 3200, 51, 40],
 );
 V.set(
   'animate_exports/images_interior/ARcadeYarnGlowArt.png',
-  [3, 2691, 1437, 29, 17]
+  [3, 2691, 1437, 29, 17],
 );
 V.set(
   'animate_exports/images_interior/AaprtmentKitchenArt.png',
-  [3, 190, 3205, 50, 35]
+  [3, 190, 3205, 50, 35],
 );
 V.set(
   'animate_exports/images_interior/AbandonedHouseBGArt.png',
-  [3, 765, 2790, 200, 117]
+  [3, 765, 2790, 200, 117],
 );
 V.set(
   'animate_exports/images_interior/ApartmentBGArt.png',
-  [3, 1034, 1525, 320, 180]
+  [3, 1034, 1525, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/ApartmentBookshelfArt.png',
-  [3, 3026, 1748, 24, 11]
+  [3, 3026, 1748, 24, 11],
 );
 V.set(
   'animate_exports/images_interior/ApartmentFrameArt.png',
-  [3, 3023, 152, 157, 83]
+  [3, 3023, 152, 157, 83],
 );
 V.set(
   'animate_exports/images_interior/AquaWaterfallArt1.png',
-  [3, 1601, 3353, 16, 16]
+  [3, 1601, 3353, 16, 16],
 );
 V.set(
   'animate_exports/images_interior/AquaWaterfallArt2.png',
-  [3, 1620, 3362, 16, 16]
+  [3, 1620, 3362, 16, 16],
 );
 V.set(
   'animate_exports/images_interior/AquaWaterfallArt3.png',
-  [3, 1639, 3362, 16, 16]
+  [3, 1639, 3362, 16, 16],
 );
 V.set(
   'animate_exports/images_interior/AquaWaterfallArt4.png',
-  [3, 1658, 3362, 16, 16]
+  [3, 1658, 3362, 16, 16],
 );
 V.set('animate_exports/images_interior/Ar.png', [3, 303, 3270, 44, 45]);
 V.set(
   'animate_exports/images_interior/ArcadeCabinetArt.png',
-  [3, 1638, 3189, 28, 39]
+  [3, 1638, 3189, 28, 39],
 );
 V.set(
   'animate_exports/images_interior/ArcadeCabinetGlowArt.png',
-  [3, 2525, 2729, 30, 20]
+  [3, 2525, 2729, 30, 20],
 );
 V.set(
   'animate_exports/images_interior/ArcadeChangeMachineArt.png',
-  [3, 2696, 3349, 18, 23]
+  [3, 2696, 3349, 18, 23],
 );
 V.set(
   'animate_exports/images_interior/ArcadeFrameArt.png',
-  [3, 336, 1654, 320, 180]
+  [3, 336, 1654, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/ArcadeSideCabinetArt.png',
-  [3, 2272, 3319, 26, 46]
+  [3, 2272, 3319, 26, 46],
 );
 V.set(
   'animate_exports/images_interior/ArcadeSideCabinetGlowArt.png',
-  [3, 3229, 768, 9, 27]
+  [3, 3229, 768, 9, 27],
 );
 V.set(
   'animate_exports/images_interior/ArcheryBoat1FrameArt.png',
-  [3, 2967, 1459, 265, 123]
+  [3, 2967, 1459, 265, 123],
 );
 V.set(
   'animate_exports/images_interior/ArcheryBoatBGArt.png',
-  [3, 1357, 1667, 320, 180]
+  [3, 1357, 1667, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/ArcheryShipWindowLightArt.png',
-  [3, 2972, 2232, 149, 43]
+  [3, 2972, 2232, 149, 43],
 );
 V.set(
   'animate_exports/images_interior/ArrowDisplayArt.png',
-  [3, 3150, 2940, 33, 24]
+  [3, 3150, 2940, 33, 24],
 );
 V.set(
   'animate_exports/images_interior/BackBigCatArt1.png',
-  [3, 2836, 2825, 26, 20]
+  [3, 2836, 2825, 26, 20],
 );
 V.set(
   'animate_exports/images_interior/BackBigCatArt2.png',
-  [3, 1701, 3324, 24, 20]
+  [3, 1701, 3324, 24, 20],
 );
 V.set(
   'animate_exports/images_interior/BackeryBGArt.png',
-  [3, 2908, 2849, 199, 116]
+  [3, 2908, 2849, 199, 116],
 );
 V.set(
   'animate_exports/images_interior/BackeryShelf1Art.png',
-  [3, 2972, 2278, 101, 36]
+  [3, 2972, 2278, 101, 36],
 );
 V.set(
   'animate_exports/images_interior/Baker_Retired_Small_001.png',
-  [3, 474, 3355, 16, 31]
+  [3, 474, 3355, 16, 31],
 );
 V.set(
   'animate_exports/images_interior/Baker_Retired_Small_002.png',
-  [3, 1458, 3355, 16, 31]
+  [3, 1458, 3355, 16, 31],
 );
 V.set(
   'animate_exports/images_interior/Baker_Small_001.png',
-  [3, 3221, 1622, 17, 31]
+  [3, 3221, 1622, 17, 31],
 );
 V.set(
   'animate_exports/images_interior/Baker_Small_002.png',
-  [3, 1150, 2939, 17, 31]
+  [3, 1150, 2939, 17, 31],
 );
 V.set(
   'animate_exports/images_interior/BakeryCounterArt.png',
-  [3, 1068, 3065, 99, 51]
+  [3, 1068, 3065, 99, 51],
 );
 V.set(
   'animate_exports/images_interior/BakeryShelf2Art.png',
-  [3, 3154, 1829, 83, 45]
+  [3, 3154, 1829, 83, 45],
 );
 V.set(
   'animate_exports/images_interior/BakeryShelf3Art.png',
-  [3, 2240, 3096, 95, 68]
+  [3, 2240, 3096, 95, 68],
 );
 V.set(
   'animate_exports/images_interior/BambooTree1Art1.png',
-  [3, 2197, 3167, 64, 108]
+  [3, 2197, 3167, 64, 108],
 );
 V.set(
   'animate_exports/images_interior/BambooTree3Art1.png',
-  [3, 1236, 2623, 52, 84]
+  [3, 1236, 2623, 52, 84],
 );
 V.set(
   'animate_exports/images_interior/BanyanTreeFrameArt.png',
-  [3, 1680, 1667, 320, 180]
+  [3, 1680, 1667, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BanyanTreeLeavesArt.png',
-  [3, 2442, 1007, 29, 20]
+  [3, 2442, 1007, 29, 20],
 );
 V.set(
   'animate_exports/images_interior/BanyanTreeMapArt.png',
-  [3, 1034, 1708, 320, 180]
+  [3, 1034, 1708, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BanyanTreeRootsArt.png',
-  [3, 2967, 1585, 251, 84]
+  [3, 2967, 1585, 251, 84],
 );
 V.set(
   'animate_exports/images_interior/BanyanTreeSunArt.png',
-  [3, 307, 2569, 291, 161]
+  [3, 307, 2569, 291, 161],
 );
 V.set(
   'animate_exports/images_interior/BeachHouseLArgeBGArt2.png',
-  [3, 2247, 2816, 200, 117]
+  [3, 2247, 2816, 200, 117],
 );
 V.set(
   'animate_exports/images_interior/BeachLargeRoomBGArt.png',
-  [3, 2246, 2678, 240, 135]
+  [3, 2246, 2678, 240, 135],
 );
 V.set(
   'animate_exports/images_interior/BigBlueFrameArt.png',
-  [3, 659, 1736, 320, 180]
+  [3, 659, 1736, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BigBlueLanternArt.png',
-  [3, 1662, 3331, 20, 28]
+  [3, 1662, 3331, 20, 28],
 );
 V.set(
   'animate_exports/images_interior/BigBlueRoomBGArt.png',
-  [3, 2508, 1769, 320, 180]
+  [3, 2508, 1769, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BigBlueRoomDoorBGArt.png',
-  [3, 2831, 1769, 320, 180]
+  [3, 2831, 1769, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BigCatArt1.png',
-  [3, 1716, 3067, 25, 20]
+  [3, 1716, 3067, 25, 20],
 );
 V.set('animate_exports/images_interior/BigInari.png', [3, 3091, 3320, 25, 34]);
 V.set(
   'animate_exports/images_interior/BigInariArt2.png',
-  [3, 3147, 3320, 25, 32]
+  [3, 3147, 3320, 25, 32],
 );
 V.set(
   'animate_exports/images_interior/BigKappaArt.png',
-  [3, 1347, 3348, 18, 25]
+  [3, 1347, 3348, 18, 25],
 );
 V.set(
   'animate_exports/images_interior/BigKappaArt2.png',
-  [3, 929, 3349, 18, 24]
+  [3, 929, 3349, 18, 24],
 );
 V.set(
   'animate_exports/images_interior/BigKarasuArt2.png',
-  [3, 581, 3306, 30, 33]
+  [3, 581, 3306, 30, 33],
 );
 V.set(
   'animate_exports/images_interior/BigKarasuImage.png',
-  [3, 1774, 3294, 32, 34]
+  [3, 1774, 3294, 32, 34],
 );
 V.set(
   'animate_exports/images_interior/BigRedRoom2TatamiArt.png',
-  [3, 2003, 1814, 320, 180]
+  [3, 2003, 1814, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BigRoomBGArt2.png',
-  [3, 0, 1834, 320, 180]
+  [3, 0, 1834, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BigRoomCenterTatamiBGArt.png',
-  [3, 323, 1837, 320, 180]
+  [3, 323, 1837, 320, 180],
 );
 V.set('animate_exports/images_interior/BigTable.png', [3, 2330, 3296, 32, 28]);
 V.set('animate_exports/images_interior/BigUshiArt.png', [3, 156, 3208, 30, 32]);
 V.set(
   'animate_exports/images_interior/BirthdayBallonsArt.png',
-  [3, 1464, 1627, 20, 35]
+  [3, 1464, 1627, 20, 35],
 );
 V.set(
   'animate_exports/images_interior/BirthdayCakeTableArt.png',
-  [3, 2553, 3271, 44, 32]
+  [3, 2553, 3271, 44, 32],
 );
 V.set(
   'animate_exports/images_interior/Bitmap524.png',
-  [3, 1357, 1850, 320, 180]
+  [3, 1357, 1850, 320, 180],
 );
 V.set('animate_exports/images_interior/Bitmap525.png', [3, 3235, 1285, 3, 123]);
 V.set(
   'animate_exports/images_interior/Bitmap526.png',
-  [3, 2261, 2501, 320, 174]
+  [3, 2261, 2501, 320, 174],
 );
 V.set(
   'animate_exports/images_interior/BlueBannerArt.png',
-  [3, 675, 263, 74, 17]
+  [3, 675, 263, 74, 17],
 );
 V.set('animate_exports/images_interior/BlueBookArt.png', [3, 1167, 975, 7, 11]);
 V.set(
   'animate_exports/images_interior/BlueCushionsArt.png',
-  [3, 675, 283, 64, 12]
+  [3, 675, 283, 64, 12],
 );
 V.set(
   'animate_exports/images_interior/BlueHallwayFrameArt.png',
-  [3, 1680, 1850, 320, 180]
+  [3, 1680, 1850, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/BlueOniIdleArt1.png',
-  [3, 2301, 3319, 25, 48]
+  [3, 2301, 3319, 25, 48],
 );
 V.set(
   'animate_exports/images_interior/BlueOniIdleArt2.png',
-  [3, 609, 3200, 29, 47]
+  [3, 609, 3200, 29, 47],
 );
 V.set(
   'animate_exports/images_interior/BlueTableArt.png',
-  [3, 3186, 2940, 32, 25]
+  [3, 3186, 2940, 32, 25],
 );
 V.set(
   'animate_exports/images_interior/BlueWeight1Art.png',
-  [3, 2367, 1926, 36, 19]
+  [3, 2367, 1926, 36, 19],
 );
 V.set(
   'animate_exports/images_interior/BlueWeight2Art.png',
-  [3, 3229, 877, 8, 19]
+  [3, 3229, 877, 8, 19],
 );
 V.set(
   'animate_exports/images_interior/BoatBGArt.png',
-  [3, 982, 1891, 320, 180]
+  [3, 982, 1891, 320, 180],
 );
 V.set('animate_exports/images_interior/BonsaiArt.png', [3, 2094, 3329, 21, 22]);
 V.set(
   'animate_exports/images_interior/BookshelfImage111.png',
-  [3, 166, 3294, 34, 32]
+  [3, 166, 3294, 34, 32],
 );
 V.set(
   'animate_exports/images_interior/BookstoreBG1.png',
-  [3, 2870, 2711, 240, 135]
+  [3, 2870, 2711, 240, 135],
 );
 V.set('animate_exports/images_interior/BoundBitmap.png', xm);
 V.set(
   'animate_exports/images_interior/BoundBitmap_1.png',
-  [3, 1962, 3158, 72, 72]
+  [3, 1962, 3158, 72, 72],
 );
 V.set(
   'animate_exports/images_interior/BullStatue1Art.png',
-  [3, 476, 3294, 33, 58]
+  [3, 476, 3294, 33, 58],
 );
 V.set(
   'animate_exports/images_interior/BullStatue2Art.png',
-  [3, 1256, 3301, 30, 57]
+  [3, 1256, 3301, 30, 57],
 );
 V.set(
   'animate_exports/images_interior/BullStatue3Art.png',
-  [3, 502, 3134, 40, 56]
+  [3, 502, 3134, 40, 56],
 );
 V.set('animate_exports/images_interior/BuoyArt.png', [3, 1102, 3348, 18, 28]);
 V.set(
   'animate_exports/images_interior/CashRegisterImage.png',
-  [3, 1552, 1056, 13, 11]
+  [3, 1552, 1056, 13, 11],
 );
 V.set(
   'animate_exports/images_interior/CaveBGArt.png',
-  [3, 646, 1919, 320, 180]
+  [3, 646, 1919, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/CaveFrameArt.png',
-  [3, 2326, 1952, 320, 180]
+  [3, 2326, 1952, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/CaveRock1Art.png',
-  [3, 2870, 2694, 18, 12]
+  [3, 2870, 2694, 18, 12],
 );
 V.set(
   'animate_exports/images_interior/ChampionFacingPlayer_011.png',
-  [3, 1842, 3280, 40, 50]
+  [3, 1842, 3280, 40, 50],
 );
 V.set(
   'animate_exports/images_interior/ChampionFacingPlayer_1.png',
-  [3, 1885, 3280, 40, 50]
+  [3, 1885, 3280, 40, 50],
 );
 V.set(
   'animate_exports/images_interior/ChampionStandin.png',
-  [3, 2197, 3097, 39, 46]
+  [3, 2197, 3097, 39, 46],
 );
 V.set('animate_exports/images_interior/CharacterShadowArt.png', ym);
 V.set(
   'animate_exports/images_interior/CherryBlossomVaseArt.png',
-  [3, 3229, 854, 8, 20]
+  [3, 3229, 854, 8, 20],
 );
 V.set(
   'animate_exports/images_interior/ClimbingGymArt.png',
-  [3, 788, 3086, 97, 88]
+  [3, 788, 3086, 97, 88],
 );
 V.set(
   'animate_exports/images_interior/ClimbingGymBGArt.png',
-  [3, 2649, 1952, 320, 180]
+  [3, 2649, 1952, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/ClimbingGymFrameArt.png',
-  [3, 2489, 2754, 213, 141]
+  [3, 2489, 2754, 213, 141],
 );
 V.set(
   'animate_exports/images_interior/ComputerArt1.png',
-  [3, 1347, 3326, 15, 19]
+  [3, 1347, 3326, 15, 19],
 );
 V.set(
   'animate_exports/images_interior/ConveneineceStore1BGArt.png',
-  [3, 2247, 2936, 193, 157]
+  [3, 2247, 2936, 193, 157],
 );
 V.set(
   'animate_exports/images_interior/ConvenienceCounter1Art.png',
-  [3, 3154, 1877, 80, 44]
+  [3, 3154, 1877, 80, 44],
 );
 V.set(
   'animate_exports/images_interior/ConvenienceStore1BorderArt.png',
-  [3, 2042, 2816, 202, 162]
+  [3, 2042, 2816, 202, 162],
 );
 V.set(
   'animate_exports/images_interior/CounterImage.png',
-  [3, 2489, 2678, 88, 48]
+  [3, 2489, 2678, 88, 48],
 );
 V.set('animate_exports/images_interior/CrabSpriteArt1.png', zm);
 V.set('animate_exports/images_interior/CrabSpriteArt2.png', Am);
 V.set(
   'animate_exports/images_interior/DarknessOLArt.png',
-  [3, 968, 2819, 200, 117]
+  [3, 968, 2819, 200, 117],
 );
 V.set('animate_exports/images_interior/DarumaArt.png', [3, 2331, 3192, 57, 50]);
 V.set(
   'animate_exports/images_interior/DebrisArt1.png',
-  [3, 1969, 749, 110, 49]
+  [3, 1969, 749, 110, 49],
 );
 V.set(
   'animate_exports/images_interior/DumbassCat1.png',
-  [3, 937, 2764, 27, 21]
+  [3, 937, 2764, 27, 21],
 );
 V.set(
   'animate_exports/images_interior/DumbbellArt.png',
-  [3, 3017, 1011, 41, 16]
+  [3, 3017, 1011, 41, 16],
 );
 V.set('animate_exports/images_interior/ExclaimationMarkBubbleArt1.png', ql);
 V.set(
   'animate_exports/images_interior/Freezer1Art.png',
-  [3, 3035, 513, 111, 24]
+  [3, 3035, 513, 111, 24],
 );
 V.set('animate_exports/images_interior/Frond.png', rl);
 V.set(
   'animate_exports/images_interior/GhostMomArt1.png',
-  [3, 1744, 3067, 14, 22]
+  [3, 1744, 3067, 14, 22],
 );
 V.set(
   'animate_exports/images_interior/GhostMomArt2.png',
-  [3, 452, 3376, 14, 23]
+  [3, 452, 3376, 14, 23],
 );
 V.set('animate_exports/images_interior/GoBoard.png', [3, 2998, 1748, 25, 17]);
 V.set(
   'animate_exports/images_interior/GondolaBGArt.png',
-  [3, 2003, 1997, 320, 180]
+  [3, 2003, 1997, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/GreenBookImage.png',
-  [3, 3229, 983, 7, 11]
+  [3, 3229, 983, 7, 11],
 );
 V.set('animate_exports/images_interior/Hold1Art.png', [3, 3229, 997, 7, 8]);
 V.set('animate_exports/images_interior/Hold2Art.png', [3, 2508, 1757, 11, 8]);
 V.set('animate_exports/images_interior/Hold3Art.png', [3, 3156, 250, 7, 9]);
 V.set(
   'animate_exports/images_interior/HotFood1Art.png',
-  [3, 336, 1613, 12, 21]
+  [3, 336, 1613, 12, 21],
 );
 V.set('animate_exports/images_interior/InariArt2.png', Cm);
 V.set(
   'animate_exports/images_interior/InariBladRunArt.png',
-  [3, 831, 3352, 18, 20]
+  [3, 831, 3352, 18, 20],
 );
 V.set(
   'animate_exports/images_interior/InariBladeRunArt2.png',
-  [3, 1501, 3352, 18, 20]
+  [3, 1501, 3352, 18, 20],
 );
 V.set('animate_exports/images_interior/InariImage.png', [3, 934, 3326, 16, 20]);
 V.set(
   'animate_exports/images_interior/InariSideFrame1.png',
-  [3, 984, 3358, 16, 20]
+  [3, 984, 3358, 16, 20],
 );
 V.set(
   'animate_exports/images_interior/InariSideFrame2.png',
-  [3, 3221, 3341, 17, 19]
+  [3, 3221, 3341, 17, 19],
 );
 V.set(
   'animate_exports/images_interior/InariStatueArt.png',
-  [3, 2774, 3303, 30, 50]
+  [3, 2774, 3303, 30, 50],
 );
 V.set('animate_exports/images_interior/KappaArt.png', Dm);
 V.set('animate_exports/images_interior/KappaArt2.png', Em);
 V.set(
   'animate_exports/images_interior/KappaRunArt.png',
-  [3, 1294, 3361, 16, 18]
+  [3, 1294, 3361, 16, 18],
 );
 V.set(
   'animate_exports/images_interior/KappaSideFrame1.png',
-  [3, 2951, 3375, 15, 16]
+  [3, 2951, 3375, 15, 16],
 );
 V.set(
   'animate_exports/images_interior/KappaSideFrame2.png',
-  [3, 396, 3355, 17, 16]
+  [3, 396, 3355, 17, 16],
 );
 V.set('animate_exports/images_interior/KarasuArt.png', Fm);
 V.set(
   'animate_exports/images_interior/KarasuArt2.png',
-  [3, 2455, 3342, 20, 20]
+  [3, 2455, 3342, 20, 20],
 );
 V.set(
   'animate_exports/images_interior/KarasuSideFrame1.png',
-  [3, 2074, 3376, 15, 20]
+  [3, 2074, 3376, 15, 20],
 );
 V.set(
   'animate_exports/images_interior/KarasuSideFrame2.png',
-  [3, 3224, 1262, 14, 20]
+  [3, 3224, 1262, 14, 20],
 );
 V.set('animate_exports/images_interior/KijimunaIdleArt1.png', Gm);
 V.set('animate_exports/images_interior/KijimunaIdleArt2.png', Hm);
@@ -31551,15 +31506,15 @@ V.set('animate_exports/images_interior/Koma2Art1.png', Jm);
 V.set('animate_exports/images_interior/Koma2Art2.png', sl);
 V.set(
   'animate_exports/images_interior/KomaHouseBGArt11.png',
-  [3, 1559, 2845, 200, 117]
+  [3, 1559, 2845, 200, 117],
 );
 V.set(
   'animate_exports/images_interior/KotatsuArt.png',
-  [3, 2853, 3340, 20, 21]
+  [3, 2853, 3340, 20, 21],
 );
 V.set(
   'animate_exports/images_interior/LArgeRoomBGArt11.png',
-  [3, 0, 2017, 320, 180]
+  [3, 0, 2017, 320, 180],
 );
 V.set('animate_exports/images_interior/LanternStringBlueArt.png', tl);
 V.set('animate_exports/images_interior/LanternStringGreenArt.png', ul);
@@ -31567,48 +31522,48 @@ V.set('animate_exports/images_interior/LanternStringRedArt.png', vl);
 V.set('animate_exports/images_interior/LanternStringYellowArt.png', wl);
 V.set(
   'animate_exports/images_interior/LanternsArt.png',
-  [3, 2584, 2501, 320, 76]
+  [3, 2584, 2501, 320, 76],
 );
 V.set(
   'animate_exports/images_interior/LargeBallPileArt.png',
-  [3, 2406, 1926, 34, 19]
+  [3, 2406, 1926, 34, 19],
 );
 V.set('animate_exports/images_interior/LargeHotSpringArt2.png', Km);
 V.set('animate_exports/images_interior/LargeHotSpringArt3.png', Lm);
 V.set(
   'animate_exports/images_interior/LargeLava1Art1.png',
-  [3, 982, 1736, 48, 48]
+  [3, 982, 1736, 48, 48],
 );
 V.set(
   'animate_exports/images_interior/LargeLava1Art2.png',
-  [3, 982, 1787, 48, 48]
+  [3, 982, 1787, 48, 48],
 );
 V.set(
   'animate_exports/images_interior/LargeLava1Art3.png',
-  [3, 982, 1838, 48, 48]
+  [3, 982, 1838, 48, 48],
 );
 V.set(
   'animate_exports/images_interior/LargeLava1Art4.png',
-  [3, 982, 1787, 48, 48]
+  [3, 982, 1787, 48, 48],
 );
 V.set('animate_exports/images_interior/LargeLavaArt.png', xl);
 V.set('animate_exports/images_interior/LargeLavaArt2.png', yl);
 V.set(
   'animate_exports/images_interior/LargeWallArt.png',
-  [3, 323, 2020, 320, 180]
+  [3, 323, 2020, 320, 180],
 );
 V.set('animate_exports/images_interior/LargeWater1Art5.png', Mm);
 V.set(
   'animate_exports/images_interior/LargeWater1RippleArt1.png',
-  [3, 486, 293, 47, 3]
+  [3, 486, 293, 47, 3],
 );
 V.set(
   'animate_exports/images_interior/LargeWater1RippleArt2.png',
-  [3, 435, 293, 48, 4]
+  [3, 435, 293, 48, 4],
 );
 V.set(
   'animate_exports/images_interior/LargeWeightArt.png',
-  [3, 2489, 2729, 33, 20]
+  [3, 2489, 2729, 33, 20],
 );
 V.set('animate_exports/images_interior/Lava1Waterfall1Art2.png', zl);
 V.set('animate_exports/images_interior/Lava1Waterfall1Art3.png', Al);
@@ -31625,64 +31580,64 @@ V.set('animate_exports/images_interior/LavafallBottomArt4.png', Kl);
 V.set('animate_exports/images_interior/LittleTable.png', [3, 0, 3356, 16, 22]);
 V.set(
   'animate_exports/images_interior/LocksmithBGArt1.png',
-  [3, 1557, 2965, 156, 107]
+  [3, 1557, 2965, 156, 107],
 );
 V.set(
   'animate_exports/images_interior/LocksmithCounterArt.png',
-  [3, 686, 3086, 99, 51]
+  [3, 686, 3086, 99, 51],
 );
 V.set(
   'animate_exports/images_interior/LocksmithShelvesArt.png',
-  [3, 1951, 2135, 47, 27]
+  [3, 1951, 2135, 47, 27],
 );
 V.set(
   'animate_exports/images_interior/LocksmithSmallTableArt.png',
-  [3, 3120, 1262, 50, 19]
+  [3, 3120, 1262, 50, 19],
 );
 V.set(
   'animate_exports/images_interior/LocksmithTable2Art.png',
-  [3, 3061, 1011, 31, 13]
+  [3, 3061, 1011, 31, 13],
 );
 V.set(
   'animate_exports/images_interior/LocksmithTableArt.png',
-  [3, 917, 3202, 50, 36]
+  [3, 917, 3202, 50, 36],
 );
 V.set(
   'animate_exports/images_interior/LocksmithTree2Art.png',
-  [3, 243, 3205, 23, 34]
+  [3, 243, 3205, 23, 34],
 );
 V.set(
   'animate_exports/images_interior/LocksmithTreeArt.png',
-  [3, 2479, 1926, 25, 23]
+  [3, 2479, 1926, 25, 23],
 );
 V.set(
   'animate_exports/images_interior/LocksmithWallArt.png',
-  [3, 2908, 2968, 156, 107]
+  [3, 2908, 2968, 156, 107],
 );
 V.set(
   'animate_exports/images_interior/LongFrameArt1.png',
-  [3, 1305, 2033, 320, 180]
+  [3, 1305, 2033, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/LongTredmillArt.png',
-  [3, 1826, 2708, 58, 25]
+  [3, 1826, 2708, 58, 25],
 );
 V.set(
   'animate_exports/images_interior/LostBookArt.png',
-  [3, 1989, 2165, 10, 10]
+  [3, 1989, 2165, 10, 10],
 );
 V.set('animate_exports/images_interior/LuckyIdleEArt.png', Ll);
 V.set('animate_exports/images_interior/LuckyIdleNArt.png', Nm);
 V.set(
   'animate_exports/images_interior/LuckyIdleS1111.png',
-  [3, 2066, 3350, 18, 22]
+  [3, 2066, 3350, 18, 22],
 );
 V.set('animate_exports/images_interior/LuckyIdleSArt2.png', Om);
 V.set('animate_exports/images_interior/LuckyIdleSArt3.png', Pm);
 V.set('animate_exports/images_interior/LuckyIdleWArt.png', Ml);
 V.set(
   'animate_exports/images_interior/LuckySculptureArt1.png',
-  [3, 601, 3253, 37, 50]
+  [3, 601, 3253, 37, 50],
 );
 V.set('animate_exports/images_interior/LuckyWalkEArt1.png', Nl);
 V.set('animate_exports/images_interior/LuckyWalkEArt2.png', Ol);
@@ -31714,31 +31669,31 @@ V.set('animate_exports/images_interior/MediumLanternGreenArt.png', lm);
 V.set('animate_exports/images_interior/MediumLanternYellowArt.png', mm);
 V.set(
   'animate_exports/images_interior/MediumWeightRackArt.png',
-  [3, 2626, 1437, 30, 16]
+  [3, 2626, 1437, 30, 16],
 );
 V.set(
   'animate_exports/images_interior/MomoBGArt1.png',
-  [3, 1628, 2033, 320, 180]
+  [3, 1628, 2033, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/MomoBGArt2.png',
-  [3, 969, 2074, 320, 180]
+  [3, 969, 2074, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/MomoBlueIdleArt1.png',
-  [3, 2950, 3351, 18, 21]
+  [3, 2950, 3351, 18, 21],
 );
 V.set(
   'animate_exports/images_interior/MomoBlueIdleArt2.png',
-  [3, 1150, 3021, 17, 20]
+  [3, 1150, 3021, 17, 20],
 );
 V.set(
   'animate_exports/images_interior/MomoIdleArt1.png',
-  [3, 50, 3352, 18, 21]
+  [3, 50, 3352, 18, 21],
 );
 V.set(
   'animate_exports/images_interior/MomoIdleArt2.png',
-  [3, 190, 3124, 17, 20]
+  [3, 190, 3124, 17, 20],
 );
 V.set('animate_exports/images_interior/NPCRacerAframe1.png', rm);
 V.set('animate_exports/images_interior/NPCRacerAframe2.png', sm);
@@ -31752,205 +31707,205 @@ V.set('animate_exports/images_interior/NPCmomotaromomframe1.png', pm);
 V.set('animate_exports/images_interior/NPCmomotaromomframe2.png', qm);
 V.set(
   'animate_exports/images_interior/NewLArgeWater1Art11.png',
-  [3, 1951, 2084, 48, 48]
+  [3, 1951, 2084, 48, 48],
 );
 V.set(
   'animate_exports/images_interior/NewLargeWater1Art2.png',
-  [3, 2274, 2180, 48, 48]
+  [3, 2274, 2180, 48, 48],
 );
 V.set(
   'animate_exports/images_interior/NiceTableArt.png',
-  [3, 623, 3362, 15, 34]
+  [3, 623, 3362, 15, 34],
 );
 V.set(
   'animate_exports/images_interior/NoodleBarArt.png',
-  [3, 270, 3150, 73, 117]
+  [3, 270, 3150, 73, 117],
 );
 V.set(
   'animate_exports/images_interior/NoodleChefArt1.png',
-  [3, 2950, 3300, 26, 25]
+  [3, 2950, 3300, 26, 25],
 );
 V.set(
   'animate_exports/images_interior/NoodleChefArt2.png',
-  [3, 269, 2844, 25, 24]
+  [3, 269, 2844, 25, 24],
 );
 V.set(
   'animate_exports/images_interior/NoodleKitchenArt.png',
-  [3, 1128, 1249, 35, 21]
+  [3, 1128, 1249, 35, 21],
 );
 V.set(
   'animate_exports/images_interior/NoodlePotArt1.png',
-  [3, 2485, 1814, 19, 23]
+  [3, 2485, 1814, 19, 23],
 );
 V.set(
   'animate_exports/images_interior/NoodleShopMapArt.png',
-  [3, 646, 2102, 320, 180]
+  [3, 646, 2102, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/NoodleShopWallArt.png',
-  [3, 0, 2959, 157, 163]
+  [3, 0, 2959, 157, 163],
 );
 V.set(
   'animate_exports/images_interior/NoodleStoolArt.png',
-  [3, 1643, 3335, 15, 23]
+  [3, 1643, 3335, 15, 23],
 );
 V.set(
   'animate_exports/images_interior/Ogre_Baker_Small_001.png',
-  [3, 2807, 3303, 30, 34]
+  [3, 2807, 3303, 30, 34],
 );
 V.set(
   'animate_exports/images_interior/Ogre_Baker_Small_002.png',
-  [3, 548, 3304, 30, 34]
+  [3, 548, 3304, 30, 34],
 );
 V.set(
   'animate_exports/images_interior/Ogre_small_001.png',
-  [3, 2727, 3311, 28, 33]
+  [3, 2727, 3311, 28, 33],
 );
 V.set(
   'animate_exports/images_interior/Ogre_small_002.png',
-  [3, 2007, 3313, 28, 33]
+  [3, 2007, 3313, 28, 33],
 );
 V.set(
   'animate_exports/images_interior/OldTrophiesArt.png',
-  [3, 2659, 1437, 29, 19]
+  [3, 2659, 1437, 29, 19],
 );
 V.set(
   'animate_exports/images_interior/OniBakerArt2.png',
-  [3, 2003, 1667, 156, 109]
+  [3, 2003, 1667, 156, 109],
 );
 V.set(
   'animate_exports/images_interior/OniBakerBedArt.png',
-  [3, 396, 3289, 37, 39]
+  [3, 396, 3289, 37, 39],
 );
 V.set(
   'animate_exports/images_interior/OniBakerBreadTableArt.png',
-  [3, 2326, 1926, 38, 21]
+  [3, 2326, 1926, 38, 21],
 );
 V.set(
   'animate_exports/images_interior/OniBakerJarsArt.png',
-  [3, 3154, 1924, 39, 19]
+  [3, 3154, 1924, 39, 19],
 );
 V.set(
   'animate_exports/images_interior/OniBakerPotArt.png',
-  [3, 1155, 3331, 20, 68]
+  [3, 1155, 3331, 20, 68],
 );
 V.set(
   'animate_exports/images_interior/OniBakerWeightsArt.png',
-  [3, 1739, 3294, 32, 35]
+  [3, 1739, 3294, 32, 35],
 );
 V.set(
   'animate_exports/images_interior/OniBrotherHouseBGArt.png',
-  [3, 2326, 1814, 156, 109]
+  [3, 2326, 1814, 156, 109],
 );
 V.set('animate_exports/images_interior/OniRunArt.png', [3, 1073, 3349, 18, 24]);
 V.set(
   'animate_exports/images_interior/Opponenet2Art5.png',
-  [3, 915, 3292, 36, 31]
+  [3, 915, 3292, 36, 31],
 );
 V.set(
   'animate_exports/images_interior/Opponenet2Art6.png',
-  [3, 90, 3291, 36, 34]
+  [3, 90, 3291, 36, 34],
 );
 V.set(
   'animate_exports/images_interior/Opponenet3Art1.png',
-  [3, 52, 3208, 49, 29]
+  [3, 52, 3208, 49, 29],
 );
 V.set(
   'animate_exports/images_interior/Opponenet3Art2.png',
-  [3, 1468, 3207, 50, 28]
+  [3, 1468, 3207, 50, 28],
 );
 V.set(
   'animate_exports/images_interior/Opponenet3Art3.png',
-  [3, 730, 3140, 50, 29]
+  [3, 730, 3140, 50, 29],
 );
 V.set(
   'animate_exports/images_interior/Opponenet3Art4.png',
-  [3, 1521, 3207, 49, 30]
+  [3, 1521, 3207, 49, 30],
 );
 V.set(
   'animate_exports/images_interior/Opponenet3Art5.png',
-  [3, 0, 3208, 49, 30]
+  [3, 0, 3208, 49, 30],
 );
 V.set(
   'animate_exports/images_interior/Opponenet3Art6.png',
-  [3, 104, 3208, 49, 29]
+  [3, 104, 3208, 49, 29],
 );
 V.set(
   'animate_exports/images_interior/Opponenet4Art1.png',
-  [3, 1516, 3291, 36, 34]
+  [3, 1516, 3291, 36, 34],
 );
 V.set(
   'animate_exports/images_interior/Opponenet4Art2.png',
-  [3, 1327, 3292, 36, 31]
+  [3, 1327, 3292, 36, 31],
 );
 V.set(
   'animate_exports/images_interior/Opponenet4Art3.png',
-  [3, 2155, 3193, 37, 34]
+  [3, 2155, 3193, 37, 34],
 );
 V.set(
   'animate_exports/images_interior/Opponenet4Art4.png',
-  [3, 1555, 3292, 36, 32]
+  [3, 1555, 3292, 36, 32],
 );
 V.set(
   'animate_exports/images_interior/Opponenet4Art5.png',
-  [3, 2450, 2851, 35, 31]
+  [3, 2450, 2851, 35, 31],
 );
 V.set(
   'animate_exports/images_interior/Opponenet4Art6.png',
-  [3, 396, 508, 35, 32]
+  [3, 396, 508, 35, 32],
 );
 V.set(
   'animate_exports/images_interior/Opponent2Art1.png',
-  [3, 2450, 2816, 35, 32]
+  [3, 2450, 2816, 35, 32],
 );
 V.set(
   'animate_exports/images_interior/Opponent2Art2.png',
-  [3, 1701, 3290, 35, 31]
+  [3, 1701, 3290, 35, 31],
 );
 V.set(
   'animate_exports/images_interior/Opponent2Art3.png',
-  [3, 0, 3292, 36, 32]
+  [3, 0, 3292, 36, 32],
 );
 V.set(
   'animate_exports/images_interior/Opponent2Art4.png',
-  [3, 1476, 3289, 37, 34]
+  [3, 1476, 3289, 37, 34],
 );
 V.set(
   'animate_exports/images_interior/OtohimeArt1.png',
-  [3, 160, 3030, 44, 70]
+  [3, 160, 3030, 44, 70],
 );
 V.set(
   'animate_exports/images_interior/OtohimeArt2.png',
-  [3, 3183, 3269, 44, 69]
+  [3, 3183, 3269, 44, 69],
 );
 V.set(
   'animate_exports/images_interior/OtohimeBenchArt.png',
-  [3, 864, 3202, 50, 37]
+  [3, 864, 3202, 50, 37],
 );
 V.set(
   'animate_exports/images_interior/OtohimeFrame.png',
-  [3, 2326, 2135, 320, 180]
+  [3, 2326, 2135, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/OtohimeMapArt.png',
-  [3, 2649, 2135, 320, 180]
+  [3, 2649, 2135, 320, 180],
 );
 V.set('animate_exports/images_interior/PingPongBall.png', [3, 1569, 854, 4, 4]);
 V.set(
   'animate_exports/images_interior/PingPongTableBlueArt.png',
-  [3, 1334, 3175, 64, 63]
+  [3, 1334, 3175, 64, 63],
 );
 V.set(
   'animate_exports/images_interior/PingPongTableRedArt.png',
-  [3, 1401, 3175, 64, 63]
+  [3, 1401, 3175, 64, 63],
 );
 V.set(
   'animate_exports/images_interior/PinkTeasetArt.png',
-  [3, 1864, 3360, 16, 20]
+  [3, 1864, 3360, 16, 20],
 );
 V.set(
   'animate_exports/images_interior/PointyRockArt.png',
-  [3, 2215, 3318, 21, 47]
+  [3, 2215, 3318, 21, 47],
 );
 V.set('animate_exports/images_interior/PortalCircle.png', Rm);
 V.set('animate_exports/images_interior/PortalGlowArt.png', Sm);
@@ -31959,100 +31914,100 @@ V.set('animate_exports/images_interior/PortalSparklesArt2.png', Um);
 V.set('animate_exports/images_interior/PortalSparklesArt3.png', Vm);
 V.set(
   'animate_exports/images_interior/QuestCoachBGMapArt1.png',
-  [3, 1951, 2180, 320, 180]
+  [3, 1951, 2180, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/QuestCoachCoachArt1.png',
-  [3, 1366, 3292, 36, 29]
+  [3, 1366, 3292, 36, 29],
 );
 V.set(
   'animate_exports/images_interior/QuestCoachTraineeRunArt1.png',
-  [3, 2427, 3323, 25, 23]
+  [3, 2427, 3323, 25, 23],
 );
 V.set(
   'animate_exports/images_interior/QuestCoachTraineeSitArt1.png',
-  [3, 2038, 3323, 25, 25]
+  [3, 2038, 3323, 25, 25],
 );
 V.set(
   'animate_exports/images_interior/QuestCoachTraineeSitArt2.png',
-  [3, 907, 2764, 27, 23]
+  [3, 907, 2764, 27, 23],
 );
 V.set(
   'animate_exports/images_interior/QuestionMArkBubbleArt1.png',
-  [3, 2501, 3362, 16, 16]
+  [3, 2501, 3362, 16, 16],
 );
 V.set(
   'animate_exports/images_interior/Rabbit1Art1.png',
-  [3, 3224, 3058, 14, 24]
+  [3, 3224, 3058, 14, 24],
 );
 V.set(
   'animate_exports/images_interior/Rabbit1Art2.png',
-  [3, 435, 3355, 14, 24]
+  [3, 435, 3355, 14, 24],
 );
 V.set(
   'animate_exports/images_interior/Rabbit1Art3.png',
-  [3, 1067, 3376, 14, 21]
+  [3, 1067, 3376, 14, 21],
 );
 V.set(
   'animate_exports/images_interior/RabbitRunArt.png',
-  [3, 1102, 3320, 15, 24]
+  [3, 1102, 3320, 15, 24],
 );
 V.set(
   'animate_exports/images_interior/RamenBowl1Art.png',
-  [3, 2522, 1757, 10, 8]
+  [3, 2522, 1757, 10, 8],
 );
 V.set(
   'animate_exports/images_interior/RampArt1111.png',
-  [3, 1688, 3092, 96, 86]
+  [3, 1688, 3092, 96, 86],
 );
 V.set(
   'animate_exports/images_interior/RedBigRoomBGArt.png',
-  [3, 0, 2200, 320, 180]
+  [3, 0, 2200, 320, 180],
 );
 V.set('animate_exports/images_interior/RedBookArt.png', [3, 1167, 989, 7, 11]);
 V.set(
   'animate_exports/images_interior/RedBookshelfArt.png',
-  [3, 203, 3294, 34, 32]
+  [3, 203, 3294, 34, 32],
 );
 V.set(
   'animate_exports/images_interior/RedLanternTableArt.png',
-  [3, 1816, 3355, 16, 26]
+  [3, 1816, 3355, 16, 26],
 );
 V.set(
   'animate_exports/images_interior/RedOniIdleArt1.png',
-  [3, 2879, 3293, 34, 39]
+  [3, 2879, 3293, 34, 39],
 );
 V.set(
   'animate_exports/images_interior/RedOniIdleArt2.png',
-  [3, 1662, 3290, 36, 38]
+  [3, 1662, 3290, 36, 38],
 );
 V.set(
   'animate_exports/images_interior/RockinWater2.png',
-  [3, 211, 2844, 26, 23]
+  [3, 211, 2844, 26, 23],
 );
 V.set(
   'animate_exports/images_interior/RockinWater3.png',
-  [3, 51, 3291, 36, 35]
+  [3, 51, 3291, 36, 35],
 );
 V.set(
   'animate_exports/images_interior/Rockinwater1.png',
-  [3, 2144, 3282, 39, 36]
+  [3, 2144, 3282, 39, 36],
 );
 V.set(
   'animate_exports/images_interior/RubgyDojoMainRoomBGArt2.png',
-  [3, 323, 2203, 320, 180]
+  [3, 323, 2203, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/RugbyDojoHallwayBNG.png',
-  [3, 1292, 2216, 320, 180]
+  [3, 1292, 2216, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/RugbyDojoHallwayFrameArt.png',
-  [3, 1615, 2216, 320, 180]
+  [3, 1615, 2216, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/RugbyDojoMainRoomFrameArt.png',
-  [3, 969, 2257, 320, 180]
+  [3, 969, 2257, 320, 180],
 );
 V.set('animate_exports/images_interior/Seat.png', [3, 1973, 506, 13, 13]);
 V.set('animate_exports/images_interior/Shelf1Art.png', [3, 3211, 1672, 27, 71]);
@@ -32060,84 +32015,84 @@ V.set('animate_exports/images_interior/Shelf2Art.png', [3, 2603, 3311, 28, 71]);
 V.set('animate_exports/images_interior/Shelf3Art.png', [3, 1405, 3292, 27, 71]);
 V.set(
   'animate_exports/images_interior/ShoeRackArt.png',
-  [3, 2904, 3078, 100, 95]
+  [3, 2904, 3078, 100, 95],
 );
 V.set(
   'animate_exports/images_interior/SignBubbleFrame1.png',
-  [3, 2891, 2694, 18, 12]
+  [3, 2891, 2694, 18, 12],
 );
 V.set(
   'animate_exports/images_interior/SignBubbleFrame2.png',
-  [3, 2182, 2799, 18, 12]
+  [3, 2182, 2799, 18, 12],
 );
 V.set(
   'animate_exports/images_interior/SignBubbleImage3.png',
-  [3, 2203, 2799, 18, 12]
+  [3, 2203, 2799, 18, 12],
 );
 V.set(
   'animate_exports/images_interior/SignBubbleImage4.png',
-  [3, 2224, 2799, 18, 12]
+  [3, 2224, 2799, 18, 12],
 );
 V.set(
   'animate_exports/images_interior/SkateDojoBGArt.png',
-  [3, 646, 2285, 320, 180]
+  [3, 646, 2285, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/SkateDojoHallwayBGArt.png',
-  [3, 2274, 2318, 320, 180]
+  [3, 2274, 2318, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/SkateDojoHallwayFrameArt.png',
-  [3, 2597, 2318, 320, 180]
+  [3, 2597, 2318, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/SkateWallArt.png',
-  [3, 1938, 2363, 320, 180]
+  [3, 1938, 2363, 320, 180],
 );
 V.set('animate_exports/images_interior/SkaterNArt.png', [3, 214, 3329, 21, 27]);
 V.set(
   'animate_exports/images_interior/SkaterSArt.png',
-  [3, 1594, 3324, 23, 26]
+  [3, 1594, 3324, 23, 26],
 );
 V.set(
   'animate_exports/images_interior/SmalWindowLightArt.png',
-  [3, 1830, 1357, 78, 43]
+  [3, 1830, 1357, 78, 43],
 );
 V.set(
   'animate_exports/images_interior/SmallBallPileArt.png',
-  [3, 1508, 1344, 16, 10]
+  [3, 1508, 1344, 16, 10],
 );
 V.set(
   'animate_exports/images_interior/SmallBoatBGArt.png',
-  [3, 0, 2383, 320, 180]
+  [3, 0, 2383, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/SmallBoatFrameArt.png',
-  [3, 962, 2939, 185, 123]
+  [3, 962, 2939, 185, 123],
 );
 V.set(
   'animate_exports/images_interior/SmallFrameArt.png',
-  [3, 2705, 2849, 200, 117]
+  [3, 2705, 2849, 200, 117],
 );
 V.set(
   'animate_exports/images_interior/SmallPointyRockArt.png',
-  [3, 3229, 899, 8, 14]
+  [3, 3229, 899, 8, 14],
 );
 V.set(
   'animate_exports/images_interior/SmallTredmillArt.png',
-  [3, 2391, 3192, 38, 31]
+  [3, 2391, 3192, 38, 31],
 );
 V.set(
   'animate_exports/images_interior/SmallWeightRackArt.png',
-  [3, 2967, 1748, 28, 16]
+  [3, 2967, 1748, 28, 16],
 );
 V.set(
   'animate_exports/images_interior/SnowOwldleArt1.png',
-  [3, 2246, 2546, 11, 14]
+  [3, 2246, 2546, 11, 14],
 );
 V.set(
   'animate_exports/images_interior/SnowOwldleArt2.png',
-  [3, 1762, 2914, 15, 13]
+  [3, 1762, 2914, 15, 13],
 );
 V.set('animate_exports/images_interior/Sparkle1.png', fn);
 V.set('animate_exports/images_interior/Sparkle2.png', gn);
@@ -32147,103 +32102,103 @@ V.set('animate_exports/images_interior/SpeechBubbleArt3.png', Ym);
 V.set('animate_exports/images_interior/SpeechBubbleArt4.png', Zm);
 V.set(
   'animate_exports/images_interior/SquareBlueLanternArt.png',
-  [3, 854, 546, 12, 22]
+  [3, 854, 546, 12, 22],
 );
 V.set(
   'animate_exports/images_interior/SquareGreenLanternArt.png',
-  [3, 2558, 2729, 22, 22]
+  [3, 2558, 2729, 22, 22],
 );
 V.set(
   'animate_exports/images_interior/SquareLanternARt.png',
-  [3, 336, 1588, 12, 22]
+  [3, 336, 1588, 12, 22],
 );
 V.set(
   'animate_exports/images_interior/SquareRedLanternArt.png',
-  [3, 2473, 3306, 30, 33]
+  [3, 2473, 3306, 30, 33],
 );
 V.set(
   'animate_exports/images_interior/StoneTableArt.png',
-  [3, 2539, 3306, 29, 38]
+  [3, 2539, 3306, 29, 38],
 );
 V.set(
   'animate_exports/images_interior/StoneTeaSetArt.png',
-  [3, 1621, 3284, 38, 48]
+  [3, 1621, 3284, 38, 48],
 );
 V.set(
   'animate_exports/images_interior/SwimGazeboBGArt.png',
-  [3, 323, 2386, 320, 180]
+  [3, 323, 2386, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/SwimGazeboFrame.png',
-  [3, 3023, 0, 214, 149]
+  [3, 3023, 0, 214, 149],
 );
 V.set(
   'animate_exports/images_interior/TableTennisDojoBGArt.png',
-  [3, 1292, 2399, 320, 180]
+  [3, 1292, 2399, 320, 180],
 );
 V.set('animate_exports/images_interior/TableTennisDojoStatueArt.png', jn);
 V.set(
   'animate_exports/images_interior/TallPlantArt.png',
-  [3, 2529, 3347, 18, 41]
+  [3, 2529, 3347, 18, 41],
 );
 V.set('animate_exports/images_interior/TeaSet.png', [3, 1547, 3355, 16, 29]);
 V.set(
   'animate_exports/images_interior/TeaSteamImage1.png',
-  [3, 3234, 226, 4, 7]
+  [3, 3234, 226, 4, 7],
 );
 V.set(
   'animate_exports/images_interior/TeaSteamImage2.png',
-  [3, 1167, 1027, 6, 7]
+  [3, 1167, 1027, 6, 7],
 );
 V.set(
   'animate_exports/images_interior/TeahouseBG.png',
-  [3, 307, 2733, 240, 135]
+  [3, 307, 2733, 240, 135],
 );
 V.set(
   'animate_exports/images_interior/TeahouseWall.png',
-  [3, 601, 2651, 240, 136]
+  [3, 601, 2651, 240, 136],
 );
 V.set('animate_exports/images_interior/Tengu1.png', [3, 686, 2985, 75, 52]);
 V.set('animate_exports/images_interior/Tengu2.png', [3, 190, 3150, 77, 52]);
 V.set(
   'animate_exports/images_interior/TenguAsleepArt1.png',
-  [3, 256, 3270, 44, 50]
+  [3, 256, 3270, 44, 50],
 );
 V.set(
   'animate_exports/images_interior/TenguAsleepArt2.png',
-  [3, 556, 3200, 50, 50]
+  [3, 556, 3200, 50, 50],
 );
 V.set(
   'animate_exports/images_interior/TenguFanArt.png',
-  [3, 129, 3294, 34, 34]
+  [3, 129, 3294, 34, 34],
 );
 V.set(
   'animate_exports/images_interior/TicketCounterArt.png',
-  [3, 211, 2797, 80, 44]
+  [3, 211, 2797, 80, 44],
 );
 V.set(
   'animate_exports/images_interior/Town_people_bat_small_01.png',
-  [3, 1155, 3301, 31, 27]
+  [3, 1155, 3301, 31, 27],
 );
 V.set(
   'animate_exports/images_interior/Town_people_bat_small_02.png',
-  [3, 1189, 3301, 31, 27]
+  [3, 1189, 3301, 31, 27],
 );
 V.set(
   'animate_exports/images_interior/Town_people_fish_handicap_small_01.png',
-  kn
+  kn,
 );
 V.set(
   'animate_exports/images_interior/Town_people_fish_handicap_small_02.png',
-  ln
+  ln,
 );
 V.set(
   'animate_exports/images_interior/Town_people_fish_small_01.png',
-  [3, 1968, 3326, 22, 26]
+  [3, 1968, 3326, 22, 26],
 );
 V.set(
   'animate_exports/images_interior/Town_people_fish_small_02.png',
-  [3, 0, 3327, 22, 26]
+  [3, 0, 3327, 22, 26],
 );
 V.set('animate_exports/images_interior/Town_people_hare_small_01.png', mn);
 V.set('animate_exports/images_interior/Town_people_hare_small_02.png', nn);
@@ -32253,91 +32208,91 @@ V.set('animate_exports/images_interior/Town_people_nova_small_001.png', qn);
 V.set('animate_exports/images_interior/Town_people_nova_small_002.png', rn);
 V.set(
   'animate_exports/images_interior/Town_people_seahorse_small_01.png',
-  [3, 1368, 3348, 18, 25]
+  [3, 1368, 3348, 18, 25],
 );
 V.set(
   'animate_exports/images_interior/Town_people_seahorse_small_02.png',
-  [3, 2239, 3348, 18, 25]
+  [3, 2239, 3348, 18, 25],
 );
 V.set(
   'animate_exports/images_interior/Town_people_shiba_small_01.png',
-  [3, 3216, 2858, 22, 27]
+  [3, 3216, 2858, 22, 27],
 );
 V.set(
   'animate_exports/images_interior/Town_people_shiba_small_02.png',
-  [3, 3216, 2888, 22, 27]
+  [3, 3216, 2888, 22, 27],
 );
 V.set(
   'animate_exports/images_interior/TrainStationMapArt.png',
-  [3, 1615, 2399, 320, 180]
+  [3, 1615, 2399, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/TrainWorkerArt1.png',
-  [3, 1526, 3351, 18, 22]
+  [3, 1526, 3351, 18, 22],
 );
 V.set(
   'animate_exports/images_interior/TrainWorkerArt2.png',
-  [3, 71, 3352, 18, 21]
+  [3, 71, 3352, 18, 21],
 );
 V.set('animate_exports/images_interior/TriggerBitmap.png', sn);
 V.set(
   'animate_exports/images_interior/TrophyCase1.png',
-  [3, 3175, 3341, 20, 21]
+  [3, 3175, 3341, 20, 21],
 );
 V.set(
   'animate_exports/images_interior/TrophyImage.png',
-  [3, 240, 2844, 26, 22]
+  [3, 240, 2844, 26, 22],
 );
 V.set(
   'animate_exports/images_interior/TrophyMasterIdleArt1.png',
-  [3, 3221, 1585, 17, 34]
+  [3, 3221, 1585, 17, 34],
 );
 V.set(
   'animate_exports/images_interior/TrophyMasterIdleArt2.png',
-  [3, 2056, 3375, 15, 33]
+  [3, 2056, 3375, 15, 33],
 );
 V.set(
   'animate_exports/images_interior/TrophyRailsArt.png',
-  [3, 3023, 238, 141, 9]
+  [3, 3023, 238, 141, 9],
 );
 V.set(
   'animate_exports/images_interior/TrophyRoomBGArt.png',
-  [3, 969, 2440, 320, 180]
+  [3, 969, 2440, 320, 180],
 );
 V.set(
   'animate_exports/images_interior/TrophyRoomFrameArt.png',
-  [3, 323, 2020, 320, 180]
+  [3, 323, 2020, 320, 180],
 );
 V.set('animate_exports/images_interior/UFOArt.png', [3, 1436, 3241, 28, 43]);
 V.set(
   'animate_exports/images_interior/UrashimaArt1.png',
-  [3, 1322, 3356, 16, 22]
+  [3, 1322, 3356, 16, 22],
 );
 V.set(
   'animate_exports/images_interior/UrashimaArt2.png',
-  [3, 92, 3352, 18, 21]
+  [3, 92, 3352, 18, 21],
 );
 V.set('animate_exports/images_interior/UshiArt11.png', [3, 1883, 3360, 16, 20]);
 V.set('animate_exports/images_interior/UshiArt2.png', $m);
 V.set(
   'animate_exports/images_interior/UshiRunArt.png',
-  [3, 2600, 3271, 17, 20]
+  [3, 2600, 3271, 17, 20],
 );
 V.set(
   'animate_exports/images_interior/UshiSideFrame1.png',
-  [3, 1358, 3376, 14, 20]
+  [3, 1358, 3376, 14, 20],
 );
 V.set(
   'animate_exports/images_interior/UshiSideFrame2.png',
-  [3, 2684, 3375, 15, 20]
+  [3, 2684, 3375, 15, 20],
 );
 V.set(
   'animate_exports/images_interior/WaitingChairsArt.png',
-  [3, 1584, 3075, 101, 38]
+  [3, 1584, 3075, 101, 38],
 );
 V.set(
   'animate_exports/images_interior/Waterfall1Art11.png',
-  [3, 2350, 3365, 16, 16]
+  [3, 2350, 3365, 16, 16],
 );
 V.set('animate_exports/images_interior/WaterfallBottomArt2.png', tn);
 V.set('animate_exports/images_interior/WaterfallBottomArt3.png', un);
@@ -32345,35 +32300,35 @@ V.set('animate_exports/images_interior/WaterfallBottomArt4.png', vn);
 V.set('animate_exports/images_interior/WaterfallBtoomArt1.png', wn);
 V.set(
   'animate_exports/images_interior/WhirlpoolArt1.png',
-  [3, 2274, 2231, 48, 48]
+  [3, 2274, 2231, 48, 48],
 );
 V.set('animate_exports/images_interior/WhitOniIdleArt1.png', xn);
 V.set('animate_exports/images_interior/WhitOniIdleArt2.png', yn);
 V.set(
   'animate_exports/images_interior/WightOnGroundArt.png',
-  [3, 1951, 2165, 18, 10]
+  [3, 1951, 2165, 18, 10],
 );
 V.set('animate_exports/images_interior/WillowTree1Art.png', an);
 V.set('animate_exports/images_interior/_3TargetsArt.png', zn);
 V.set(
   'animate_exports/images_interior/_3x3water11.png',
-  [3, 2638, 3209, 48, 48]
+  [3, 2638, 3209, 48, 48],
 );
 V.set(
   'animate_exports/images_interior/birthdayfriendframe1.png',
-  [3, 890, 3360, 14, 24]
+  [3, 890, 3360, 14, 24],
 );
 V.set(
   'animate_exports/images_interior/birthdayfriendframe2.png',
-  [3, 717, 3376, 14, 23]
+  [3, 717, 3376, 14, 23],
 );
 V.set(
   'animate_exports/images_interior/birthdaykidframe1.png',
-  [3, 1322, 3326, 22, 27]
+  [3, 1322, 3326, 22, 27],
 );
 V.set(
   'animate_exports/images_interior/birthdaykidframe2.png',
-  [3, 3216, 513, 22, 28]
+  [3, 3216, 513, 22, 28],
 );
 V.set('animate_exports/images_interior/deer_sprite_idle_anim_pose1.png', ol);
 V.set('animate_exports/images_interior/deer_sprite_idle_anim_pose2.png', pl);
@@ -32382,29 +32337,29 @@ V.set('animate_exports/images_interior/lilypad1.png', [3, 1488, 1282, 60, 59]);
 V.set('animate_exports/images_interior/lilypad2.png', [3, 2182, 2737, 60, 59]);
 V.set(
   'animate_exports/images_interior/locksmith_sprite_idle_anim_pose1.png',
-  [3, 2144, 3321, 25, 29]
+  [3, 2144, 3321, 25, 29],
 );
 V.set(
   'animate_exports/images_interior/locksmith_sprite_idle_anim_pose2.png',
-  [3, 240, 3323, 25, 29]
+  [3, 240, 3323, 25, 29],
 );
 V.set('animate_exports/images_interior/momframe1.png', [3, 2473, 3279, 16, 24]);
 V.set('animate_exports/images_interior/momframe2.png', [3, 1967, 3355, 16, 25]);
 V.set(
   'animate_exports/images_interior/otter_sprite_idle_anim_pose1.png',
-  [3, 2014, 3349, 18, 24]
+  [3, 2014, 3349, 18, 24],
 );
 V.set(
   'animate_exports/images_interior/otter_sprite_idle_anim_pose2.png',
-  [3, 2427, 3349, 18, 24]
+  [3, 2427, 3349, 18, 24],
 );
 V.set(
   'animate_exports/images_interior/porcupine_sprite_idle_anim_pose1.png',
-  [3, 2879, 3335, 20, 23]
+  [3, 2879, 3335, 20, 23],
 );
 V.set(
   'animate_exports/images_interior/porcupine_sprite_idle_anim_pose2.png',
-  [3, 512, 3336, 20, 23]
+  [3, 512, 3336, 20, 23],
 );
 V.set('animate_exports/images_interior/shine1.png', [3, 796, 579, 2, 2]);
 V.set('animate_exports/images_interior/shine2.png', [3, 790, 579, 3, 2]);
@@ -32416,282 +32371,282 @@ V.set('animate_exports/images_interior/sister3_sprite_idle_anim_pose2.png', en);
 V.set('animate_exports/images_interior/supermountaingirlframe1.png', hn);
 V.set(
   'animate_exports/images_interior/supermountaingirlframe2.png',
-  [3, 1670, 3116, 14, 29]
+  [3, 1670, 3116, 14, 29],
 );
 V.set(
   'animate_exports/images_interior/woodScultupreArt1.png',
-  [3, 766, 3294, 32, 47]
+  [3, 766, 3294, 32, 47],
 );
 V.set(
   'animate_exports/images_interior/woodScultupreArt2.png',
-  [3, 1121, 3301, 31, 44]
+  [3, 1121, 3301, 31, 44],
 );
 V.set(
   'animate_exports/images_interior/woodScultupreArt3.png',
-  [3, 1435, 3331, 20, 45]
+  [3, 1435, 3331, 20, 45],
 );
 V.set(
   'animate_exports/images_interior/woodScultupreArt4.png',
-  [3, 1178, 3331, 20, 57]
+  [3, 1178, 3331, 20, 57],
 );
 V.set(
   'animate_exports/images_interior/yellowBookImage.png',
-  [3, 1167, 1003, 7, 11]
+  [3, 1167, 1003, 7, 11],
 );
 V.set('animate_exports/images_overworld/AdanTree.png', [3, 1478, 2996, 74, 70]);
 V.set(
   'animate_exports/images_overworld/ArcadeArt.png',
-  [3, 2626, 1339, 105, 95]
+  [3, 2626, 1339, 105, 95],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryArrowBoulder1Art.png',
-  [3, 1716, 2965, 42, 48]
+  [3, 1716, 2965, 42, 48],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoatDojoArt.png',
-  [3, 3067, 2968, 154, 116]
+  [3, 3067, 2968, 154, 116],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoatDoor2Art.png',
-  [3, 2197, 3146, 18, 16]
+  [3, 2197, 3146, 18, 16],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoatHouse1Art.png',
-  [3, 1574, 3116, 93, 70]
+  [3, 1574, 3116, 93, 70],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoulder1Art.png',
-  [3, 2870, 2643, 46, 48]
+  [3, 2870, 2643, 46, 48],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoulder2Art.png',
-  [3, 2696, 3311, 28, 35]
+  [3, 2696, 3311, 28, 35],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoulder3Art.png',
-  [3, 350, 3315, 28, 31]
+  [3, 350, 3315, 28, 31],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryBoulder4Art.png',
-  [3, 436, 3289, 37, 39]
+  [3, 436, 3289, 37, 39],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryDock1Art.png',
-  [3, 2448, 3365, 16, 16]
+  [3, 2448, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryDojoBalconyArt.png',
-  [3, 3183, 208, 53, 15]
+  [3, 3183, 208, 53, 15],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryDojoRoofArt.png',
-  [3, 2967, 1672, 241, 73]
+  [3, 2967, 1672, 241, 73],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryE_01.png',
-  [3, 2866, 768, 360, 240]
+  [3, 2866, 768, 360, 240],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryE_03.png',
-  [3, 768, 1249, 357, 240]
+  [3, 768, 1249, 357, 240],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryE_04.png',
-  [3, 2873, 545, 365, 220]
+  [3, 2873, 545, 365, 220],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryIconArt.png',
-  [3, 1973, 538, 13, 12]
+  [3, 1973, 538, 13, 12],
 );
 V.set(
   'animate_exports/images_overworld/ArcherySignArt.png',
-  [3, 2485, 1886, 19, 18]
+  [3, 2485, 1886, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryTree1Art.png',
-  [3, 1913, 1114, 42, 52]
+  [3, 1913, 1114, 42, 52],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryTree2Art.png',
-  [3, 2037, 3199, 52, 60]
+  [3, 2037, 3199, 52, 60],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryTree3Art.png',
-  [3, 2870, 2580, 46, 60]
+  [3, 2870, 2580, 46, 60],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryW_01.png',
-  [3, 0, 1312, 350, 209]
+  [3, 0, 1312, 350, 209],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryW_02.png',
-  [3, 550, 2790, 212, 192]
+  [3, 550, 2790, 212, 192],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryW_03.png',
-  [3, 409, 2987, 134, 144]
+  [3, 409, 2987, 134, 144],
 );
 V.set(
   'animate_exports/images_overworld/ArcheryW_04.png',
-  [3, 1826, 2737, 213, 192]
+  [3, 1826, 2737, 213, 192],
 );
 V.set(
   'animate_exports/images_overworld/ArcheyBoatDoor1Art.png',
-  [3, 2485, 1840, 19, 21]
+  [3, 2485, 1840, 19, 21],
 );
 V.set(
   'animate_exports/images_overworld/ArrowCollectorArt1.png',
-  [3, 1084, 3376, 14, 21]
+  [3, 1084, 3376, 14, 21],
 );
 V.set(
   'animate_exports/images_overworld/ArrowCollectorArt2.png',
-  [3, 929, 3376, 14, 23]
+  [3, 929, 3376, 14, 23],
 );
 V.set('animate_exports/images_overworld/BakeryArt.png', [3, 346, 3150, 59, 66]);
 V.set(
   'animate_exports/images_overworld/BambooTree1Art.png',
-  [3, 2264, 3167, 64, 108]
+  [3, 2264, 3167, 64, 108],
 );
 V.set(
   'animate_exports/images_overworld/BambooTree2Art.png',
-  [3, 3124, 2232, 103, 76]
+  [3, 3124, 2232, 103, 76],
 );
 V.set(
   'animate_exports/images_overworld/BambooTree3Art.png',
-  [3, 1236, 2710, 52, 84]
+  [3, 1236, 2710, 52, 84],
 );
 V.set(
   'animate_exports/images_overworld/BanyanTreeTop.png',
-  [3, 2042, 2737, 137, 72]
+  [3, 2042, 2737, 137, 72],
 );
 V.set(
   'animate_exports/images_overworld/BanyanTreeTrunk.png',
-  [3, 3120, 1098, 118, 45]
+  [3, 3120, 1098, 118, 45],
 );
 V.set(
   'animate_exports/images_overworld/BeachDoorArt.png',
-  [3, 493, 3375, 16, 15]
+  [3, 493, 3375, 16, 15],
 );
 V.set(
   'animate_exports/images_overworld/BeachWaveArt2.png',
-  [3, 2467, 3365, 16, 16]
+  [3, 2467, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/BirdIdleSArt.png',
-  [3, 287, 3376, 14, 24]
+  [3, 287, 3376, 14, 24],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap724.png',
-  [3, 3224, 2966, 14, 48]
+  [3, 3224, 2966, 14, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap827.png',
-  [3, 2689, 3209, 48, 48]
+  [3, 2689, 3209, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap828.png',
-  [3, 2740, 3209, 48, 48]
+  [3, 2740, 3209, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap829.png', [3, 970, 3215, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap830.png',
-  [3, 1021, 3215, 48, 48]
+  [3, 1021, 3215, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap831.png',
-  [3, 1072, 3218, 48, 48]
+  [3, 1072, 3218, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap832.png',
-  [3, 3004, 3218, 48, 48]
+  [3, 3004, 3218, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap833.png',
-  [3, 3055, 3218, 48, 48]
+  [3, 3055, 3218, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap834.png',
-  [3, 3106, 3218, 48, 48]
+  [3, 3106, 3218, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap836.png',
-  [3, 3157, 3218, 48, 48]
+  [3, 3157, 3218, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap837.png', [3, 346, 3219, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap838.png',
-  [3, 2570, 3220, 48, 48]
+  [3, 2570, 3220, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap839.png',
-  [3, 2502, 3223, 48, 48]
+  [3, 2502, 3223, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap840.png',
-  [3, 2391, 3228, 48, 48]
+  [3, 2391, 3228, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap841.png',
-  [3, 2442, 3228, 48, 48]
+  [3, 2442, 3228, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap842.png',
-  [3, 1855, 3229, 48, 48]
+  [3, 1855, 3229, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap843.png',
-  [3, 1906, 3229, 48, 48]
+  [3, 1906, 3229, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap844.png',
-  [3, 2092, 3231, 48, 48]
+  [3, 2092, 3231, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap845.png',
-  [3, 2143, 3231, 48, 48]
+  [3, 2143, 3231, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap846.png',
-  [3, 1638, 3233, 48, 48]
+  [3, 1638, 3233, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap847.png',
-  [3, 1957, 3233, 48, 48]
+  [3, 1957, 3233, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap848.png', [3, 397, 3238, 48, 48]);
 V.set('animate_exports/images_overworld/Bitmap849.png', [3, 448, 3238, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap852.png',
-  [3, 1468, 3238, 48, 48]
+  [3, 1468, 3238, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap853.png',
-  [3, 1689, 3239, 48, 48]
+  [3, 1689, 3239, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap854.png', [3, 52, 3240, 48, 48]);
 V.set('animate_exports/images_overworld/Bitmap855.png', [3, 103, 3240, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap856.png',
-  [3, 1519, 3240, 48, 48]
+  [3, 1519, 3240, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap857.png',
-  [3, 1570, 3241, 48, 48]
+  [3, 1570, 3241, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap858.png', [3, 0, 3241, 48, 48]);
 V.set('animate_exports/images_overworld/Bitmap859.png', [3, 917, 3241, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap860.png',
-  [3, 1334, 3241, 48, 48]
+  [3, 1334, 3241, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap861.png',
-  [3, 1385, 3241, 48, 48]
+  [3, 1385, 3241, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap862.png', [3, 864, 3242, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap863.png',
-  [3, 2877, 3242, 48, 48]
+  [3, 2877, 3242, 48, 48],
 );
 V.set('animate_exports/images_overworld/Bitmap864.png', [3, 154, 3243, 48, 48]);
 V.set('animate_exports/images_overworld/Bitmap865.png', [3, 205, 3243, 48, 48]);
@@ -32700,43 +32655,43 @@ V.set('animate_exports/images_overworld/Bitmap867.png', [3, 730, 3243, 48, 48]);
 V.set('animate_exports/images_overworld/Bitmap868.png', [3, 781, 3243, 48, 48]);
 V.set(
   'animate_exports/images_overworld/Bitmap869.png',
-  [3, 1740, 3243, 48, 48]
+  [3, 1740, 3243, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap870.png',
-  [3, 1791, 3243, 48, 48]
+  [3, 1791, 3243, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap871.png',
-  [3, 2331, 3245, 48, 48]
+  [3, 2331, 3245, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap872.png',
-  [3, 2928, 3249, 48, 48]
+  [3, 2928, 3249, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap873.png',
-  [3, 1123, 3250, 48, 48]
+  [3, 1123, 3250, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap874.png',
-  [3, 1174, 3250, 48, 48]
+  [3, 1174, 3250, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap875.png',
-  [3, 1225, 3250, 48, 48]
+  [3, 1225, 3250, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap876.png',
-  [3, 1276, 3250, 48, 48]
+  [3, 1276, 3250, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap877.png',
-  [3, 2791, 3252, 48, 48]
+  [3, 2791, 3252, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/Bitmap904.png',
-  [3, 2377, 3341, 16, 96]
+  [3, 2377, 3341, 16, 96],
 );
 V.set('animate_exports/images_overworld/Bitmap906.png', [3, 781, 3344, 16, 96]);
 V.set('animate_exports/images_overworld/Bitmap907.png', [3, 781, 3344, 16, 96]);
@@ -32744,354 +32699,354 @@ V.set('animate_exports/images_overworld/Bitmap908.png', [3, 738, 3353, 16, 96]);
 V.set('animate_exports/images_overworld/Bitmap961.png', [3, 25, 3327, 22, 25]);
 V.set(
   'animate_exports/images_overworld/Bitmap962.png',
-  [3, 1555, 3327, 22, 25]
+  [3, 1555, 3327, 22, 25],
 );
 V.set(
   'animate_exports/images_overworld/BlueArrowArt.png',
-  [3, 1733, 559, 18, 7]
+  [3, 1733, 559, 18, 7],
 );
 V.set(
   'animate_exports/images_overworld/BlueDoorEntranceArt1.png',
-  [3, 1972, 2165, 14, 11]
+  [3, 1972, 2165, 14, 11],
 );
 V.set(
   'animate_exports/images_overworld/BlueDoorEntranceArt2.png',
-  [3, 686, 3071, 14, 11]
+  [3, 686, 3071, 14, 11],
 );
 V.set(
   'animate_exports/images_overworld/BlueHQDoorArt.png',
-  [3, 2665, 3365, 16, 16]
+  [3, 2665, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/BlueHQStatuesArt.png',
-  [3, 1578, 726, 92, 16]
+  [3, 1578, 726, 92, 16],
 );
 V.set(
   'animate_exports/images_overworld/BlueTeamHQArt.png',
-  [3, 409, 2871, 136, 113]
+  [3, 409, 2871, 136, 113],
 );
 V.set(
   'animate_exports/images_overworld/BookSignArt.png',
-  [3, 2118, 3329, 21, 22]
+  [3, 2118, 3329, 21, 22],
 );
 V.set(
   'animate_exports/images_overworld/BottleLavaArt.png',
-  [3, 1167, 959, 7, 13]
+  [3, 1167, 959, 7, 13],
 );
 V.set(
   'animate_exports/images_overworld/BottleWaterArt.png',
-  [3, 3229, 967, 7, 13]
+  [3, 3229, 967, 7, 13],
 );
 V.set('animate_exports/images_overworld/BoundBitmap.png', xm);
 V.set('animate_exports/images_overworld/Branch1.png', [3, 1259, 2797, 19, 18]);
 V.set(
   'animate_exports/images_overworld/Bridgefloor.png',
-  [3, 2788, 3356, 16, 16]
+  [3, 2788, 3356, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/BuildingARoofArt.png',
-  [3, 1787, 3160, 65, 80]
+  [3, 1787, 3160, 65, 80],
 );
 V.set(
   'animate_exports/images_overworld/BuildingHouseDoorArt.png',
-  [3, 546, 3109, 93, 88]
+  [3, 546, 3109, 93, 88],
 );
 V.set(
   'animate_exports/images_overworld/BuildingShadowArt.png',
-  [3, 695, 1343, 66, 53]
+  [3, 695, 1343, 66, 53],
 );
 V.set('animate_exports/images_overworld/Bush.png', [3, 2443, 1926, 33, 21]);
 V.set(
   'animate_exports/images_overworld/CatBoatArt1.png',
-  [3, 2428, 3279, 42, 41]
+  [3, 2428, 3279, 42, 41],
 );
 V.set(
   'animate_exports/images_overworld/CatBoatArt2.png',
-  [3, 1716, 3016, 42, 48]
+  [3, 1716, 3016, 42, 48],
 );
 V.set(
   'animate_exports/images_overworld/CaveEntranceArt.png',
-  [3, 1073, 3320, 26, 26]
+  [3, 1073, 3320, 26, 26],
 );
 V.set(
   'animate_exports/images_overworld/ChaletHouseArt.png',
-  [3, 3154, 1748, 83, 78]
+  [3, 3154, 1748, 83, 78],
 );
 V.set('animate_exports/images_overworld/CharacterShadowArt.png', ym);
 V.set(
   'animate_exports/images_overworld/CherryBlossomGlow.png',
-  [3, 646, 2468, 320, 180]
+  [3, 646, 2468, 320, 180],
 );
 V.set(
   'animate_exports/images_overworld/CityBuilding6Art.png',
-  [3, 0, 3125, 92, 80]
+  [3, 0, 3125, 92, 80],
 );
 V.set(
   'animate_exports/images_overworld/CityBuilding7Art.png',
-  [3, 2434, 3161, 65, 64]
+  [3, 2434, 3161, 65, 64],
 );
 V.set(
   'animate_exports/images_overworld/ClimbIconArt.png',
-  [3, 336, 1637, 11, 11]
+  [3, 336, 1637, 11, 11],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingDojoArt.png',
-  [3, 3113, 2711, 125, 144]
+  [3, 3113, 2711, 125, 144],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingDojoDoorArt.png',
-  [3, 819, 3375, 16, 15]
+  [3, 819, 3375, 16, 15],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingHouse1Art.png',
-  [3, 548, 2985, 135, 121]
+  [3, 548, 2985, 135, 121],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingN_01.png',
-  [3, 1578, 749, 388, 176]
+  [3, 1578, 749, 388, 176],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingN_02.png',
-  [3, 1369, 2996, 106, 176]
+  [3, 1369, 2996, 106, 176],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingN_03.png',
-  [3, 2083, 748, 388, 177]
+  [3, 2083, 748, 388, 177],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingN_04.png',
-  [3, 2795, 2969, 106, 177]
+  [3, 2795, 2969, 106, 177],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingN_05.png',
-  [3, 788, 764, 388, 175]
+  [3, 788, 764, 388, 175],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingN_06.png',
-  [3, 2083, 569, 389, 176]
+  [3, 2083, 569, 389, 176],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingS_01.png',
-  [3, 790, 585, 391, 176]
+  [3, 790, 585, 391, 176],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingS_02.png',
-  [3, 394, 726, 391, 175]
+  [3, 394, 726, 391, 175],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingS_03.png',
-  [3, 396, 546, 391, 177]
+  [3, 396, 546, 391, 177],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingS_04.png',
-  [3, 1689, 569, 391, 177]
+  [3, 1689, 569, 391, 177],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingS_05.png',
-  [3, 1184, 675, 391, 176]
+  [3, 1184, 675, 391, 176],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingS_06.png',
-  [3, 0, 693, 391, 176]
+  [3, 0, 693, 391, 176],
 );
 V.set(
   'animate_exports/images_overworld/ClimbingSignArt.png',
-  [3, 3216, 2918, 19, 18]
+  [3, 3216, 2918, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/CrabArmsArt1.png',
-  [3, 3095, 1421, 114, 31]
+  [3, 3095, 1421, 114, 31],
 );
 V.set(
   'animate_exports/images_overworld/CrabArmsArt2.png',
-  [3, 558, 263, 114, 32]
+  [3, 558, 263, 114, 32],
 );
 V.set(
   'animate_exports/images_overworld/CrabArmsArt3.png',
-  [3, 2508, 1503, 114, 30]
+  [3, 2508, 1503, 114, 30],
 );
 V.set(
   'animate_exports/images_overworld/CrabArmsArt4.png',
-  [3, 2508, 1536, 114, 30]
+  [3, 2508, 1536, 114, 30],
 );
 V.set(
   'animate_exports/images_overworld/CrabBodyArt.png',
-  [3, 2098, 3193, 54, 35]
+  [3, 2098, 3193, 54, 35],
 );
 V.set(
   'animate_exports/images_overworld/CrabBuildingArt1.png',
-  [3, 3120, 1146, 114, 113]
+  [3, 3120, 1146, 114, 113],
 );
 V.set('animate_exports/images_overworld/CrabSpriteArt1.png', zm);
 V.set('animate_exports/images_overworld/CrabSpriteArt2.png', Am);
 V.set(
   'animate_exports/images_overworld/DangoAntennaBuildingArt.png',
-  [3, 1969, 801, 108, 123]
+  [3, 1969, 801, 108, 123],
 );
 V.set(
   'animate_exports/images_overworld/DarkPeirArt.png',
-  [3, 2807, 3365, 16, 16]
+  [3, 2807, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/DarkSandWaveArt1.png',
-  [3, 160, 3362, 16, 17]
+  [3, 160, 3362, 16, 17],
 );
 V.set(
   'animate_exports/images_overworld/DarkSandWaveArt2.png',
-  [3, 179, 3362, 16, 17]
+  [3, 179, 3362, 16, 17],
 );
 V.set(
   'animate_exports/images_overworld/DarkSandWaveArt3.png',
-  [3, 2826, 3365, 16, 16]
+  [3, 2826, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/DarkSandWaveArt4.png',
-  [3, 3166, 3365, 16, 16]
+  [3, 3166, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/DarkSandWaveArt5.png',
-  [3, 3185, 3365, 16, 16]
+  [3, 3185, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/DarkSandWaveArt6.png',
-  [3, 82, 3376, 15, 15]
+  [3, 82, 3376, 15, 15],
 );
 V.set(
   'animate_exports/images_overworld/DogIdleSArt.png',
-  [3, 304, 3376, 14, 24]
+  [3, 304, 3376, 14, 24],
 );
 V.set(
   'animate_exports/images_overworld/DoorBubbleArt1.png',
-  [3, 1566, 3376, 14, 20]
+  [3, 1566, 3376, 14, 20],
 );
 V.set(
   'animate_exports/images_overworld/DoorBubbleArt2.png',
-  [3, 375, 3376, 14, 24]
+  [3, 375, 3376, 14, 24],
 );
 V.set('animate_exports/images_overworld/ExclaimationMarkBubbleArt1.png', ql);
 V.set(
   'animate_exports/images_overworld/Exterior_Hut_002.png',
-  [3, 1886, 3092, 65, 60]
+  [3, 1886, 3092, 65, 60],
 );
 V.set('animate_exports/images_overworld/FanArt1.png', [3, 338, 3377, 14, 17]);
 V.set('animate_exports/images_overworld/FanArt2.png', [3, 355, 3377, 14, 17]);
 V.set(
   'animate_exports/images_overworld/FicusTree.png',
-  [3, 1886, 3158, 73, 68]
+  [3, 1886, 3158, 73, 68],
 );
 V.set('animate_exports/images_overworld/Frond.png', rl);
 V.set(
   'animate_exports/images_overworld/FukuroBodyArt1.png',
-  [3, 3120, 1011, 118, 84]
+  [3, 3120, 1011, 118, 84],
 );
 V.set(
   'animate_exports/images_overworld/FukuroBodyArt2.png',
-  [3, 2705, 2754, 128, 79]
+  [3, 2705, 2754, 128, 79],
 );
 V.set(
   'animate_exports/images_overworld/FukuroHeadArt1.png',
-  [3, 686, 3040, 61, 28]
+  [3, 686, 3040, 61, 28],
 );
 V.set(
   'animate_exports/images_overworld/FukuroHeadArt2.png',
-  [3, 790, 546, 61, 30]
+  [3, 790, 546, 61, 30],
 );
 V.set(
   'animate_exports/images_overworld/FukuroHeadArt3.png',
-  [3, 3149, 513, 64, 27]
+  [3, 3149, 513, 64, 27],
 );
 V.set(
   'animate_exports/images_overworld/FukuroHeadArt4.png',
-  [3, 2037, 3158, 58, 38]
+  [3, 2037, 3158, 58, 38],
 );
 V.set(
   'animate_exports/images_overworld/FukuroHeadArt5.png',
-  [3, 3183, 152, 55, 53]
+  [3, 3183, 152, 55, 53],
 );
 V.set(
   'animate_exports/images_overworld/FukuroHeadArt6.png',
-  [3, 1034, 1492, 61, 29]
+  [3, 1034, 1492, 61, 29],
 );
 V.set(
   'animate_exports/images_overworld/GlassDoorArt.png',
-  [3, 233, 3376, 15, 15]
+  [3, 233, 3376, 15, 15],
 );
 V.set(
   'animate_exports/images_overworld/GlassDoorArt2.png',
-  [3, 46, 3376, 15, 16]
+  [3, 46, 3376, 15, 16],
 );
 V.set(
   'animate_exports/images_overworld/Grass1DiagonalCornerEdge1Art.png',
-  [3, 838, 3375, 16, 15]
+  [3, 838, 3375, 16, 15],
 );
 V.set(
   'animate_exports/images_overworld/GreenTeamHWArt.png',
-  [3, 2508, 1569, 112, 58]
+  [3, 2508, 1569, 112, 58],
 );
 V.set(
   'animate_exports/images_overworld/HalfPavement1Art.png',
-  [3, 1830, 1403, 16, 8]
+  [3, 1830, 1403, 16, 8],
 );
 V.set(
   'animate_exports/images_overworld/HotSpringTowelArt1.png',
-  [3, 1834, 559, 10, 4]
+  [3, 1834, 559, 10, 4],
 );
 V.set('animate_exports/images_overworld/InariArt2.png', Cm);
 V.set(
   'animate_exports/images_overworld/InstructionBuildingArt1.png',
-  [3, 3095, 1285, 137, 133]
+  [3, 3095, 1285, 137, 133],
 );
 V.set('animate_exports/images_overworld/KappaArt.png', Dm);
 V.set('animate_exports/images_overworld/KappaArt2.png', Em);
 V.set('animate_exports/images_overworld/KarasuArt.png', Fm);
 V.set(
   'animate_exports/images_overworld/KarasuArt2.png',
-  [3, 2478, 3342, 20, 20]
+  [3, 2478, 3342, 20, 20],
 );
 V.set('animate_exports/images_overworld/KijimunaIdleArt1.png', Gm);
 V.set('animate_exports/images_overworld/KijimunaIdleArt2.png', Hm);
 V.set(
   'animate_exports/images_overworld/Koma1Art11.png',
-  [3, 1772, 3361, 16, 18]
+  [3, 1772, 3361, 16, 18],
 );
 V.set('animate_exports/images_overworld/Koma1Art2.png', Im);
 V.set('animate_exports/images_overworld/Koma2Art1.png', Jm);
 V.set('animate_exports/images_overworld/Koma2Art2.png', sl);
 V.set(
   'animate_exports/images_overworld/LArgeMountainBottomEdgeWaterArt1.png',
-  [3, 3183, 226, 48, 8]
+  [3, 3183, 226, 48, 8],
 );
 V.set(
   'animate_exports/images_overworld/LArgeWater2Art3.png',
-  [3, 550, 3253, 48, 48]
+  [3, 550, 3253, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/LanternLightArt1.png',
-  [3, 3228, 2531, 10, 10]
+  [3, 3228, 2531, 10, 10],
 );
 V.set(
   'animate_exports/images_overworld/LanternLightArt2.png',
-  [3, 3229, 798, 9, 8]
+  [3, 3229, 798, 9, 8],
 );
 V.set('animate_exports/images_overworld/LanternStringBlueArt.png', tl);
 V.set('animate_exports/images_overworld/LanternStringGreenArt.png', ul);
 V.set('animate_exports/images_overworld/LanternStringRedArt.png', vl);
 V.set(
   'animate_exports/images_overworld/LanternStringWhiteArt.png',
-  [3, 1478, 3075, 103, 38]
+  [3, 1478, 3075, 103, 38],
 );
 V.set('animate_exports/images_overworld/LanternStringYellowArt.png', wl);
 V.set(
   'animate_exports/images_overworld/LargeGardenGrassBottomEdgeArt.png',
-  [3, 3023, 250, 48, 8]
+  [3, 3023, 250, 48, 8],
 );
 V.set(
   'animate_exports/images_overworld/LargeGrass1Side1Art.png',
-  [3, 1201, 3331, 18, 48]
+  [3, 1201, 3331, 18, 48],
 );
 V.set(
   'animate_exports/images_overworld/LargeHotSpringArt1.png',
-  [3, 2621, 3260, 48, 48]
+  [3, 2621, 3260, 48, 48],
 );
 V.set('animate_exports/images_overworld/LargeHotSpringArt2.png', Km);
 V.set('animate_exports/images_overworld/LargeHotSpringArt3.png', Lm);
@@ -33099,25 +33054,25 @@ V.set('animate_exports/images_overworld/LargeLavaArt.png', xl);
 V.set('animate_exports/images_overworld/LargeLavaArt2.png', yl);
 V.set(
   'animate_exports/images_overworld/LargeMountainBottomEdgeWaterArt2.png',
-  [3, 3074, 250, 48, 8]
+  [3, 3074, 250, 48, 8],
 );
 V.set(
   'animate_exports/images_overworld/LargeVolcanoFloorBottomEdgeArt.png',
-  [3, 1849, 557, 48, 6]
+  [3, 1849, 557, 48, 6],
 );
 V.set('animate_exports/images_overworld/LargeWa.png', [3, 2672, 3260, 48, 48]);
 V.set('animate_exports/images_overworld/LargeWater1Art5.png', Mm);
 V.set(
   'animate_exports/images_overworld/LargeWater2Art1.png',
-  [3, 2723, 3260, 48, 48]
+  [3, 2723, 3260, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/LargeWater3Art1.png',
-  [3, 2672, 3260, 48, 48]
+  [3, 2672, 3260, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/LargeWater3Art2.png',
-  [3, 2008, 3262, 48, 48]
+  [3, 2008, 3262, 48, 48],
 );
 V.set('animate_exports/images_overworld/Lava1Waterfall1Art2.png', zl);
 V.set('animate_exports/images_overworld/Lava1Waterfall1Art3.png', Al);
@@ -33133,124 +33088,124 @@ V.set('animate_exports/images_overworld/LavafallBottomArt3.png', Jl);
 V.set('animate_exports/images_overworld/LavafallBottomArt4.png', Kl);
 V.set(
   'animate_exports/images_overworld/LeaderboardGlowArt.png',
-  [3, 2274, 1286, 66, 44]
+  [3, 2274, 1286, 66, 44],
 );
 V.set(
   'animate_exports/images_overworld/LeaderboardNoGlow2.png',
-  [3, 2274, 1238, 68, 45]
+  [3, 2274, 1238, 68, 45],
 );
 V.set(
   'animate_exports/images_overworld/LightBeachWaveArt1.png',
-  [3, 493, 3355, 16, 17]
+  [3, 493, 3355, 16, 17],
 );
 V.set(
   'animate_exports/images_overworld/LightBeachWaveArt2.png',
-  [3, 512, 3362, 16, 17]
+  [3, 512, 3362, 16, 17],
 );
 V.set(
   'animate_exports/images_overworld/LightBeachWaveArt3.png',
-  [3, 251, 3376, 15, 15]
+  [3, 251, 3376, 15, 15],
 );
 V.set(
   'animate_exports/images_overworld/LightBeachWaveArt4.png',
-  [3, 757, 3366, 16, 16]
+  [3, 757, 3366, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/LightBeachWaveArt5.png',
-  [3, 800, 3366, 16, 16]
+  [3, 800, 3366, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/LightBeachWaveArt6.png',
-  [3, 1389, 3366, 16, 16]
+  [3, 1389, 3366, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/LittleStoneHouseArt.png',
-  [3, 2455, 3323, 14, 16]
+  [3, 2455, 3323, 14, 16],
 );
 V.set(
   'animate_exports/images_overworld/LostPaddleArt.png',
-  [3, 688, 3377, 14, 16]
+  [3, 688, 3377, 14, 16],
 );
 V.set(
   'animate_exports/images_overworld/LuckRollWArt3.png',
-  [3, 2485, 1907, 18, 15]
+  [3, 2485, 1907, 18, 15],
 );
 V.set(
   'animate_exports/images_overworld/LuckyArrowArt.png',
-  [3, 1754, 559, 18, 7]
+  [3, 1754, 559, 18, 7],
 );
 V.set('animate_exports/images_overworld/LuckyIdleEArt.png', Ll);
 V.set('animate_exports/images_overworld/LuckyIdleNArt.png', Nm);
 V.set(
   'animate_exports/images_overworld/LuckyIdleS.png',
-  [3, 2066, 3350, 18, 22]
+  [3, 2066, 3350, 18, 22],
 );
 V.set('animate_exports/images_overworld/LuckyIdleSArt2.png', Om);
 V.set('animate_exports/images_overworld/LuckyIdleSArt3.png', Pm);
 V.set('animate_exports/images_overworld/LuckyIdleWArt.png', Ml);
 V.set(
   'animate_exports/images_overworld/LuckyRoll1.png',
-  [3, 2933, 3375, 15, 19]
+  [3, 2933, 3375, 15, 19],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollE1.png',
-  [3, 2979, 3249, 18, 15]
+  [3, 2979, 3249, 18, 15],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollE2.png',
-  [3, 1526, 3328, 22, 20]
+  [3, 1526, 3328, 22, 20],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollEArt3.png',
-  [3, 1256, 3361, 16, 19]
+  [3, 1256, 3361, 16, 19],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollEArt5.png',
-  [3, 3129, 1748, 21, 13]
+  [3, 3129, 1748, 21, 13],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollNArt1.png',
-  [3, 2702, 3375, 15, 20]
+  [3, 2702, 3375, 15, 20],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollNArt3.png',
-  [3, 1986, 3376, 15, 22]
+  [3, 1986, 3376, 15, 22],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollNArt4.png',
-  [3, 64, 3376, 15, 16]
+  [3, 64, 3376, 15, 16],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollS2.png',
-  [3, 2004, 3376, 15, 22]
+  [3, 2004, 3376, 15, 22],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollSArt2.png',
-  [3, 1780, 2914, 14, 14]
+  [3, 1780, 2914, 14, 14],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollSArt3.png',
-  [3, 2059, 3262, 18, 15]
+  [3, 2059, 3262, 18, 15],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollWArt1.png',
-  [3, 601, 2633, 21, 13]
+  [3, 601, 2633, 21, 13],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollWArt2.png',
-  [3, 1275, 3361, 16, 19]
+  [3, 1275, 3361, 16, 19],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollWArt4.png',
-  [3, 2950, 3328, 22, 20]
+  [3, 2950, 3328, 22, 20],
 );
 V.set(
   'animate_exports/images_overworld/LuckyRollsNArt5.png',
-  [3, 2218, 3146, 18, 16]
+  [3, 2218, 3146, 18, 16],
 );
 V.set(
   'animate_exports/images_overworld/LuckyStatueArt.png',
-  [3, 1809, 3294, 29, 58]
+  [3, 1809, 3294, 29, 58],
 );
 V.set('animate_exports/images_overworld/LuckyWalkEArt1.png', Nl);
 V.set('animate_exports/images_overworld/LuckyWalkEArt2.png', Ol);
@@ -33279,158 +33234,158 @@ V.set('animate_exports/images_overworld/LuckyWalkWArt6.png', jm);
 V.set('animate_exports/images_overworld/LuckyWalknArt5.png', Xl);
 V.set(
   'animate_exports/images_overworld/MapleTree.png',
-  [3, 2172, 1415, 96, 84]
+  [3, 2172, 1415, 96, 84],
 );
 V.set(
   'animate_exports/images_overworld/MapleTree2.png',
-  [3, 2944, 3176, 57, 70]
+  [3, 2944, 3176, 57, 70],
 );
 V.set(
   'animate_exports/images_overworld/MarathonE_01.png',
-  [3, 1293, 303, 393, 183]
+  [3, 1293, 303, 393, 183],
 );
 V.set(
   'animate_exports/images_overworld/MarathonE_02.png',
-  [3, 1293, 489, 393, 183]
+  [3, 1293, 489, 393, 183],
 );
 V.set(
   'animate_exports/images_overworld/MarathonE_03.png',
-  [3, 0, 508, 393, 182]
+  [3, 0, 508, 393, 182],
 );
 V.set(
   'animate_exports/images_overworld/MarathonE_04.png',
-  [3, 2477, 545, 393, 182]
+  [3, 2477, 545, 393, 182],
 );
 V.set(
   'animate_exports/images_overworld/MarathonIconArt.png',
-  [3, 3228, 2544, 10, 10]
+  [3, 3228, 2544, 10, 10],
 );
 V.set(
   'animate_exports/images_overworld/MarathonSignArt.png',
-  [3, 160, 3103, 19, 18]
+  [3, 160, 3103, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/MarathonW_01.png',
-  [3, 1179, 854, 387, 184]
+  [3, 1179, 854, 387, 184],
 );
 V.set(
   'animate_exports/images_overworld/MarathonW_02.png',
-  [3, 0, 872, 387, 184]
+  [3, 0, 872, 387, 184],
 );
 V.set(
   'animate_exports/images_overworld/MarathonW_03.png',
-  [3, 390, 904, 387, 183]
+  [3, 390, 904, 387, 183],
 );
 V.set(
   'animate_exports/images_overworld/MarathonW_04.png',
-  [3, 1569, 928, 387, 183]
+  [3, 1569, 928, 387, 183],
 );
 V.set(
   'animate_exports/images_overworld/MediumDangoArt.png',
-  [3, 2348, 1007, 91, 20]
+  [3, 2348, 1007, 91, 20],
 );
 V.set('animate_exports/images_overworld/MediumLanternBlueArt.png', km);
 V.set('animate_exports/images_overworld/MediumLanternGreenArt.png', lm);
 V.set(
   'animate_exports/images_overworld/MediumLanternRedArt.png',
-  [3, 1621, 3241, 12, 17]
+  [3, 1621, 3241, 12, 17],
 );
 V.set(
   'animate_exports/images_overworld/MediumLanternWhiteArt.png',
-  [3, 2553, 3243, 12, 17]
+  [3, 2553, 3243, 12, 17],
 );
 V.set('animate_exports/images_overworld/MediumLanternYellowArt.png', mm);
 V.set(
   'animate_exports/images_overworld/ModernBuilding1Art.png',
-  [3, 1079, 3119, 87, 96]
+  [3, 1079, 3119, 87, 96],
 );
 V.set(
   'animate_exports/images_overworld/ModernBuilding2Art.png',
-  [3, 1184, 585, 105, 81]
+  [3, 1184, 585, 105, 81],
 );
 V.set(
   'animate_exports/images_overworld/ModernBuilding3Art.png',
-  [3, 2508, 1630, 107, 124]
+  [3, 2508, 1630, 107, 124],
 );
 V.set(
   'animate_exports/images_overworld/ModernCityBuildingCluster2Art1.png',
-  [3, 2647, 2969, 145, 237]
+  [3, 2647, 2969, 145, 237],
 );
 V.set(
   'animate_exports/images_overworld/ModernCityBuildingClusterArt1.png',
-  [3, 642, 3140, 85, 181]
+  [3, 642, 3140, 85, 181],
 );
 V.set(
   'animate_exports/images_overworld/MomotaroArt2.png',
-  [3, 354, 3349, 18, 25]
+  [3, 354, 3349, 18, 25],
 );
 V.set(
   'animate_exports/images_overworld/MomotaroIdleSArt.png',
-  [3, 1948, 3355, 16, 26]
+  [3, 1948, 3355, 16, 26],
 );
 V.set(
   'animate_exports/images_overworld/MonkeyArt1.png',
-  [3, 932, 3086, 18, 17]
+  [3, 932, 3086, 18, 17],
 );
 V.set(
   'animate_exports/images_overworld/MonkeyArt2.png',
-  [3, 888, 3086, 19, 16]
+  [3, 888, 3086, 19, 16],
 );
 V.set(
   'animate_exports/images_overworld/MonkeyIsleSArt.png',
-  [3, 1751, 3353, 18, 20]
+  [3, 1751, 3353, 18, 20],
 );
 V.set(
   'animate_exports/images_overworld/MonkeyWaterArt1.png',
-  [3, 910, 3086, 19, 16]
+  [3, 910, 3086, 19, 16],
 );
 V.set(
   'animate_exports/images_overworld/MonkeyWaterArt2.png',
-  [3, 1236, 2797, 20, 16]
+  [3, 1236, 2797, 20, 16],
 );
 V.set(
   'animate_exports/images_overworld/MossyRockArt.png',
-  [3, 3053, 1748, 24, 11]
+  [3, 3053, 1748, 24, 11],
 );
 V.set(
   'animate_exports/images_overworld/MountainBottomEdgeWaterArt1.png',
-  [3, 1527, 1344, 16, 10]
+  [3, 1527, 1344, 16, 10],
 );
 V.set(
   'animate_exports/images_overworld/MountainBottomEdgeWaterArt2.png',
-  [3, 3221, 1656, 16, 10]
+  [3, 3221, 1656, 16, 10],
 );
 V.set(
   'animate_exports/images_overworld/NPCBlackWolfieFrame1.png',
-  [3, 1341, 3376, 14, 21]
+  [3, 1341, 3376, 14, 21],
 );
 V.set(
   'animate_exports/images_overworld/NPCBlackWolfieFrame2.png',
-  [3, 2396, 3360, 16, 20]
+  [3, 2396, 3360, 16, 20],
 );
 V.set(
   'animate_exports/images_overworld/NPCFroggyframe1.png',
-  [3, 3119, 3320, 25, 33]
+  [3, 3119, 3320, 25, 33],
 );
 V.set(
   'animate_exports/images_overworld/NPCFroggyframe2.png',
-  [3, 3212, 1421, 26, 33]
+  [3, 3212, 1421, 26, 33],
 );
 V.set(
   'animate_exports/images_overworld/NPCKijiDad.png',
-  [3, 614, 3332, 20, 27]
+  [3, 614, 3332, 20, 27],
 );
 V.set(
   'animate_exports/images_overworld/NPCKijiDadframe2.png',
-  [3, 1928, 3327, 22, 25]
+  [3, 1928, 3327, 22, 25],
 );
 V.set(
   'animate_exports/images_overworld/NPCKijiKid.png',
-  [3, 2329, 3327, 22, 21]
+  [3, 2329, 3327, 22, 21],
 );
 V.set(
   'animate_exports/images_overworld/NPCKijiKidframe2.png',
-  [3, 50, 3329, 22, 20]
+  [3, 50, 3329, 22, 20],
 );
 V.set('animate_exports/images_overworld/NPCRacerAframe1.png', rm);
 V.set('animate_exports/images_overworld/NPCRacerAframe2.png', sm);
@@ -33444,158 +33399,158 @@ V.set('animate_exports/images_overworld/NPCmomotaromomframe1.png', pm);
 V.set('animate_exports/images_overworld/NPCmomotaromomframe2.png', qm);
 V.set(
   'animate_exports/images_overworld/NewLArgeWater1Art1.png',
-  [3, 968, 3266, 48, 48]
+  [3, 968, 3266, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/NewLargeWater1Art2.png',
-  [3, 1019, 3266, 48, 48]
+  [3, 1019, 3266, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/NewLargeWater2Art.png',
-  [3, 1070, 3269, 48, 48]
+  [3, 1070, 3269, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/NoodleShopArt.png',
-  [3, 3007, 3087, 96, 128]
+  [3, 3007, 3087, 96, 128],
 );
 V.set(
   'animate_exports/images_overworld/NoodleSignArt.png',
-  [3, 115, 3331, 21, 22]
+  [3, 115, 3331, 21, 22],
 );
 V.set(
   'animate_exports/images_overworld/ObstacleBitmap.png',
-  [3, 1594, 3292, 23, 29]
+  [3, 1594, 3292, 23, 29],
 );
 V.set(
   'animate_exports/images_overworld/OctupusIdleArt1.png',
-  [3, 25, 3355, 18, 19]
+  [3, 25, 3355, 18, 19],
 );
 V.set(
   'animate_exports/images_overworld/OctupusIdleArt2.png',
-  [3, 375, 3355, 18, 18]
+  [3, 375, 3355, 18, 18],
 );
 V.set(
   'animate_exports/images_overworld/OldBuildingArt1.png',
-  [3, 3106, 3087, 96, 128]
+  [3, 3106, 3087, 96, 128],
 );
 V.set(
   'animate_exports/images_overworld/OldBuildingArt2.png',
-  [3, 95, 3125, 92, 80]
+  [3, 95, 3125, 92, 80],
 );
 V.set(
   'animate_exports/images_overworld/OldBuildingArt3.png',
-  [3, 695, 1399, 65, 87]
+  [3, 695, 1399, 65, 87],
 );
 V.set(
   'animate_exports/images_overworld/OldBuildingArt4.png',
-  [3, 1478, 3116, 93, 88]
+  [3, 1478, 3116, 93, 88],
 );
 V.set(
   'animate_exports/images_overworld/OldBuildingArt5.png',
-  [3, 2795, 3149, 79, 100]
+  [3, 2795, 3149, 79, 100],
 );
 V.set(
   'animate_exports/images_overworld/OldDoorArt.png',
-  [3, 1496, 3375, 16, 15]
+  [3, 1496, 3375, 16, 15],
 );
 V.set(
   'animate_exports/images_overworld/OldHouseRoofBackArt1.png',
-  [3, 1357, 1576, 120, 48]
+  [3, 1357, 1576, 120, 48],
 );
 V.set(
   'animate_exports/images_overworld/OldHouseWallDoorOpenArt.png',
-  [3, 1357, 1627, 104, 31]
+  [3, 1357, 1627, 104, 31],
 );
 V.set(
   'animate_exports/images_overworld/OldHouseWallOpenDoorArt.png',
-  [3, 2003, 1779, 80, 31]
+  [3, 2003, 1779, 80, 31],
 );
 V.set(
   'animate_exports/images_overworld/OldHouseWallWindowsArt1.png',
-  [3, 2086, 1779, 80, 31]
+  [3, 2086, 1779, 80, 31],
 );
 V.set(
   'animate_exports/images_overworld/OldRoofFrontArt1.png',
-  [3, 435, 263, 120, 27]
+  [3, 435, 263, 120, 27],
 );
 V.set(
   'animate_exports/images_overworld/OniIslandRock1Art.png',
-  [3, 2066, 3323, 25, 24]
+  [3, 2066, 3323, 25, 24],
 );
 V.set('animate_exports/images_overworld/Pagoda.png', [3, 1169, 3141, 80, 106]);
 V.set(
   'animate_exports/images_overworld/PeachPowerupArt.png',
-  [3, 908, 3326, 23, 20]
+  [3, 908, 3326, 23, 20],
 );
 V.set(
   'animate_exports/images_overworld/PineTree2Art.png',
-  [3, 1477, 3355, 16, 30]
+  [3, 1477, 3355, 16, 30],
 );
 V.set(
   'animate_exports/images_overworld/PineTree3Art.png',
-  [3, 2665, 3311, 28, 51]
+  [3, 2665, 3311, 28, 51],
 );
 V.set(
   'animate_exports/images_overworld/PineTreeArt1.png',
-  [3, 1289, 3301, 30, 57]
+  [3, 1289, 3301, 30, 57],
 );
 V.set(
   'animate_exports/images_overworld/PingPongIconArt.png',
-  [3, 742, 283, 9, 11]
+  [3, 742, 283, 9, 11],
 );
 V.set(
   'animate_exports/images_overworld/PingPongTable1Art.png',
-  [3, 2877, 3176, 64, 63]
+  [3, 2877, 3176, 64, 63],
 );
 V.set('animate_exports/images_overworld/Plant1.png', [3, 844, 2764, 29, 20]);
 V.set(
   'animate_exports/images_overworld/PlayButtonArt1.png',
-  [3, 90, 3328, 22, 21]
+  [3, 90, 3328, 22, 21],
 );
 V.set(
   'animate_exports/images_overworld/PongN_01.png',
-  [3, 1552, 1114, 358, 240]
+  [3, 1552, 1114, 358, 240],
 );
 V.set(
   'animate_exports/images_overworld/PongN_02.png',
-  [3, 2735, 1285, 357, 171]
+  [3, 2735, 1285, 357, 171],
 );
 V.set(
   'animate_exports/images_overworld/PongN_03.png',
-  [3, 1913, 1172, 358, 240]
+  [3, 1913, 1172, 358, 240],
 );
 V.set(
   'animate_exports/images_overworld/PongN_04.png',
-  [3, 1128, 1282, 357, 240]
+  [3, 1128, 1282, 357, 240],
 );
 V.set(
   'animate_exports/images_overworld/PongS_01.png',
-  [3, 695, 1492, 336, 241]
+  [3, 695, 1492, 336, 241],
 );
 V.set(
   'animate_exports/images_overworld/PongS_02.png',
-  [3, 2735, 1032, 382, 250]
+  [3, 2735, 1032, 382, 250],
 );
 V.set(
   'animate_exports/images_overworld/PongS_03.png',
-  [3, 2274, 1339, 349, 161]
+  [3, 2274, 1339, 349, 161],
 );
 V.set('animate_exports/images_overworld/PongS_04.png', [3, 0, 1059, 381, 250]);
 V.set(
   'animate_exports/images_overworld/PongS_05.png',
-  [3, 1167, 1041, 382, 238]
+  [3, 1167, 1041, 382, 238],
 );
 V.set(
   'animate_exports/images_overworld/PongS_06.png',
-  [3, 384, 1090, 381, 250]
+  [3, 384, 1090, 381, 250],
 );
 V.set(
   'animate_exports/images_overworld/PongTableBlackArt.png',
-  [3, 730, 3177, 64, 63]
+  [3, 730, 3177, 64, 63],
 );
 V.set(
   'animate_exports/images_overworld/PongTableRedArt.png',
-  [3, 797, 3177, 64, 63]
+  [3, 797, 3177, 64, 63],
 );
 V.set('animate_exports/images_overworld/PortalCircle.png', Rm);
 V.set('animate_exports/images_overworld/PortalGlowArt.png', Sm);
@@ -33604,364 +33559,364 @@ V.set('animate_exports/images_overworld/PortalSparklesArt2.png', Um);
 V.set('animate_exports/images_overworld/PortalSparklesArt3.png', Vm);
 V.set(
   'animate_exports/images_overworld/Powerline1Art.png',
-  [3, 2866, 1011, 48, 17]
+  [3, 2866, 1011, 48, 17],
 );
 V.set(
   'animate_exports/images_overworld/Powerline2Art.png',
-  [3, 1305, 1993, 48, 32]
+  [3, 1305, 1993, 48, 32],
 );
 V.set(
   'animate_exports/images_overworld/PowerlinePoleArt.png',
-  [3, 2186, 3318, 26, 102]
+  [3, 2186, 3318, 26, 102],
 );
 V.set(
   'animate_exports/images_overworld/QuestCoachShoesArt.png',
-  [3, 3105, 1748, 21, 15]
+  [3, 3105, 1748, 21, 15],
 );
 V.set(
   'animate_exports/images_overworld/QuestConstructionWorkerArt.png',
-  [3, 3063, 3360, 16, 20]
+  [3, 3063, 3360, 16, 20],
 );
 V.set(
   'animate_exports/images_overworld/RailroadCrossingPoleArt.png',
-  [3, 2570, 3161, 65, 56]
+  [3, 2570, 3161, 65, 56],
 );
 V.set(
   'animate_exports/images_overworld/RailroadCrsssLightGlow1.png',
-  [3, 3125, 250, 28, 6]
+  [3, 3125, 250, 28, 6],
 );
 V.set(
   'animate_exports/images_overworld/RainBoyIdleArt1.png',
-  [3, 2035, 3351, 18, 22]
+  [3, 2035, 3351, 18, 22],
 );
 V.set(
   'animate_exports/images_overworld/RainBoyIdleArt2.png',
-  [3, 453, 3352, 18, 21]
+  [3, 453, 3352, 18, 21],
 );
 V.set(
   'animate_exports/images_overworld/RainLoopArt1.png',
-  [3, 2979, 3269, 48, 48]
+  [3, 2979, 3269, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/RainLoopArt2.png',
-  [3, 3030, 3269, 48, 48]
+  [3, 3030, 3269, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/RampRail1Art.png',
-  [3, 3229, 820, 8, 31]
+  [3, 3229, 820, 8, 31],
 );
 V.set(
   'animate_exports/images_overworld/RedBridgeRail1Art.png',
-  [3, 1835, 3361, 16, 18]
+  [3, 1835, 3361, 16, 18],
 );
 V.set(
   'animate_exports/images_overworld/RedCircleArt.png',
-  [3, 1501, 3328, 22, 21]
+  [3, 1501, 3328, 22, 21],
 );
 V.set(
   'animate_exports/images_overworld/RedGate1Art.png',
-  [3, 1670, 3181, 61, 49]
+  [3, 1670, 3181, 61, 49],
 );
 V.set(
   'animate_exports/images_overworld/RedLanternArt.png',
-  [3, 2024, 2932, 14, 38]
+  [3, 2024, 2932, 14, 38],
 );
 V.set(
   'animate_exports/images_overworld/RedOniArt1.png',
-  [3, 2879, 3293, 34, 39]
+  [3, 2879, 3293, 34, 39],
 );
 V.set(
   'animate_exports/images_overworld/RedOniArt2.png',
-  [3, 1662, 3290, 36, 38]
+  [3, 1662, 3290, 36, 38],
 );
 V.set(
   'animate_exports/images_overworld/RedRoofBuilding.png',
-  [3, 2348, 928, 121, 76]
+  [3, 2348, 928, 121, 76],
 );
 V.set(
   'animate_exports/images_overworld/RedTeamHQExterior.png',
-  [3, 2101, 2981, 136, 113]
+  [3, 2101, 2981, 136, 113],
 );
 V.set(
   'animate_exports/images_overworld/RedTeamHQStatues.png',
-  [3, 3173, 1262, 48, 20]
+  [3, 3173, 1262, 48, 20],
 );
 V.set(
   'animate_exports/images_overworld/RockPeak1Art.png',
-  [3, 2102, 3282, 39, 44]
+  [3, 2102, 3282, 39, 44],
 );
 V.set(
   'animate_exports/images_overworld/RockPeak2Art.png',
-  [3, 1797, 3355, 16, 27]
+  [3, 1797, 3355, 16, 27],
 );
 V.set(
   'animate_exports/images_overworld/RockSideEdge1Art.png',
-  [3, 3229, 916, 7, 48]
+  [3, 3229, 916, 7, 48],
 );
 V.set(
   'animate_exports/images_overworld/RockTop1NoShadowArt.png',
-  [3, 2842, 3293, 34, 44]
+  [3, 2842, 3293, 34, 44],
 );
 V.set(
   'animate_exports/images_overworld/RockTopEdge1Art.png',
-  [3, 2917, 1011, 48, 11]
+  [3, 2917, 1011, 48, 11],
 );
 V.set(
   'animate_exports/images_overworld/Roof1FullArt.png',
-  [3, 1849, 506, 121, 48]
+  [3, 1849, 506, 121, 48],
 );
 V.set(
   'animate_exports/images_overworld/Roof2FullArt.png',
-  [3, 1578, 675, 106, 48]
+  [3, 1578, 675, 106, 48],
 );
 V.set(
   'animate_exports/images_overworld/RugbyBirdArt2.png',
-  [3, 2329, 3351, 18, 22]
+  [3, 2329, 3351, 18, 22],
 );
 V.set(
   'animate_exports/images_overworld/RugbyDogArt2.png',
-  [3, 3091, 3357, 16, 21]
+  [3, 3091, 3357, 16, 21],
 );
 V.set(
   'animate_exports/images_overworld/RugbyDojoArt.png',
-  [3, 844, 2651, 120, 110]
+  [3, 844, 2651, 120, 110],
 );
 V.set(
   'animate_exports/images_overworld/RugbyDojoDoorArt.png',
-  [3, 1515, 3376, 16, 15]
+  [3, 1515, 3376, 16, 15],
 );
 V.set(
   'animate_exports/images_overworld/RugbyE_01.png',
-  [3, 1171, 2861, 195, 277]
+  [3, 1171, 2861, 195, 277],
 );
 V.set(
   'animate_exports/images_overworld/RugbyE_02.png',
-  [3, 765, 2910, 194, 173]
+  [3, 765, 2910, 194, 173],
 );
 V.set(
   'animate_exports/images_overworld/RugbyE_03.png',
-  [3, 211, 2871, 195, 276]
+  [3, 211, 2871, 195, 276],
 );
 V.set(
   'animate_exports/images_overworld/RugbyE_04.png',
-  [3, 2450, 2898, 194, 260]
+  [3, 2450, 2898, 194, 260],
 );
 V.set(
   'animate_exports/images_overworld/RugbyIconArt.png',
-  [3, 1552, 1070, 13, 8]
+  [3, 1552, 1070, 13, 8],
 );
 V.set(
   'animate_exports/images_overworld/RugbyMonkeyArt2.png',
-  [3, 2485, 1864, 19, 19]
+  [3, 2485, 1864, 19, 19],
 );
 V.set(
   'animate_exports/images_overworld/RugbySignArt.png',
-  [3, 182, 3103, 19, 18]
+  [3, 182, 3103, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/RugbyW_01.png',
-  [3, 969, 2623, 264, 193]
+  [3, 969, 2623, 264, 193],
 );
 V.set(
   'animate_exports/images_overworld/RugbyW_02.png',
-  [3, 2972, 1952, 264, 277]
+  [3, 2972, 1952, 264, 277],
 );
 V.set(
   'animate_exports/images_overworld/RugbyW_03.png',
-  [3, 1559, 2582, 264, 260]
+  [3, 1559, 2582, 264, 260],
 );
 V.set(
   'animate_exports/images_overworld/RugbyW_04.png',
-  [3, 1292, 2582, 264, 276]
+  [3, 1292, 2582, 264, 276],
 );
 V.set(
   'animate_exports/images_overworld/RyugujoPart1.png',
-  [3, 2338, 3096, 93, 93]
+  [3, 2338, 3096, 93, 93],
 );
 V.set(
   'animate_exports/images_overworld/RyugujoPart2.png',
-  [3, 2101, 3097, 93, 93]
+  [3, 2101, 3097, 93, 93],
 );
 V.set(
   'animate_exports/images_overworld/RyugujoPart3.png',
-  [3, 984, 3119, 92, 93]
+  [3, 984, 3119, 92, 93],
 );
 V.set(
   'animate_exports/images_overworld/RyugujoPart4.png',
-  [3, 888, 3106, 93, 93]
+  [3, 888, 3106, 93, 93],
 );
 V.set(
   'animate_exports/images_overworld/SakteDojoArt.png',
-  [3, 1958, 2981, 140, 174]
+  [3, 1958, 2981, 140, 174],
 );
 V.set(
   'animate_exports/images_overworld/Sand2WaveArt.png',
-  [3, 604, 3362, 16, 17]
+  [3, 604, 3362, 16, 17],
 );
 V.set(
   'animate_exports/images_overworld/Sand2WaveArt2.png',
-  [3, 1973, 522, 13, 13]
+  [3, 1973, 522, 13, 13],
 );
 V.set(
   'animate_exports/images_overworld/Sand2WaveArt3.png',
-  [3, 1408, 3366, 16, 16]
+  [3, 1408, 3366, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/Sand2WaveArt4.png',
-  [3, 1222, 3367, 16, 16]
+  [3, 1222, 3367, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt0.png',
-  [3, 1797, 2914, 14, 14]
+  [3, 1797, 2914, 14, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt1.png',
-  [3, 3228, 2480, 10, 14]
+  [3, 3228, 2480, 10, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt2.png',
-  [3, 768, 1109, 6, 14]
+  [3, 768, 1109, 6, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt3.png',
-  [3, 3228, 2497, 10, 14]
+  [3, 3228, 2497, 10, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt4.png',
-  [3, 1688, 3075, 14, 14]
+  [3, 1688, 3075, 14, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt5.png',
-  [3, 3228, 2514, 10, 14]
+  [3, 3228, 2514, 10, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt6.png',
-  [3, 1167, 942, 7, 14]
+  [3, 1167, 942, 7, 14],
 );
 V.set(
   'animate_exports/images_overworld/ScrollRotateArt7.png',
-  [3, 2246, 2563, 11, 14]
+  [3, 2246, 2563, 11, 14],
 );
 V.set(
   'animate_exports/images_overworld/SignBubbleArt1.png',
-  [3, 2224, 2799, 18, 12]
+  [3, 2224, 2799, 18, 12],
 );
 V.set(
   'animate_exports/images_overworld/SignBubbleArt2.png',
-  [3, 2203, 2799, 18, 12]
+  [3, 2203, 2799, 18, 12],
 );
 V.set(
   'animate_exports/images_overworld/SignBubbleArt3.png',
-  [3, 2182, 2799, 18, 12]
+  [3, 2182, 2799, 18, 12],
 );
 V.set(
   'animate_exports/images_overworld/SignBubbleArt4.png',
-  [3, 2891, 2694, 18, 12]
+  [3, 2891, 2694, 18, 12],
 );
 V.set(
   'animate_exports/images_overworld/SignSideArt.png',
-  [3, 3198, 3341, 20, 21]
+  [3, 3198, 3341, 20, 21],
 );
 V.set(
   'animate_exports/images_overworld/SignUpArt.png',
-  [3, 2830, 3340, 20, 22]
+  [3, 2830, 3340, 20, 22],
 );
 V.set(
   'animate_exports/images_overworld/SkateDojoShadowArt.png',
-  [3, 2920, 513, 112, 27]
+  [3, 2920, 513, 112, 27],
 );
 V.set(
   'animate_exports/images_overworld/SkateDojoShadowArt2.png',
-  [3, 1689, 506, 157, 50]
+  [3, 1689, 506, 157, 50],
 );
 V.set(
   'animate_exports/images_overworld/SkateE_01.png',
-  [3, 1990, 262, 484, 304]
+  [3, 1990, 262, 484, 304],
 );
 V.set(
   'animate_exports/images_overworld/SkateE_02.png',
-  [3, 780, 942, 384, 304]
+  [3, 780, 942, 384, 304],
 );
 V.set(
   'animate_exports/images_overworld/SkateE_03.png',
-  [3, 2348, 1032, 384, 304]
+  [3, 2348, 1032, 384, 304],
 );
 V.set(
   'animate_exports/images_overworld/SkateIconArt.png',
-  [3, 1552, 1091, 13, 7]
+  [3, 1552, 1091, 13, 7],
 );
 V.set(
   'animate_exports/images_overworld/SkateSignArt.png',
-  [3, 453, 3331, 19, 18]
+  [3, 453, 3331, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/SkateW_01.png',
-  [3, 1830, 1415, 339, 249]
+  [3, 1830, 1415, 339, 249],
 );
 V.set(
   'animate_exports/images_overworld/SkateW_02.png',
-  [3, 2626, 1459, 338, 307]
+  [3, 2626, 1459, 338, 307],
 );
 V.set(
   'animate_exports/images_overworld/SkateW_03.png',
-  [3, 353, 1343, 339, 308]
+  [3, 353, 1343, 339, 308],
 );
 V.set(
   'animate_exports/images_overworld/SkateW_04.png',
-  [3, 2172, 1503, 333, 308]
+  [3, 2172, 1503, 333, 308],
 );
 V.set(
   'animate_exports/images_overworld/SkateW_05.png',
-  [3, 1488, 1357, 339, 307]
+  [3, 1488, 1357, 339, 307],
 );
 V.set('animate_exports/images_overworld/SkateW_06.png', [3, 0, 1524, 333, 307]);
 V.set(
   'animate_exports/images_overworld/SleepyCatArt1.png',
-  [3, 3080, 1748, 22, 14]
+  [3, 3080, 1748, 22, 14],
 );
 V.set(
   'animate_exports/images_overworld/SleepyCatArt2.png',
-  [3, 3095, 1011, 21, 16]
+  [3, 3095, 1011, 21, 16],
 );
 V.set(
   'animate_exports/images_overworld/SmallTree.png',
-  [3, 1734, 3181, 49, 55]
+  [3, 1734, 3181, 49, 55],
 );
 V.set(
   'animate_exports/images_overworld/SmileSignArt.png',
-  [3, 1167, 1017, 7, 7]
+  [3, 1167, 1017, 7, 7],
 );
 V.set(
   'animate_exports/images_overworld/SmokeEntranceArt1.png',
-  [3, 854, 571, 12, 6]
+  [3, 854, 571, 12, 6],
 );
 V.set(
   'animate_exports/images_overworld/SmokeEntranceArt2.png',
-  [3, 625, 2633, 17, 15]
+  [3, 625, 2633, 17, 15],
 );
 V.set(
   'animate_exports/images_overworld/SmokeEntranceArt3.png',
-  [3, 2571, 3347, 18, 31]
+  [3, 2571, 3347, 18, 31],
 );
 V.set(
   'animate_exports/images_overworld/SmokeEntranceArt4.png',
-  [3, 669, 3324, 24, 38]
+  [3, 669, 3324, 24, 38],
 );
 V.set(
   'animate_exports/images_overworld/SmokeEntranceArt5.png',
-  [3, 1334, 3141, 31, 30]
+  [3, 1334, 3141, 31, 30],
 );
 V.set(
   'animate_exports/images_overworld/SmokeEntranceArt6.png',
-  [3, 876, 2764, 28, 19]
+  [3, 876, 2764, 28, 19],
 );
 V.set(
   'animate_exports/images_overworld/Snow1BottomEdge2Art.png',
-  [3, 1815, 559, 16, 7]
+  [3, 1815, 559, 16, 7],
 );
 V.set(
   'animate_exports/images_overworld/SnowballArt.png',
-  [3, 2240, 3278, 43, 27]
+  [3, 2240, 3278, 43, 27],
 );
 V.set('animate_exports/images_overworld/Sparkle1.png', fn);
 V.set('animate_exports/images_overworld/Sparkle2.png', gn);
@@ -33971,167 +33926,167 @@ V.set('animate_exports/images_overworld/SpeechBubbleArt3.png', Ym);
 V.set('animate_exports/images_overworld/SpeechBubbleArt4.png', Zm);
 V.set(
   'animate_exports/images_overworld/Stairs1Art.png',
-  [3, 1677, 3368, 16, 16]
+  [3, 1677, 3368, 16, 16],
 );
 V.set('animate_exports/images_overworld/StarSignArt.png', [3, 3229, 809, 9, 8]);
 V.set(
   'animate_exports/images_overworld/StatueArcheryArt.png',
-  [3, 1855, 3160, 27, 66]
+  [3, 1855, 3160, 27, 66],
 );
 V.set(
   'animate_exports/images_overworld/StatueClimbingArt.png',
-  [3, 659, 1654, 32, 66]
+  [3, 659, 1654, 32, 66],
 );
 V.set(
   'animate_exports/images_overworld/StatueMararthonArt.png',
-  [3, 801, 3294, 27, 69]
+  [3, 801, 3294, 27, 69],
 );
 V.set(
   'animate_exports/images_overworld/StatuePingPongArt.png',
-  [3, 3205, 3087, 33, 70]
+  [3, 3205, 3087, 33, 70],
 );
 V.set(
   'animate_exports/images_overworld/StatueRugbyArt.png',
-  [3, 871, 3293, 34, 64]
+  [3, 871, 3293, 34, 64],
 );
 V.set(
   'animate_exports/images_overworld/StatueShadowArt.png',
-  [3, 2836, 2754, 30, 68]
+  [3, 2836, 2754, 30, 68],
 );
 V.set(
   'animate_exports/images_overworld/StatueSkaeboardingArt.png',
-  [3, 1223, 3301, 30, 63]
+  [3, 1223, 3301, 30, 63],
 );
 V.set(
   'animate_exports/images_overworld/StatueSwimmingArt.png',
-  [3, 2634, 3311, 28, 70]
+  [3, 2634, 3311, 28, 70],
 );
 V.set(
   'animate_exports/images_overworld/Stone3Art.png',
-  [3, 3110, 2940, 37, 24]
+  [3, 3110, 2940, 37, 24],
 );
 V.set(
   'animate_exports/images_overworld/StoneGateArt.png',
-  [3, 1574, 3189, 61, 49]
+  [3, 1574, 3189, 61, 49],
 );
 V.set(
   'animate_exports/images_overworld/StoneInariArt.png',
-  [3, 950, 3361, 16, 20]
+  [3, 950, 3361, 16, 20],
 );
 V.set(
   'animate_exports/images_overworld/StoneLantern1Art.png',
-  [3, 2550, 3347, 18, 34]
+  [3, 2550, 3347, 18, 34],
 );
 V.set(
   'animate_exports/images_overworld/SunkenGateArt.png',
-  [3, 1958, 2932, 63, 44]
+  [3, 1958, 2932, 63, 44],
 );
 V.set(
   'animate_exports/images_overworld/SwimE_01.png',
-  [3, 2920, 2480, 305, 228]
+  [3, 2920, 2480, 305, 228],
 );
 V.set(
   'animate_exports/images_overworld/SwimE_02.png',
-  [3, 1369, 2861, 185, 132]
+  [3, 1369, 2861, 185, 132],
 );
 V.set('animate_exports/images_overworld/SwimE_03.png', [3, 0, 2566, 304, 228]);
 V.set(
   'animate_exports/images_overworld/SwimE_04.png',
-  [3, 1938, 2546, 305, 188]
+  [3, 1938, 2546, 305, 188],
 );
 V.set(
   'animate_exports/images_overworld/SwimIconArt.png',
-  [3, 1552, 1041, 13, 12]
+  [3, 1552, 1041, 13, 12],
 );
 V.set(
   'animate_exports/images_overworld/SwimSignArt.png',
-  [3, 1751, 3332, 19, 18]
+  [3, 1751, 3332, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/SwimW_01.png',
-  [3, 2920, 2318, 316, 159]
+  [3, 2920, 2318, 316, 159],
 );
 V.set(
   'animate_exports/images_overworld/SwimW_02.png',
-  [3, 2920, 262, 316, 248]
+  [3, 2920, 262, 316, 248],
 );
 V.set('animate_exports/images_overworld/SwimW_03.png', [3, 0, 2797, 208, 159]);
 V.set(
   'animate_exports/images_overworld/SwimW_04.png',
-  [3, 1689, 303, 296, 200]
+  [3, 1689, 303, 296, 200],
 );
 V.set('animate_exports/images_overworld/TableTennisDojoStatueArt.png', jn);
 V.set(
   'animate_exports/images_overworld/TableTennisSignArt.png',
-  [3, 1685, 3347, 19, 18]
+  [3, 1685, 3347, 19, 18],
 );
 V.set(
   'animate_exports/images_overworld/TargetArt2.png',
-  [3, 696, 3349, 18, 25]
+  [3, 696, 3349, 18, 25],
 );
 V.set(
   'animate_exports/images_overworld/TargetArt2copy.png',
-  [3, 1123, 3348, 18, 26]
+  [3, 1123, 3348, 18, 26],
 );
 V.set(
   'animate_exports/images_overworld/TennisRacketArt1.png',
-  [3, 336, 1524, 12, 61]
+  [3, 336, 1524, 12, 61],
 );
 V.set(
   'animate_exports/images_overworld/TennisRacketArt2.png',
-  [3, 416, 3355, 16, 61]
+  [3, 416, 3355, 16, 61],
 );
 V.set(
   'animate_exports/images_overworld/TennisRacketArt3.png',
-  [3, 642, 3324, 24, 61]
+  [3, 642, 3324, 24, 61],
 );
 V.set(
   'animate_exports/images_overworld/TennisRacketArt4.png',
-  [3, 2916, 3300, 31, 61]
+  [3, 2916, 3300, 31, 61],
 );
 V.set(
   'animate_exports/images_overworld/TennisRacketArt5.png',
-  [3, 601, 2569, 41, 61]
+  [3, 601, 2569, 41, 61],
 );
 V.set(
   'animate_exports/images_overworld/TennisRacketHandleArt.png',
-  [3, 3196, 1924, 38, 24]
+  [3, 3196, 1924, 38, 24],
 );
 V.set(
   'animate_exports/images_overworld/ThreeScreenArt1.png',
-  [3, 696, 3324, 24, 22]
+  [3, 696, 3324, 24, 22],
 );
 V.set(
   'animate_exports/images_overworld/ThreeScreenArt2.png',
-  [3, 2842, 3252, 31, 28]
+  [3, 2842, 3252, 31, 28],
 );
 V.set(
   'animate_exports/images_overworld/ThreeScreenArt3.png',
-  [3, 614, 3306, 25, 23]
+  [3, 614, 3306, 25, 23],
 );
 V.set(
   'animate_exports/images_overworld/ThreeScreenArt4.png',
-  [3, 269, 3376, 15, 15]
+  [3, 269, 3376, 15, 15],
 );
 V.set(
   'animate_exports/images_overworld/ToichiCastleEntranceArt.png',
-  [3, 2502, 3161, 65, 59]
+  [3, 2502, 3161, 65, 59],
 );
 V.set(
   'animate_exports/images_overworld/Town_people_fish_handicap_small_01.png',
-  kn
+  kn,
 );
 V.set(
   'animate_exports/images_overworld/Town_people_fish_handicap_small_02.png',
-  ln
+  ln,
 );
 V.set(
   'animate_exports/images_overworld/Town_people_grandpa_small_001.png',
-  [3, 1620, 3335, 20, 24]
+  [3, 1620, 3335, 20, 24],
 );
 V.set(
   'animate_exports/images_overworld/Town_people_grandpa_small_002.png',
-  [3, 2506, 3335, 20, 24]
+  [3, 2506, 3335, 20, 24],
 );
 V.set('animate_exports/images_overworld/Town_people_hare_small_01.png', mn);
 V.set('animate_exports/images_overworld/Town_people_hare_small_02.png', nn);
@@ -34141,87 +34096,87 @@ V.set('animate_exports/images_overworld/Town_people_nova_small_001.png', qn);
 V.set('animate_exports/images_overworld/Town_people_nova_small_002.png', rn);
 V.set(
   'animate_exports/images_overworld/Town_people_pango_small_01.png',
-  [3, 1098, 1492, 26, 28]
+  [3, 1098, 1492, 26, 28],
 );
 V.set(
   'animate_exports/images_overworld/Town_people_pango_small_02.png',
-  [3, 1044, 3320, 26, 28]
+  [3, 1044, 3320, 26, 28],
 );
 V.set(
   'animate_exports/images_overworld/TrafficConeArt.png',
-  [3, 908, 3349, 18, 25]
+  [3, 908, 3349, 18, 25],
 );
 V.set(
   'animate_exports/images_overworld/TrainCar1Art1.png',
-  [3, 1787, 3092, 96, 65]
+  [3, 1787, 3092, 96, 65],
 );
 V.set(
   'animate_exports/images_overworld/TrainStationArt.png',
-  [3, 1826, 2582, 107, 123]
+  [3, 1826, 2582, 107, 123],
 );
 V.set('animate_exports/images_overworld/TriggerBitmap.png', sn);
 V.set(
   'animate_exports/images_overworld/TrophyHouseArt.png',
-  [3, 1252, 3141, 79, 106]
+  [3, 1252, 3141, 79, 106],
 );
 V.set(
   'animate_exports/images_overworld/TutorialPingPongTableArt1.png',
-  [3, 2274, 1172, 68, 63]
+  [3, 2274, 1172, 68, 63],
 );
 V.set(
   'animate_exports/images_overworld/Tutorial_01.png',
-  [3, 870, 302, 420, 280]
+  [3, 870, 302, 420, 280],
 );
 V.set(
   'animate_exports/images_overworld/Tutorial_02.png',
-  [3, 2477, 262, 440, 280]
+  [3, 2477, 262, 440, 280],
 );
 V.set(
   'animate_exports/images_overworld/UrashimaLetterArt1.png',
-  [3, 2621, 3240, 12, 15]
+  [3, 2621, 3240, 12, 15],
 );
 V.set('animate_exports/images_overworld/UshiArt.png', [3, 1883, 3360, 16, 20]);
 V.set('animate_exports/images_overworld/UshiArt2.png', $m);
 V.set(
   'animate_exports/images_overworld/VolcanoFloorBottomEdgeArt.png',
-  [3, 536, 293, 16, 6]
+  [3, 536, 293, 16, 6],
 );
 V.set(
   'animate_exports/images_overworld/VolcanoFloorSideEdgeArt.png',
-  [3, 768, 1090, 6, 16]
+  [3, 768, 1090, 6, 16],
 );
 V.set(
   'animate_exports/images_overworld/VolcanoGround1Art.png',
-  [3, 1696, 3368, 16, 16]
+  [3, 1696, 3368, 16, 16],
 );
 V.set('animate_exports/images_overworld/Water.png', [3, 2215, 3368, 16, 16]);
 V.set(
   'animate_exports/images_overworld/Water1WaterfallHighlight1.png',
-  [3, 659, 1723, 14, 7]
+  [3, 659, 1723, 14, 7],
 );
 V.set(
   'animate_exports/images_overworld/Water1WaterfallHighlight3.png',
-  [3, 676, 1723, 14, 6]
+  [3, 676, 1723, 14, 6],
 );
 V.set(
   'animate_exports/images_overworld/Water1WaterfallHighlightArt1.png',
-  [3, 1552, 1101, 13, 7]
+  [3, 1552, 1101, 13, 7],
 );
 V.set(
   'animate_exports/images_overworld/Water1WaterfallHighlightArt4.png',
-  [3, 1866, 1403, 14, 9]
+  [3, 1866, 1403, 14, 9],
 );
 V.set(
   'animate_exports/images_overworld/Waterfall1Art1.png',
-  [3, 2350, 3365, 16, 16]
+  [3, 2350, 3365, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/Waterfall1Art2.png',
-  [3, 2260, 3368, 16, 16]
+  [3, 2260, 3368, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/Waterfall1Art3.png',
-  [3, 2279, 3368, 16, 16]
+  [3, 2279, 3368, 16, 16],
 );
 V.set('animate_exports/images_overworld/WaterfallBottomArt2.png', tn);
 V.set('animate_exports/images_overworld/WaterfallBottomArt3.png', un);
@@ -34229,81 +34184,81 @@ V.set('animate_exports/images_overworld/WaterfallBottomArt4.png', vn);
 V.set('animate_exports/images_overworld/WaterfallBtoomArt1.png', wn);
 V.set(
   'animate_exports/images_overworld/WelcomeE_01.png',
-  [3, 755, 0, 652, 299]
+  [3, 755, 0, 652, 299],
 );
 V.set(
   'animate_exports/images_overworld/WelcomeE_02.png',
-  [3, 1410, 0, 577, 300]
+  [3, 1410, 0, 577, 300],
 );
 V.set(
   'animate_exports/images_overworld/WelcomeE_03.png',
-  [3, 2475, 730, 388, 299]
+  [3, 2475, 730, 388, 299],
 );
 V.set(
   'animate_exports/images_overworld/WelcomeW_01.png',
-  [3, 1990, 0, 538, 259]
+  [3, 1990, 0, 538, 259],
 );
 V.set('animate_exports/images_overworld/WelcomeW_02.png', [3, 0, 0, 752, 260]);
 V.set(
   'animate_exports/images_overworld/WelcomeW_03.png',
-  [3, 2531, 0, 489, 259]
+  [3, 2531, 0, 489, 259],
 );
 V.set(
   'animate_exports/images_overworld/Welcome_01.png',
-  [3, 1959, 928, 386, 241]
+  [3, 1959, 928, 386, 241],
 );
 V.set('animate_exports/images_overworld/Welcome_02.png', [3, 0, 263, 432, 242]);
 V.set(
   'animate_exports/images_overworld/Welcome_03.png',
-  [3, 435, 302, 432, 241]
+  [3, 435, 302, 432, 241],
 );
 V.set('animate_exports/images_overworld/WhitOniIdleArt1.png', xn);
 V.set('animate_exports/images_overworld/WhitOniIdleArt2.png', yn);
 V.set(
   'animate_exports/images_overworld/WhiteDoorEntranceArt1.png',
-  [3, 703, 3071, 14, 11]
+  [3, 703, 3071, 14, 11],
 );
 V.set(
   'animate_exports/images_overworld/WhiteDoorEntranceArt2.png',
-  [3, 720, 3071, 14, 11]
+  [3, 720, 3071, 14, 11],
 );
 V.set('animate_exports/images_overworld/WillowTree1Art.png', an);
 V.set(
   'animate_exports/images_overworld/WoodLanternPoleArt.png',
-  [3, 3224, 3017, 14, 38]
+  [3, 3224, 3017, 14, 38],
 );
 V.set(
   'animate_exports/images_overworld/YellowRoofArt.png',
-  [3, 1357, 1525, 121, 48]
+  [3, 1357, 1525, 121, 48],
 );
 V.set(
   'animate_exports/images_overworld/YoichiShipCastleArt.png',
-  [3, 2584, 2580, 283, 171]
+  [3, 2584, 2580, 283, 171],
 );
 V.set(
   'animate_exports/images_overworld/YoungArcherArt1.png',
-  [3, 2317, 3376, 14, 19]
+  [3, 2317, 3376, 14, 19],
 );
 V.set(
   'animate_exports/images_overworld/YoungArcherArt2.png',
-  [3, 2876, 3361, 16, 18]
+  [3, 2876, 3361, 16, 18],
 );
 V.set(
   'animate_exports/images_overworld/_1x1DarkSand.png',
-  [3, 2298, 3370, 16, 16]
+  [3, 2298, 3370, 16, 16],
 );
 V.set(
   'animate_exports/images_overworld/_1x1waveedge.png',
-  [3, 1601, 3372, 16, 16]
+  [3, 1601, 3372, 16, 16],
 );
 V.set('animate_exports/images_overworld/_3TargetsArt.png', zn);
 V.set(
   'animate_exports/images_overworld/_3x3Syncwater.png',
-  [3, 3081, 3269, 48, 48]
+  [3, 3081, 3269, 48, 48],
 );
 V.set(
   'animate_exports/images_overworld/_3x3water.png',
-  [3, 3132, 3269, 48, 48]
+  [3, 3132, 3269, 48, 48],
 );
 V.set('animate_exports/images_overworld/cb01.png', [3, 2493, 3274, 44, 29]);
 V.set('animate_exports/images_overworld/cb02.png', [3, 642, 3109, 40, 28]);
@@ -34346,50 +34301,50 @@ V.set('animate_exports/images_overworld/deer_sprite_idle_anim_pose2.png', pl);
 V.set('animate_exports/images_overworld/door.png', [3, 1366, 3324, 24, 21]);
 V.set(
   'animate_exports/images_overworld/gatekeeper_sprite_idle_anim_pose1.png',
-  [3, 132, 3377, 14, 18]
+  [3, 132, 3377, 14, 18],
 );
 V.set(
   'animate_exports/images_overworld/gatekeeper_sprite_idle_anim_pose2.png',
-  [3, 321, 3377, 14, 18]
+  [3, 321, 3377, 14, 18],
 );
 V.set('animate_exports/images_overworld/grass1art.png', [3, 396, 3374, 16, 16]);
 V.set(
   'animate_exports/images_overworld/greenteamdoor.png',
-  [3, 139, 3355, 18, 19]
+  [3, 139, 3355, 18, 19],
 );
 V.set(
   'animate_exports/images_overworld/greenteamstatues.png',
-  [3, 2968, 1011, 46, 16]
+  [3, 2968, 1011, 46, 16],
 );
 V.set('animate_exports/images_overworld/inariArt.png', Bm);
 V.set(
   'animate_exports/images_overworld/sister1_sprite_idle_anim_pose1.png',
-  bn
+  bn,
 );
 V.set(
   'animate_exports/images_overworld/sister1_sprite_idle_anim_pose2.png',
-  cn
+  cn,
 );
 V.set(
   'animate_exports/images_overworld/sister2_sprite_idle_anim_pose1.png',
-  [3, 2415, 3376, 14, 19]
+  [3, 2415, 3376, 14, 19],
 );
 V.set(
   'animate_exports/images_overworld/sister2_sprite_idle_anim_pose2.png',
-  [3, 19, 3377, 14, 19]
+  [3, 19, 3377, 14, 19],
 );
 V.set(
   'animate_exports/images_overworld/sister3_sprite_idle_anim_pose1.png',
-  dn
+  dn,
 );
 V.set(
   'animate_exports/images_overworld/sister3_sprite_idle_anim_pose2.png',
-  en
+  en,
 );
 V.set('animate_exports/images_overworld/supermountaingirlframe1.png', hn);
 V.set(
   'animate_exports/images_overworld/volcanoFloorTopEdgeArt.png',
-  [3, 1128, 1273, 16, 4]
+  [3, 1128, 1273, 16, 4],
 );
 V.set('animate_exports/images_archery/ArrowNormal.png', [4, 489, 62, 7, 18]);
 V.set('animate_exports/images_archery/BeachTile.png', [4, 0, 130, 48, 48]);
@@ -34418,173 +34373,173 @@ V.set('animate_exports/images_archery/Bitmap98.png', [4, 61, 204, 16, 25]);
 V.set('animate_exports/images_archery/BlackBoxArt.png', [4, 350, 189, 17, 6]);
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig00.png',
-  [4, 67, 63, 52, 42]
+  [4, 67, 63, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig03.png',
-  [4, 122, 67, 52, 42]
+  [4, 122, 67, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig05.png',
-  [4, 177, 67, 52, 42]
+  [4, 177, 67, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig06.png',
-  [4, 232, 67, 52, 42]
+  [4, 232, 67, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig07.png',
-  [4, 287, 67, 52, 42]
+  [4, 287, 67, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig08.png',
-  [4, 342, 67, 52, 42]
+  [4, 342, 67, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollLeftbig09.png',
-  [4, 397, 67, 52, 42]
+  [4, 397, 67, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight00.png',
-  [4, 67, 108, 52, 42]
+  [4, 67, 108, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight03.png',
-  [4, 122, 112, 52, 42]
+  [4, 122, 112, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight05.png',
-  [4, 177, 112, 52, 42]
+  [4, 177, 112, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight06.png',
-  [4, 232, 112, 52, 42]
+  [4, 232, 112, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight07.png',
-  [4, 287, 112, 52, 42]
+  [4, 287, 112, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight08.png',
-  [4, 342, 112, 52, 42]
+  [4, 342, 112, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionRollRight09.png',
-  [4, 397, 112, 52, 42]
+  [4, 397, 112, 52, 42],
 );
 V.set(
   'animate_exports/images_archery/ChampionShootingArrow_0.png',
-  [4, 452, 67, 34, 50]
+  [4, 452, 67, 34, 50],
 );
 V.set(
   'animate_exports/images_archery/ChampionShootingArrow_1.png',
-  [4, 452, 120, 34, 50]
+  [4, 452, 120, 34, 50],
 );
 V.set(
   'animate_exports/images_archery/ChampionShootingArrow_2.png',
-  [4, 255, 157, 34, 50]
+  [4, 255, 157, 34, 50],
 );
 V.set(
   'animate_exports/images_archery/ChampionShootingArrow_3.png',
-  [4, 292, 157, 34, 50]
+  [4, 292, 157, 34, 50],
 );
 V.set(
   'animate_exports/images_archery/ChampionUIArt1.png',
-  [4, 175, 208, 15, 18]
+  [4, 175, 208, 15, 18],
 );
 V.set(
   'animate_exports/images_archery/ChampionUIEyesArt.png',
-  [4, 386, 211, 11, 6]
+  [4, 386, 211, 11, 6],
 );
 V.set(
   'animate_exports/images_archery/ChampionUIHighlightArt.png',
-  [4, 382, 188, 17, 20]
+  [4, 382, 188, 17, 20],
 );
 V.set(
   'animate_exports/images_archery/DarkSandWaveArt1.png',
-  [4, 99, 208, 16, 17]
+  [4, 99, 208, 16, 17],
 );
 V.set(
   'animate_exports/images_archery/DarkSandWaveArt2.png',
-  [4, 118, 208, 16, 17]
+  [4, 118, 208, 16, 17],
 );
 V.set(
   'animate_exports/images_archery/ExplosionAnim_0.png',
-  [4, 143, 0, 64, 64]
+  [4, 143, 0, 64, 64],
 );
 V.set(
   'animate_exports/images_archery/ExplosionAnim_1.png',
-  [4, 210, 0, 64, 64]
+  [4, 210, 0, 64, 64],
 );
 V.set(
   'animate_exports/images_archery/ExplosionAnim_2.png',
-  [4, 277, 0, 64, 64]
+  [4, 277, 0, 64, 64],
 );
 V.set(
   'animate_exports/images_archery/ExplosionAnim_4.png',
-  [4, 344, 0, 64, 64]
+  [4, 344, 0, 64, 64],
 );
 V.set(
   'animate_exports/images_archery/ExplosionAnim_6.png',
-  [4, 411, 0, 64, 64]
+  [4, 411, 0, 64, 64],
 );
 V.set('animate_exports/images_archery/ExplosionAnim_8.png', [4, 0, 63, 64, 64]);
 V.set(
   'animate_exports/images_archery/FanAppear0000.png',
-  [4, 485, 202, 14, 17]
+  [4, 485, 202, 14, 17],
 );
 V.set('animate_exports/images_archery/FanAppear0007.png', [4, 0, 209, 14, 17]);
 V.set(
   'animate_exports/images_archery/FanAppear0008.png',
-  [4, 329, 209, 14, 17]
+  [4, 329, 209, 14, 17],
 );
 V.set(
   'animate_exports/images_archery/FanAppear0011.png',
-  [4, 242, 210, 14, 17]
+  [4, 242, 210, 14, 17],
 );
 V.set(
   'animate_exports/images_archery/FanAppear0013.png',
-  [4, 259, 210, 14, 17]
+  [4, 259, 210, 14, 17],
 );
 V.set(
   'animate_exports/images_archery/FanAppear0017.png',
-  [4, 276, 210, 14, 17]
+  [4, 276, 210, 14, 17],
 );
 V.set(
   'animate_exports/images_archery/FanAppear0019.png',
-  [4, 293, 210, 14, 17]
+  [4, 293, 210, 14, 17],
 );
 V.set(
   'animate_exports/images_archery/FanAppear0027.png',
-  [4, 310, 210, 14, 17]
+  [4, 310, 210, 14, 17],
 );
 V.set('animate_exports/images_archery/FrenzyTarget.png', [4, 204, 157, 48, 45]);
 V.set('animate_exports/images_archery/Gradient1.png', [4, 329, 157, 24, 24]);
 V.set('animate_exports/images_archery/GreenArrowArt.png', [4, 489, 83, 7, 18]);
 V.set(
   'animate_exports/images_archery/InfinitySignArt.png',
-  [4, 51, 145, 11, 4]
+  [4, 51, 145, 11, 4],
 );
 V.set('animate_exports/images_archery/LuckyUIArt1.png', [4, 51, 130, 12, 12]);
 V.set(
   'animate_exports/images_archery/LuckyUIHlighlightArt.png',
-  [4, 369, 211, 14, 14]
+  [4, 369, 211, 14, 14],
 );
 V.set(
   'animate_exports/images_archery/NewLArgeWater1Art1.png',
-  [4, 102, 157, 48, 48]
+  [4, 102, 157, 48, 48],
 );
 V.set(
   'animate_exports/images_archery/NewLargeWater1Art2.png',
-  [4, 153, 157, 48, 48]
+  [4, 153, 157, 48, 48],
 );
 V.set(
   'animate_exports/images_archery/ObstacleBitmap.png',
-  [4, 356, 157, 23, 29]
+  [4, 356, 157, 23, 29],
 );
 V.set(
   'animate_exports/images_archery/PierceArrowFloat.png',
-  [4, 449, 173, 18, 26]
+  [4, 449, 173, 18, 26],
 );
 V.set('animate_exports/images_archery/PlayerN.png', [4, 0, 181, 18, 25]);
 V.set('animate_exports/images_archery/SushiBitmap.png', [4, 137, 208, 16, 17]);
@@ -34598,301 +34553,301 @@ V.set('animate_exports/images_climbing/BlueHoldArt.png', [5, 877, 350, 11, 8]);
 V.set('animate_exports/images_climbing/BoundBitmap.png', [5, 435, 730, 72, 72]);
 V.set(
   'animate_exports/images_climbing/ChampionArt1.png',
-  [5, 435, 0, 218, 143]
+  [5, 435, 0, 218, 143],
 );
 V.set('animate_exports/images_climbing/GateArt1.png', [5, 510, 730, 58, 41]);
 V.set('animate_exports/images_climbing/GreenHoldArt.png', [5, 877, 412, 7, 9]);
 V.set(
   'animate_exports/images_climbing/LargeGrassArt.png',
-  [5, 686, 730, 48, 48]
+  [5, 686, 730, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LargeMountainTileArt.png',
-  [5, 737, 730, 48, 48]
+  [5, 737, 730, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LargeSnowArt.png',
-  [5, 788, 730, 48, 48]
+  [5, 788, 730, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LargeWater1Art2.png',
-  [5, 839, 730, 48, 48]
+  [5, 839, 730, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LargeWater1Art3.png',
-  [5, 510, 774, 48, 48]
+  [5, 510, 774, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LargeWater1Art4.png',
-  [5, 839, 730, 48, 48]
+  [5, 839, 730, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LargeWater1Art5.png',
-  [5, 686, 781, 48, 48]
+  [5, 686, 781, 48, 48],
 );
 V.set(
   'animate_exports/images_climbing/LuckyFallArt1.png',
-  [5, 830, 790, 24, 46]
+  [5, 830, 790, 24, 46],
 );
 V.set(
   'animate_exports/images_climbing/LuckyFallArt2.png',
-  [5, 857, 790, 24, 46]
+  [5, 857, 790, 24, 46],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt1.png',
-  [5, 710, 832, 16, 28]
+  [5, 710, 832, 16, 28],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt2.png',
-  [5, 737, 819, 19, 27]
+  [5, 737, 819, 19, 27],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt3.png',
-  [5, 481, 805, 20, 18]
+  [5, 481, 805, 20, 18],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt4.png',
-  [5, 877, 203, 13, 32]
+  [5, 877, 203, 13, 32],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt5.png',
-  [5, 877, 238, 13, 32]
+  [5, 877, 238, 13, 32],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt6.png',
-  [5, 456, 829, 17, 30]
+  [5, 456, 829, 17, 30],
 );
 V.set(
   'animate_exports/images_climbing/LuckyHoldArt7.png',
-  [5, 877, 273, 12, 28]
+  [5, 877, 273, 12, 28],
 );
 V.set(
   'animate_exports/images_climbing/LuckyIdleEArt.png',
-  [5, 781, 837, 16, 22]
+  [5, 781, 837, 16, 22],
 );
 V.set(
   'animate_exports/images_climbing/LuckyIdleNArt.png',
-  [5, 819, 839, 16, 21]
+  [5, 819, 839, 16, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyIdleNArt2.png',
-  [5, 670, 832, 17, 21]
+  [5, 670, 832, 17, 21],
 );
 V.set('animate_exports/images_climbing/LuckyIdleS.png', [5, 649, 820, 18, 22]);
 V.set(
   'animate_exports/images_climbing/LuckyIdleSArt2.png',
-  [5, 561, 821, 18, 22]
+  [5, 561, 821, 18, 22],
 );
 V.set(
   'animate_exports/images_climbing/LuckyIdleSArt3.png',
-  [5, 582, 821, 18, 22]
+  [5, 582, 821, 18, 22],
 );
 V.set(
   'animate_exports/images_climbing/LuckyIdleWArt.png',
-  [5, 800, 837, 16, 22]
+  [5, 800, 837, 16, 22],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkEArt1.png',
-  [5, 504, 825, 18, 20]
+  [5, 504, 825, 18, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkEArt2.png',
-  [5, 561, 797, 20, 21]
+  [5, 561, 797, 20, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkEArt3.png',
-  [5, 737, 795, 21, 21]
+  [5, 737, 795, 21, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkEArt4.png',
-  [5, 481, 826, 18, 19]
+  [5, 481, 826, 18, 19],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkEArt5.png',
-  [5, 584, 797, 20, 21]
+  [5, 584, 797, 20, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkEArt6.png',
-  [5, 761, 795, 21, 21]
+  [5, 761, 795, 21, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkNArt1.png',
-  [5, 690, 832, 17, 21]
+  [5, 690, 832, 17, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkNArt2.png',
-  [5, 857, 839, 16, 20]
+  [5, 857, 839, 16, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkNArt3.png',
-  [5, 876, 839, 16, 20]
+  [5, 876, 839, 16, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkNArt4.png',
-  [5, 877, 304, 12, 20]
+  [5, 877, 304, 12, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt1.png',
-  [5, 877, 42, 15, 20]
+  [5, 877, 42, 15, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt2.png',
-  [5, 877, 65, 15, 20]
+  [5, 877, 65, 15, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt3.png',
-  [5, 877, 88, 15, 20]
+  [5, 877, 88, 15, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt4.png',
-  [5, 877, 111, 15, 20]
+  [5, 877, 111, 15, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt5.png',
-  [5, 877, 134, 15, 20]
+  [5, 877, 134, 15, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt6.png',
-  [5, 877, 157, 15, 19]
+  [5, 877, 157, 15, 19],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt7.png',
-  [5, 838, 839, 16, 21]
+  [5, 838, 839, 16, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkSArt8.png',
-  [5, 877, 327, 12, 20]
+  [5, 877, 327, 12, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkWArt1.png',
-  [5, 525, 825, 18, 20]
+  [5, 525, 825, 18, 20],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkWArt2.png',
-  [5, 435, 805, 20, 21]
+  [5, 435, 805, 20, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkWArt3.png',
-  [5, 629, 796, 21, 21]
+  [5, 629, 796, 21, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkWArt4.png',
-  [5, 435, 829, 18, 19]
+  [5, 435, 829, 18, 19],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkWArt5.png',
-  [5, 458, 805, 20, 21]
+  [5, 458, 805, 20, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalkWArt6.png',
-  [5, 653, 796, 21, 21]
+  [5, 653, 796, 21, 21],
 );
 V.set(
   'animate_exports/images_climbing/LuckyWalknArt5.png',
-  [5, 877, 179, 14, 21]
+  [5, 877, 179, 14, 21],
 );
 V.set('animate_exports/images_climbing/OwlAnim0004.png', [5, 656, 0, 218, 143]);
 V.set(
   'animate_exports/images_climbing/OwlAnim0007.png',
-  [5, 435, 146, 218, 143]
+  [5, 435, 146, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0011.png',
-  [5, 656, 146, 218, 143]
+  [5, 656, 146, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0014.png',
-  [5, 435, 292, 218, 143]
+  [5, 435, 292, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0017.png',
-  [5, 656, 292, 218, 143]
+  [5, 656, 292, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0018.png',
-  [5, 435, 438, 218, 143]
+  [5, 435, 438, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0019.png',
-  [5, 656, 438, 218, 143]
+  [5, 656, 438, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0022.png',
-  [5, 435, 584, 218, 143]
+  [5, 435, 584, 218, 143],
 );
 V.set(
   'animate_exports/images_climbing/OwlAnim0024.png',
-  [5, 656, 584, 218, 143]
+  [5, 656, 584, 218, 143],
 );
 V.set('animate_exports/images_climbing/PinkHoldArt.png', [5, 877, 424, 7, 8]);
 V.set(
   'animate_exports/images_climbing/PlatformGrassArt.png',
-  [5, 571, 730, 55, 64]
+  [5, 571, 730, 55, 64],
 );
 V.set(
   'animate_exports/images_climbing/PlatformSnowArt.png',
-  [5, 629, 730, 54, 63]
+  [5, 629, 730, 54, 63],
 );
 V.set(
   'animate_exports/images_climbing/RockPeak1Art.png',
-  [5, 788, 790, 39, 44]
+  [5, 788, 790, 39, 44],
 );
 V.set(
   'animate_exports/images_climbing/RockPeak2Art.png',
-  [5, 603, 834, 16, 27]
+  [5, 603, 834, 16, 27],
 );
 V.set(
   'animate_exports/images_climbing/RockSideEdge1Art.png',
-  [5, 877, 361, 7, 48]
+  [5, 877, 361, 7, 48],
 );
 V.set(
   'animate_exports/images_climbing/RockTopEdge1Art.png',
-  [5, 737, 781, 48, 11]
+  [5, 737, 781, 48, 11],
 );
 V.set(
   'animate_exports/images_climbing/SnowTopEdge1Art.png',
-  [5, 788, 781, 48, 6]
+  [5, 788, 781, 48, 6],
 );
 V.set(
   'animate_exports/images_climbing/SnowTopEdgeArt2.png',
-  [5, 839, 781, 48, 6]
+  [5, 839, 781, 48, 6],
 );
 V.set('animate_exports/images_climbing/SnowballArt.png', [5, 759, 819, 19, 19]);
 V.set(
   'animate_exports/images_climbing/StoneLantern1Art.png',
-  [5, 607, 797, 18, 34]
+  [5, 607, 797, 18, 34],
 );
 V.set(
   'animate_exports/images_climbing/StoneLanternLit.png',
-  [5, 628, 820, 18, 34]
+  [5, 628, 820, 18, 34],
 );
 V.set(
   'animate_exports/images_climbing/VistaBackgroundArt.png',
-  [5, 0, 0, 432, 1007]
+  [5, 0, 0, 432, 1007],
 );
 V.set(
   'animate_exports/images_marathon/AnimeDustArt1.png',
-  [6, 348, 47, 76, 51]
+  [6, 348, 47, 76, 51],
 );
 V.set(
   'animate_exports/images_marathon/AnimeDustArt2.png',
-  [6, 460, 311, 26, 19]
+  [6, 460, 311, 26, 19],
 );
 V.set(
   'animate_exports/images_marathon/AnimeDustArt3.png',
-  [6, 348, 101, 76, 51]
+  [6, 348, 101, 76, 51],
 );
 V.set(
   'animate_exports/images_marathon/AnimeDustArt4.png',
-  [6, 427, 110, 76, 46]
+  [6, 427, 110, 76, 46],
 );
 V.set(
   'animate_exports/images_marathon/AnimeDustArt5.png',
-  [6, 267, 47, 78, 53]
+  [6, 267, 47, 78, 53],
 );
 V.set(
   'animate_exports/images_marathon/AnimeDustArt6.png',
-  [6, 267, 103, 76, 47]
+  [6, 267, 103, 76, 47],
 );
 V.set('animate_exports/images_marathon/BangArt1.png', [6, 484, 73, 11, 7]);
 V.set('animate_exports/images_marathon/BangArt2.png', [6, 118, 322, 19, 12]);
@@ -34901,54 +34856,54 @@ V.set('animate_exports/images_marathon/BigCrab.png', [6, 184, 47, 80, 92]);
 V.set('animate_exports/images_marathon/BigCrabArt2.png', [6, 99, 47, 82, 95]);
 V.set(
   'animate_exports/images_marathon/BlackSquareArt.png',
-  [6, 329, 355, 15, 15]
+  [6, 329, 355, 15, 15],
 );
 V.set('animate_exports/images_marathon/BoundBitmap.png', [6, 0, 135, 72, 72]);
 V.set(
   'animate_exports/images_marathon/CrabBushArt1.png',
-  [6, 222, 261, 36, 17]
+  [6, 222, 261, 36, 17],
 );
 V.set('animate_exports/images_marathon/CrabBushArt2.png', [6, 74, 288, 31, 20]);
 V.set('animate_exports/images_marathon/CrabBushArt3.png', [6, 91, 216, 32, 20]);
 V.set(
   'animate_exports/images_marathon/CrabBushArt4.png',
-  [6, 475, 159, 27, 18]
+  [6, 475, 159, 27, 18],
 );
 V.set(
   'animate_exports/images_marathon/CrabSpriteArt1.png',
-  [6, 484, 47, 16, 23]
+  [6, 484, 47, 16, 23],
 );
 V.set(
   'animate_exports/images_marathon/CrabSpriteArt2.png',
-  [6, 320, 304, 12, 18]
+  [6, 320, 304, 12, 18],
 );
 V.set('animate_exports/images_marathon/CrabWaterArt1.png', [6, 75, 135, 10, 5]);
 V.set('animate_exports/images_marathon/CrabWaterArt2.png', [6, 91, 239, 18, 8]);
 V.set(
   'animate_exports/images_marathon/CrabWaterArt3.png',
-  [6, 222, 210, 22, 10]
+  [6, 222, 210, 22, 10],
 );
 V.set(
   'animate_exports/images_marathon/CrabWaterArt4.png',
-  [6, 489, 311, 26, 14]
+  [6, 489, 311, 26, 14],
 );
 V.set('animate_exports/images_marathon/CursorBGArt.png', [6, 427, 85, 50, 18]);
 V.set('animate_exports/images_marathon/CursorBGArt1.png', [6, 427, 85, 50, 18]);
 V.set(
   'animate_exports/images_marathon/DarkCircleArt.png',
-  [6, 401, 300, 27, 23]
+  [6, 401, 300, 27, 23],
 );
 V.set(
   'animate_exports/images_marathon/DodgeCircleArt.png',
-  [6, 483, 355, 15, 15]
+  [6, 483, 355, 15, 15],
 );
 V.set(
   'animate_exports/images_marathon/DodgeIconArt.png',
-  [6, 405, 210, 13, 13]
+  [6, 405, 210, 13, 13],
 );
 V.set(
   'animate_exports/images_marathon/DodgeIconBlackArt.png',
-  [6, 501, 359, 13, 13]
+  [6, 501, 359, 13, 13],
 );
 V.set('animate_exports/images_marathon/DodgeInArt1.png', [6, 347, 359, 14, 14]);
 V.set('animate_exports/images_marathon/DodgeInArt2.png', [6, 521, 302, 26, 27]);
@@ -34957,226 +34912,226 @@ V.set('animate_exports/images_marathon/DodgeInArt4.png', [6, 141, 288, 30, 30]);
 V.set('animate_exports/images_marathon/DodgeInArt5.png', [6, 0, 295, 30, 30]);
 V.set(
   'animate_exports/images_marathon/DodgeOutArt1.png',
-  [6, 371, 300, 27, 29]
+  [6, 371, 300, 27, 29],
 );
 V.set(
   'animate_exports/images_marathon/DodgeOutArt2.png',
-  [6, 582, 110, 19, 26]
+  [6, 582, 110, 19, 26],
 );
 V.set('animate_exports/images_marathon/DodgeOutArt3.png', [6, 21, 357, 14, 17]);
 V.set(
   'animate_exports/images_marathon/DodgeOutArt4.png',
-  [6, 364, 359, 14, 14]
+  [6, 364, 359, 14, 14],
 );
 V.set(
   'animate_exports/images_marathon/DodgeOutArt5.png',
-  [6, 307, 327, 24, 25]
+  [6, 307, 327, 24, 25],
 );
 V.set(
   'animate_exports/images_marathon/DodgeOutArt6.png',
-  [6, 445, 242, 24, 28]
+  [6, 445, 242, 24, 28],
 );
 V.set(
   'animate_exports/images_marathon/DodgeOutArt7.png',
-  [6, 550, 310, 25, 29]
+  [6, 550, 310, 25, 29],
 );
 V.set('animate_exports/images_marathon/DodgeOutArt8.png', [6, 62, 311, 25, 27]);
 V.set('animate_exports/images_marathon/FicusTree.png', [6, 506, 110, 73, 68]);
 V.set(
   'animate_exports/images_marathon/FinishLineArt.png',
-  [6, 179, 210, 40, 130]
+  [6, 179, 210, 40, 130],
 );
 V.set(
   'animate_exports/images_marathon/KijimunaRun0001.png',
-  [6, 127, 215, 37, 35]
+  [6, 127, 215, 37, 35],
 );
 V.set(
   'animate_exports/images_marathon/KijimunaRun0002.png',
-  [6, 51, 216, 37, 35]
+  [6, 51, 216, 37, 35],
 );
 V.set(
   'animate_exports/images_marathon/KijimunaRun0003.png',
-  [6, 222, 223, 37, 35]
+  [6, 222, 223, 37, 35],
 );
 V.set(
   'animate_exports/images_marathon/KijimunaRun0005.png',
-  [6, 262, 223, 37, 35]
+  [6, 262, 223, 37, 35],
 );
 V.set(
   'animate_exports/images_marathon/KijimunaRun0007.png',
-  [6, 473, 237, 37, 35]
+  [6, 473, 237, 37, 35],
 );
 V.set(
   'animate_exports/images_marathon/KijimunaRun0008.png',
-  [6, 513, 239, 37, 35]
+  [6, 513, 239, 37, 35],
 );
 V.set(
   'animate_exports/images_marathon/Kijimunawheeledgrey0000.png',
-  [6, 427, 47, 54, 35]
+  [6, 427, 47, 54, 35],
 );
 V.set(
   'animate_exports/images_marathon/Kijimunawheeledgrey0002.png',
-  [6, 75, 145, 54, 35]
+  [6, 75, 145, 54, 35],
 );
 V.set(
   'animate_exports/images_marathon/Kijimunawheeledgrey0003.png',
-  [6, 251, 153, 54, 35]
+  [6, 251, 153, 54, 35],
 );
 V.set(
   'animate_exports/images_marathon/Kijimunawheeledgrey0004.png',
-  [6, 308, 155, 54, 35]
+  [6, 308, 155, 54, 35],
 );
 V.set(
   'animate_exports/images_marathon/Kijimunawheeledgrey0006.png',
-  [6, 365, 155, 54, 35]
+  [6, 365, 155, 54, 35],
 );
 V.set(
   'animate_exports/images_marathon/LargeWater1Art5.png',
-  [6, 422, 191, 48, 48]
+  [6, 422, 191, 48, 48],
 );
 V.set(
   'animate_exports/images_marathon/LuckyNarutoArt1.png',
-  [6, 222, 281, 34, 20]
+  [6, 222, 281, 34, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyNarutoArt2.png',
-  [6, 336, 281, 32, 19]
+  [6, 336, 281, 32, 19],
 );
 V.set(
   'animate_exports/images_marathon/LuckyNarutoArt3.png',
-  [6, 299, 281, 34, 20]
+  [6, 299, 281, 34, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyNarutoArt4.png',
-  [6, 39, 288, 32, 16]
+  [6, 39, 288, 32, 16],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunEArt1.png',
-  [6, 279, 327, 25, 18]
+  [6, 279, 327, 25, 18],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunEArt2.png',
-  [6, 291, 304, 26, 20]
+  [6, 291, 304, 26, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunEArt3.png',
-  [6, 90, 322, 25, 19]
+  [6, 90, 322, 25, 19],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunEArt4.png',
-  [6, 81, 344, 24, 20]
+  [6, 81, 344, 24, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunEArt5.png',
-  [6, 196, 343, 22, 20]
+  [6, 196, 343, 22, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonFast0000.png',
-  [6, 0, 328, 24, 24]
+  [6, 0, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonFast0001.png',
-  [6, 222, 328, 24, 24]
+  [6, 222, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonFast0002.png',
-  [6, 334, 328, 24, 24]
+  [6, 334, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonFast0003.png',
-  [6, 489, 328, 24, 24]
+  [6, 489, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonFast0005.png',
-  [6, 27, 330, 24, 24]
+  [6, 27, 330, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonFast0006.png',
-  [6, 361, 332, 24, 24]
+  [6, 361, 332, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonMed0001.png',
-  [6, 0, 328, 24, 24]
+  [6, 0, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonMed0002.png',
-  [6, 222, 328, 24, 24]
+  [6, 222, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonMed0003.png',
-  [6, 334, 328, 24, 24]
+  [6, 334, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonMed0005.png',
-  [6, 489, 328, 24, 24]
+  [6, 489, 328, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonMed0007.png',
-  [6, 27, 330, 24, 24]
+  [6, 27, 330, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyRunMarathonMed0008.png',
-  [6, 361, 332, 24, 24]
+  [6, 361, 332, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0002.png',
-  [6, 516, 332, 24, 24]
+  [6, 516, 332, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0004.png',
-  [6, 429, 333, 24, 24]
+  [6, 429, 333, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0005.png',
-  [6, 456, 333, 24, 24]
+  [6, 456, 333, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0006.png',
-  [6, 456, 333, 24, 24]
+  [6, 456, 333, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0009.png',
-  [6, 54, 341, 24, 24]
+  [6, 54, 341, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0011.png',
-  [6, 543, 342, 24, 24]
+  [6, 543, 342, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckySlowRun0013.png',
-  [6, 570, 342, 24, 24]
+  [6, 570, 342, 24, 24],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStartingArt.png',
-  [6, 108, 344, 24, 17]
+  [6, 108, 344, 24, 17],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt1.png',
-  [6, 521, 277, 28, 22]
+  [6, 521, 277, 28, 22],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt2.png',
-  [6, 33, 307, 26, 20]
+  [6, 33, 307, 26, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt3.png',
-  [6, 222, 304, 26, 21]
+  [6, 222, 304, 26, 21],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt4.png',
-  [6, 169, 343, 24, 21]
+  [6, 169, 343, 24, 21],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt5.png',
-  [6, 251, 319, 25, 22]
+  [6, 251, 319, 25, 22],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt6.png',
-  [6, 431, 310, 26, 20]
+  [6, 431, 310, 26, 20],
 );
 V.set(
   'animate_exports/images_marathon/LuckyStumbleArt7.png',
-  [6, 336, 303, 26, 22]
+  [6, 336, 303, 26, 22],
 );
 V.set('animate_exports/images_marathon/NeedleArt1.png', [6, 148, 176, 4, 4]);
 V.set('animate_exports/images_marathon/NeedleArt10.png', [6, 498, 73, 2, 7]);
@@ -35191,111 +35146,111 @@ V.set('animate_exports/images_marathon/NeedleArt8.png', [6, 259, 142, 4, 6]);
 V.set('animate_exports/images_marathon/NeedleArt9.png', [6, 167, 215, 3, 7]);
 V.set(
   'animate_exports/images_marathon/OctopusSpriteArt1.png',
-  [6, 578, 310, 23, 20]
+  [6, 578, 310, 23, 20],
 );
 V.set(
   'animate_exports/images_marathon/OctopusSpriteArt2.png',
-  [6, 401, 326, 25, 19]
+  [6, 401, 326, 25, 19],
 );
 V.set(
   'animate_exports/images_marathon/OctopusSpriteArt3.png',
-  [6, 580, 181, 21, 24]
+  [6, 580, 181, 21, 24],
 );
 V.set(
   'animate_exports/images_marathon/OctopusSpriteArt4.png',
-  [6, 249, 344, 18, 25]
+  [6, 249, 344, 18, 25],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet2Art5.png',
-  [6, 51, 254, 36, 31]
+  [6, 51, 254, 36, 31],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet2Art6.png',
-  [6, 302, 244, 36, 34]
+  [6, 302, 244, 36, 34],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet3Art1.png',
-  [6, 127, 183, 49, 29]
+  [6, 127, 183, 49, 29],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet3Art2.png',
-  [6, 475, 181, 50, 28]
+  [6, 475, 181, 50, 28],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet3Art3.png',
-  [6, 422, 159, 50, 29]
+  [6, 422, 159, 50, 29],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet3Art4.png',
-  [6, 528, 181, 49, 30]
+  [6, 528, 181, 49, 30],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet3Art5.png',
-  [6, 75, 183, 49, 30]
+  [6, 75, 183, 49, 30],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet3Art6.png',
-  [6, 251, 191, 49, 29]
+  [6, 251, 191, 49, 29],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet4Art1.png',
-  [6, 341, 244, 36, 34]
+  [6, 341, 244, 36, 34],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet4Art2.png',
-  [6, 0, 261, 36, 31]
+  [6, 0, 261, 36, 31],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet4Art3.png',
-  [6, 553, 239, 37, 34]
+  [6, 553, 239, 37, 34],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet4Art4.png',
-  [6, 91, 253, 36, 32]
+  [6, 91, 253, 36, 32],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet4Art5.png',
-  [6, 553, 276, 35, 31]
+  [6, 553, 276, 35, 31],
 );
 V.set(
   'animate_exports/images_marathon/Opponenet4Art6.png',
-  [6, 261, 261, 35, 32]
+  [6, 261, 261, 35, 32],
 );
 V.set(
   'animate_exports/images_marathon/Opponent1StartingArt.png',
-  [6, 473, 212, 39, 22]
+  [6, 473, 212, 39, 22],
 );
 V.set(
   'animate_exports/images_marathon/Opponent2Art1.png',
-  [6, 445, 275, 35, 32]
+  [6, 445, 275, 35, 32],
 );
 V.set(
   'animate_exports/images_marathon/Opponent2Art11.png',
-  [6, 445, 275, 35, 32]
+  [6, 445, 275, 35, 32],
 );
 V.set(
   'animate_exports/images_marathon/Opponent2Art2.png',
-  [6, 483, 277, 35, 31]
+  [6, 483, 277, 35, 31],
 );
 V.set(
   'animate_exports/images_marathon/Opponent2Art3.png',
-  [6, 130, 253, 36, 32]
+  [6, 130, 253, 36, 32],
 );
 V.set(
   'animate_exports/images_marathon/Opponent2Art4.png',
-  [6, 405, 242, 37, 34]
+  [6, 405, 242, 37, 34],
 );
 V.set(
   'animate_exports/images_marathon/Opponent2StartingArt.png',
-  [6, 515, 214, 39, 22]
+  [6, 515, 214, 39, 22],
 );
 V.set(
   'animate_exports/images_marathon/Opponent3StartingArt.png',
-  [6, 132, 145, 46, 28]
+  [6, 132, 145, 46, 28],
 );
 V.set(
   'animate_exports/images_marathon/Opponent4StartingArt.png',
-  [6, 557, 214, 39, 22]
+  [6, 557, 214, 39, 22],
 );
 V.set('animate_exports/images_marathon/PathArt.png', [6, 184, 142, 64, 65]);
 V.set('animate_exports/images_marathon/PathBtoAArt.png', [6, 0, 47, 96, 85]);
@@ -35304,11 +35259,11 @@ V.set('animate_exports/images_marathon/PlacementBGArt.png', [6, 0, 0, 501, 44]);
 V.set('animate_exports/images_marathon/Plant1.png', [6, 259, 296, 29, 20]);
 V.set(
   'animate_exports/images_marathon/PlayerCursorArt.png',
-  [6, 405, 193, 13, 14]
+  [6, 405, 193, 13, 14],
 );
 V.set(
   'animate_exports/images_marathon/PlayerCursorBGArt.png',
-  [6, 380, 279, 35, 18]
+  [6, 380, 279, 35, 18],
 );
 V.set('animate_exports/images_marathon/RefArt1.png', [6, 582, 139, 19, 18]);
 V.set('animate_exports/images_marathon/RefArt2.png', [6, 480, 85, 20, 18]);
@@ -35316,52 +35271,52 @@ V.set('animate_exports/images_marathon/RefArt3.png', [6, 582, 160, 19, 17]);
 V.set('animate_exports/images_marathon/Sand3x31.png', [6, 303, 193, 48, 48]);
 V.set(
   'animate_exports/images_marathon/SpeedometerArt.png',
-  [6, 141, 321, 25, 22]
+  [6, 141, 321, 25, 22],
 );
 V.set(
   'animate_exports/images_marathon/TrackOpponenet1CursorArt.png',
-  [6, 135, 346, 18, 17]
+  [6, 135, 346, 18, 17],
 );
 V.set(
   'animate_exports/images_marathon/TrackOpponenet2CursorArt.png',
-  [6, 270, 348, 18, 17]
+  [6, 270, 348, 18, 17],
 );
 V.set(
   'animate_exports/images_marathon/TrackOpponenet3CursorArt.png',
-  [6, 388, 348, 18, 17]
+  [6, 388, 348, 18, 17],
 );
 V.set(
   'animate_exports/images_marathon/TrackOpponenet4CursorArt.png',
-  [6, 0, 355, 18, 17]
+  [6, 0, 355, 18, 17],
 );
 V.set(
   'animate_exports/images_marathon/TrackOpponenet5CursorArt.png',
-  [6, 380, 244, 19, 17]
+  [6, 380, 244, 19, 17],
 );
 V.set(
   'animate_exports/images_marathon/_1x1CliffGrass.png',
-  [6, 221, 355, 16, 16]
+  [6, 221, 355, 16, 16],
 );
 V.set(
   'animate_exports/images_marathon/_1x1SandCliff.png',
-  [6, 291, 355, 16, 16]
+  [6, 291, 355, 16, 16],
 );
 V.set(
   'animate_exports/images_marathon/_1x1waveedge.png',
-  [6, 310, 355, 16, 16]
+  [6, 310, 355, 16, 16],
 );
 V.set('animate_exports/images_marathon/_3x3Grass.png', [6, 354, 193, 48, 48]);
 V.set('animate_exports/images_marathon/_3x3water.png', [6, 0, 210, 48, 48]);
 V.set('animate_exports/images_marathon/inariArt1.png', [6, 409, 348, 16, 20]);
 V.set(
   'animate_exports/images_pingpong/BambooTree1Art.png',
-  [7, 75, 331, 64, 108]
+  [7, 75, 331, 64, 108],
 );
 V.set('animate_exports/images_pingpong/Bitmap29.png', [7, 93, 212, 6, 6]);
 V.set('animate_exports/images_pingpong/Bitmap311.png', [7, 93, 221, 6, 6]);
 V.set(
   'animate_exports/images_pingpong/Bitmap34copy11.png',
-  [7, 200, 379, 48, 48]
+  [7, 200, 379, 48, 48],
 );
 V.set('animate_exports/images_pingpong/Bitmap35111.png', [7, 368, 437, 20, 27]);
 V.set('animate_exports/images_pingpong/Bitmap3611.png', [7, 251, 437, 39, 53]);
@@ -35374,28 +35329,28 @@ V.set('animate_exports/images_pingpong/Bitmap44.png', [7, 399, 24, 3, 3]);
 V.set('animate_exports/images_pingpong/Bitmap45.png', [7, 303, 0, 69, 9]);
 V.set(
   'animate_exports/images_pingpong/BlackTableArt.png',
-  [7, 177, 29, 108, 109]
+  [7, 177, 29, 108, 109],
 );
 V.set(
   'animate_exports/images_pingpong/BlueBoardArt.png',
-  [7, 288, 29, 108, 109]
+  [7, 288, 29, 108, 109],
 );
 V.set('animate_exports/images_pingpong/BoundBitmap.png', [7, 225, 304, 72, 72]);
 V.set(
   'animate_exports/images_pingpong/LargeCobblestone1Art.png',
-  [7, 251, 386, 48, 48]
+  [7, 251, 386, 48, 48],
 );
 V.set(
   'animate_exports/images_pingpong/LargeDarkGrass1Art.png',
-  [7, 302, 386, 48, 48]
+  [7, 302, 386, 48, 48],
 );
 V.set(
   'animate_exports/images_pingpong/LargeField1Art.png',
-  [7, 353, 386, 48, 48]
+  [7, 353, 386, 48, 48],
 );
 V.set(
   'animate_exports/images_pingpong/LargeField2Art.png',
-  [7, 200, 430, 48, 48]
+  [7, 200, 430, 48, 48],
 );
 V.set('animate_exports/images_pingpong/Lion1Art1.png', [7, 375, 0, 27, 21]);
 V.set('animate_exports/images_pingpong/Lion1Art2.png', [7, 374, 336, 25, 20]);
@@ -35413,33 +35368,33 @@ V.set('animate_exports/images_pingpong/LuckyArt3.png', [7, 375, 260, 25, 23]);
 V.set('animate_exports/images_pingpong/LuckyArt4.png', [7, 293, 437, 24, 28]);
 V.set(
   'animate_exports/images_pingpong/PavementArt1111.png',
-  [7, 299, 208, 16, 16]
+  [7, 299, 208, 16, 16],
 );
 V.set(
   'animate_exports/images_pingpong/PowerShotBarFramArt.png',
-  [7, 0, 0, 300, 8]
+  [7, 0, 0, 300, 8],
 );
 V.set(
   'animate_exports/images_pingpong/PowerShotBarMaskArt.png',
-  [7, 0, 11, 298, 6]
+  [7, 0, 11, 298, 6],
 );
 V.set(
   'animate_exports/images_pingpong/PowerShotBarProgressArt.png',
-  [7, 0, 20, 298, 6]
+  [7, 0, 20, 298, 6],
 );
 V.set(
   'animate_exports/images_pingpong/ProgressBarFrameArt1.png',
-  [7, 301, 12, 69, 6]
+  [7, 301, 12, 69, 6],
 );
 V.set('animate_exports/images_pingpong/RedTableArt.png', [7, 0, 53, 108, 109]);
 V.set('animate_exports/images_pingpong/Shadow.png', [7, 353, 21, 17, 3]);
 V.set(
   'animate_exports/images_pingpong/StoneLantern1Art11.png',
-  [7, 74, 442, 18, 34]
+  [7, 74, 442, 18, 34],
 );
 V.set(
   'animate_exports/images_pingpong/StoneTableArt.png',
-  [7, 111, 141, 108, 109]
+  [7, 111, 141, 108, 109],
 );
 V.set('animate_exports/images_pingpong/TenguArt1.png', [7, 300, 304, 71, 79]);
 V.set('animate_exports/images_pingpong/TenguArt11.png', [7, 0, 165, 90, 77]);
@@ -35473,72 +35428,72 @@ V.set('animate_exports/images_rugby/BirdWinArt.png', [8, 247, 568, 14, 23]);
 V.set('animate_exports/images_rugby/BlueBallArt.png', [8, 153, 75, 11, 7]);
 V.set(
   'animate_exports/images_rugby/BlueOniAttackEArt1.png',
-  [8, 232, 0, 58, 49]
+  [8, 232, 0, 58, 49],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniAttackEArt2.png',
-  [8, 304, 110, 45, 49]
+  [8, 304, 110, 45, 49],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniAttackEArt3.png',
-  [8, 204, 103, 47, 49]
+  [8, 204, 103, 47, 49],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniAttackNArt1.png',
-  [8, 345, 203, 40, 47]
+  [8, 345, 203, 40, 47],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniAttackNArt2.png',
-  [8, 388, 203, 40, 47]
+  [8, 388, 203, 40, 47],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniAttackSArt1.png',
-  [8, 40, 226, 37, 51]
+  [8, 40, 226, 37, 51],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniAttackSArt2.png',
-  [8, 0, 162, 41, 55]
+  [8, 0, 162, 41, 55],
 );
 V.set('animate_exports/images_rugby/BlueOniBallArt.png', [8, 0, 220, 37, 60]);
 V.set(
   'animate_exports/images_rugby/BlueOniRunEArt11.png',
-  [8, 341, 298, 28, 42]
+  [8, 341, 298, 28, 42],
 );
 V.set('animate_exports/images_rugby/BlueOniRunEArt21.png', [8, 168, 0, 61, 48]);
 V.set('animate_exports/images_rugby/BlueOniRunEArt3.png', [8, 351, 0, 51, 47]);
 V.set(
   'animate_exports/images_rugby/BlueOniRunEArt41.png',
-  [8, 40, 280, 32, 42]
+  [8, 40, 280, 32, 42],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniRunNArt11.png',
-  [8, 190, 193, 40, 50]
+  [8, 190, 193, 40, 50],
 );
 V.set(
   'animate_exports/images_rugby/BlueOniRunNArt21.png',
-  [8, 310, 298, 28, 49]
+  [8, 310, 298, 28, 49],
 );
 V.set('animate_exports/images_rugby/BlueOniRunSArt11.png', [8, 0, 283, 31, 56]);
 V.set(
   'animate_exports/images_rugby/BlueOniRunSArt4111.png',
-  [8, 80, 271, 33, 48]
+  [8, 80, 271, 33, 48],
 );
 V.set('animate_exports/images_rugby/BoundBitmap.png', [8, 93, 0, 72, 72]);
 V.set('animate_exports/images_rugby/BrownBallArt.png', [8, 190, 157, 7, 11]);
 V.set(
   'animate_exports/images_rugby/BrownBallHorizontalArt.png',
-  [8, 153, 85, 11, 7]
+  [8, 153, 85, 11, 7],
 );
 V.set(
   'animate_exports/images_rugby/BrownBallVerticalArt.png',
-  [8, 190, 157, 7, 11]
+  [8, 190, 157, 7, 11],
 );
 V.set('animate_exports/images_rugby/BubbleFXArt1.png', [8, 372, 302, 28, 28]);
 V.set('animate_exports/images_rugby/BubbleFXArt2.png', [8, 116, 296, 29, 27]);
 V.set('animate_exports/images_rugby/BubbleFXArt3.png', [8, 256, 314, 28, 27]);
 V.set(
   'animate_exports/images_rugby/CharacterShadowArt.png',
-  [8, 76, 63, 12, 3]
+  [8, 76, 63, 12, 3],
 );
 V.set('animate_exports/images_rugby/CircleEmptyArt.png', [8, 51, 63, 22, 9]);
 V.set('animate_exports/images_rugby/CircleFullArt.png', [8, 341, 343, 22, 9]);
@@ -35580,12 +35535,12 @@ V.set('animate_exports/images_rugby/FireFXArt2.png', [8, 431, 203, 27, 37]);
 V.set('animate_exports/images_rugby/FireFXArt3.png', [8, 75, 322, 25, 36]);
 V.set(
   'animate_exports/images_rugby/LargeField1SideEdge1Art11.png',
-  [8, 446, 569, 10, 48]
+  [8, 446, 569, 10, 48],
 );
 V.set('animate_exports/images_rugby/LargeField2Art.png', [8, 351, 50, 48, 48]);
 V.set(
   'animate_exports/images_rugby/LargeField2SideEdgeArt.png',
-  [8, 334, 593, 9, 48]
+  [8, 334, 593, 9, 48],
 );
 V.set('animate_exports/images_rugby/LargeLava1Art1.png', [8, 402, 51, 48, 48]);
 V.set('animate_exports/images_rugby/LargeLava1Art2.png', [8, 168, 51, 48, 48]);
@@ -35595,23 +35550,23 @@ V.set('animate_exports/images_rugby/LargeLavaArt.png', [8, 270, 56, 48, 48]);
 V.set('animate_exports/images_rugby/LargeLavaArt2.png', [8, 0, 63, 48, 48]);
 V.set(
   'animate_exports/images_rugby/LargeVolcanoFloorBottomEdgeArt.png',
-  [8, 321, 101, 48, 6]
+  [8, 321, 101, 48, 6],
 );
 V.set(
   'animate_exports/images_rugby/LargeVolcanoFloorSideEdgeArt.png',
-  [8, 453, 51, 5, 48]
+  [8, 453, 51, 5, 48],
 );
 V.set(
   'animate_exports/images_rugby/LargeVolcanoFloorToEdgeArt.png',
-  [8, 153, 102, 48, 4]
+  [8, 153, 102, 48, 4],
 );
 V.set(
   'animate_exports/images_rugby/LargeVolcanoGround1Art.png',
-  [8, 51, 75, 48, 48]
+  [8, 51, 75, 48, 48],
 );
 V.set(
   'animate_exports/images_rugby/LargeVolcanoWallBottomEdgeArt.png',
-  [8, 372, 102, 48, 6]
+  [8, 372, 102, 48, 6],
 );
 V.set('animate_exports/images_rugby/LightingFXArt1.png', [8, 335, 253, 37, 42]);
 V.set('animate_exports/images_rugby/LightingFXArt2.png', [8, 352, 111, 45, 46]);
@@ -35628,211 +35583,211 @@ V.set('animate_exports/images_rugby/LuckyIdleWArt.png', [8, 60, 506, 16, 22]);
 V.set('animate_exports/images_rugby/LuckySadArt.png', [8, 112, 469, 18, 17]);
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallEArt1.png',
-  [8, 48, 373, 21, 20]
+  [8, 48, 373, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallEArt2.png',
-  [8, 270, 392, 20, 21]
+  [8, 270, 392, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallEArt3.png',
-  [8, 255, 344, 21, 21]
+  [8, 255, 344, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallEArt4.png',
-  [8, 227, 465, 18, 19]
+  [8, 227, 465, 18, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallEArt5.png',
-  [8, 279, 344, 21, 21]
+  [8, 279, 344, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallEArt6.png',
-  [8, 34, 325, 23, 21]
+  [8, 34, 325, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallNArt1.png',
-  [8, 287, 314, 19, 21]
+  [8, 287, 314, 19, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallNArt2.png',
-  [8, 98, 374, 21, 20]
+  [8, 98, 374, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallNArt3.png',
-  [8, 375, 399, 20, 20]
+  [8, 375, 399, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallNArt4.png',
-  [8, 159, 445, 18, 21]
+  [8, 159, 445, 18, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallNArt5.png',
-  [8, 173, 469, 17, 21]
+  [8, 173, 469, 17, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallNArt6.png',
-  [8, 19, 513, 16, 20]
+  [8, 19, 513, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt1.png',
-  [8, 376, 536, 15, 20]
+  [8, 376, 536, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt2.png',
-  [8, 270, 523, 16, 19]
+  [8, 270, 523, 16, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt3.png',
-  [8, 232, 510, 16, 21]
+  [8, 232, 510, 16, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt4.png',
-  [8, 116, 544, 15, 20]
+  [8, 116, 544, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt5.png',
-  [8, 184, 422, 19, 20]
+  [8, 184, 422, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt6.png',
-  [8, 309, 472, 17, 20]
+  [8, 309, 472, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt7.png',
-  [8, 287, 421, 19, 20]
+  [8, 287, 421, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallSArt8.png',
-  [8, 88, 478, 17, 20]
+  [8, 88, 478, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallWArt1.png',
-  [8, 316, 401, 20, 20]
+  [8, 316, 401, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallWArt2.png',
-  [8, 231, 346, 21, 21]
+  [8, 231, 346, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallWArt3.png',
-  [8, 103, 326, 23, 21]
+  [8, 103, 326, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallWArt4.png',
-  [8, 399, 376, 21, 19]
+  [8, 399, 376, 21, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallWArt5.png',
-  [8, 218, 394, 20, 21]
+  [8, 218, 394, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBlueBallWArt6.png',
-  [8, 26, 349, 21, 21]
+  [8, 26, 349, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallEArt1.png',
-  [8, 122, 374, 21, 20]
+  [8, 122, 374, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallEArt2.png',
-  [8, 48, 396, 20, 21]
+  [8, 48, 396, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallEArt3.png',
-  [8, 50, 349, 21, 21]
+  [8, 50, 349, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallEArt4.png',
-  [8, 248, 465, 18, 19]
+  [8, 248, 465, 18, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallEArt5.png',
-  [8, 103, 350, 21, 21]
+  [8, 103, 350, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallEArt6.png',
-  [8, 129, 326, 23, 21]
+  [8, 129, 326, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallNArt1.png',
-  [8, 118, 421, 19, 21]
+  [8, 118, 421, 19, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallNArt2.png',
-  [8, 146, 374, 21, 20]
+  [8, 146, 374, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallNArt3.png',
-  [8, 339, 403, 20, 20]
+  [8, 339, 403, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallNArt4.png',
-  [8, 180, 445, 18, 21]
+  [8, 180, 445, 18, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallNArt5.png',
-  [8, 269, 469, 17, 21]
+  [8, 269, 469, 17, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallNArt6.png',
-  [8, 38, 513, 16, 20]
+  [8, 38, 513, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt1.png',
-  [8, 134, 545, 15, 20]
+  [8, 134, 545, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt2.png',
-  [8, 437, 524, 16, 19]
+  [8, 437, 524, 16, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt3.png',
-  [8, 0, 511, 16, 21]
+  [8, 0, 511, 16, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt4.png',
-  [8, 152, 545, 15, 20]
+  [8, 152, 545, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt5.png',
-  [8, 362, 422, 19, 20]
+  [8, 362, 422, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt6.png',
-  [8, 63, 483, 17, 20]
+  [8, 63, 483, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt7.png',
-  [8, 384, 422, 19, 20]
+  [8, 384, 422, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallSArt8.png',
-  [8, 222, 487, 17, 20]
+  [8, 222, 487, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallWArt1.png',
-  [8, 0, 416, 20, 20]
+  [8, 0, 416, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallWArt2.png',
-  [8, 127, 350, 21, 21]
+  [8, 127, 350, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallWArt3.png',
-  [8, 155, 326, 23, 21]
+  [8, 155, 326, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallWArt4.png',
-  [8, 423, 376, 21, 19]
+  [8, 423, 376, 21, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallWArt5.png',
-  [8, 23, 397, 20, 21]
+  [8, 23, 397, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkBrownBallWArt6.png',
-  [8, 151, 350, 21, 21]
+  [8, 151, 350, 21, 21],
 );
 V.set('animate_exports/images_rugby/LuckyWalkEArt1.png', [8, 437, 445, 18, 20]);
 V.set('animate_exports/images_rugby/LuckyWalkEArt2.png', [8, 95, 397, 20, 21]);
@@ -35846,107 +35801,107 @@ V.set('animate_exports/images_rugby/LuckyWalkNArt3.png', [8, 121, 521, 16, 20]);
 V.set('animate_exports/images_rugby/LuckyWalkNArt4.png', [8, 446, 352, 12, 20]);
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallEArt1.png',
-  [8, 170, 374, 21, 20]
+  [8, 170, 374, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallEArt2.png',
-  [8, 141, 397, 20, 21]
+  [8, 141, 397, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallEArt3.png',
-  [8, 199, 351, 21, 21]
+  [8, 199, 351, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallEArt4.png',
-  [8, 201, 466, 18, 19]
+  [8, 201, 466, 18, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallEArt5.png',
-  [8, 398, 352, 21, 21]
+  [8, 398, 352, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallEArt6.png',
-  [8, 403, 328, 23, 21]
+  [8, 403, 328, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallNArt1.png',
-  [8, 140, 421, 19, 21]
+  [8, 140, 421, 19, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallNArt2.png',
-  [8, 303, 374, 21, 20]
+  [8, 303, 374, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallNArt3.png',
-  [8, 241, 416, 20, 20]
+  [8, 241, 416, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallNArt4.png',
-  [8, 353, 445, 18, 21]
+  [8, 353, 445, 18, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallNArt5.png',
-  [8, 338, 469, 17, 21]
+  [8, 338, 469, 17, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallNArt6.png',
-  [8, 140, 522, 16, 20]
+  [8, 140, 522, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt1.png',
-  [8, 289, 544, 15, 20]
+  [8, 289, 544, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt2.png',
-  [8, 79, 526, 16, 19]
+  [8, 79, 526, 16, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt3.png',
-  [8, 191, 511, 16, 21]
+  [8, 191, 511, 16, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt4.png',
-  [8, 248, 545, 15, 20]
+  [8, 248, 545, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt5.png',
-  [8, 406, 422, 19, 20]
+  [8, 406, 422, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt6.png',
-  [8, 242, 487, 17, 20]
+  [8, 242, 487, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt7.png',
-  [8, 428, 422, 19, 20]
+  [8, 428, 422, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallSArt8.png',
-  [8, 0, 488, 17, 20]
+  [8, 0, 488, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallWArt1.png',
-  [8, 264, 416, 20, 20]
+  [8, 264, 416, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallWArt2.png',
-  [8, 422, 352, 21, 21]
+  [8, 422, 352, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallWArt3.png',
-  [8, 429, 328, 23, 21]
+  [8, 429, 328, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallWArt4.png',
-  [8, 327, 379, 21, 19]
+  [8, 327, 379, 21, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallWArt5.png',
-  [8, 164, 397, 20, 21]
+  [8, 164, 397, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkRedBallWArt6.png',
-  [8, 327, 355, 21, 21]
+  [8, 327, 355, 21, 21],
 );
 V.set('animate_exports/images_rugby/LuckyWalkSArt1.png', [8, 266, 545, 15, 20]);
 V.set('animate_exports/images_rugby/LuckyWalkSArt2.png', [8, 307, 545, 15, 20]);
@@ -35958,7 +35913,7 @@ V.set('animate_exports/images_rugby/LuckyWalkSArt7.png', [8, 418, 511, 16, 21]);
 V.set('animate_exports/images_rugby/LuckyWalkSArt8.png', [8, 447, 375, 12, 20]);
 V.set(
   'animate_exports/images_rugby/LuckyWalkWArt111.png',
-  [8, 296, 447, 18, 20]
+  [8, 296, 447, 18, 20],
 );
 V.set('animate_exports/images_rugby/LuckyWalkWArt2.png', [8, 187, 398, 20, 21]);
 V.set('animate_exports/images_rugby/LuckyWalkWArt3.png', [8, 351, 357, 21, 21]);
@@ -35967,107 +35922,107 @@ V.set('animate_exports/images_rugby/LuckyWalkWArt5.png', [8, 293, 397, 20, 21]);
 V.set('animate_exports/images_rugby/LuckyWalkWArt6.png', [8, 74, 361, 21, 21]);
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowEBallArt1.png',
-  [8, 194, 375, 21, 20]
+  [8, 194, 375, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowEBallArt2.png',
-  [8, 399, 398, 20, 21]
+  [8, 399, 398, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowEBallArt3.png',
-  [8, 0, 366, 21, 21]
+  [8, 0, 366, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowEBallArt4.png',
-  [8, 416, 468, 18, 19]
+  [8, 416, 468, 18, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowEBallArt5.png',
-  [8, 255, 368, 21, 21]
+  [8, 255, 368, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowEBallArt6.png',
-  [8, 372, 333, 23, 21]
+  [8, 372, 333, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowNBallArt1.png',
-  [8, 162, 421, 19, 21]
+  [8, 162, 421, 19, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowNBallArt2.png',
-  [8, 375, 376, 21, 20]
+  [8, 375, 376, 21, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowNBallArt3.png',
-  [8, 210, 418, 20, 20]
+  [8, 210, 418, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowNBallArt4.png',
-  [8, 374, 445, 18, 21]
+  [8, 374, 445, 18, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowNBallArt5.png',
-  [8, 358, 469, 17, 21]
+  [8, 358, 469, 17, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowNBallArt6.png',
-  [8, 159, 522, 16, 20]
+  [8, 159, 522, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt1.png',
-  [8, 441, 546, 15, 20]
+  [8, 441, 546, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt2.png',
-  [8, 57, 531, 16, 19]
+  [8, 57, 531, 16, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt3.png',
-  [8, 102, 512, 16, 21]
+  [8, 102, 512, 16, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt4.png',
-  [8, 76, 548, 15, 20]
+  [8, 76, 548, 15, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt5.png',
-  [8, 309, 424, 19, 20]
+  [8, 309, 424, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt6.png',
-  [8, 193, 488, 17, 20]
+  [8, 193, 488, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt7.png',
-  [8, 331, 426, 19, 20]
+  [8, 331, 426, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowSBallArt8.png',
-  [8, 108, 489, 17, 20]
+  [8, 108, 489, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowWBallArt1.png',
-  [8, 46, 420, 20, 20]
+  [8, 46, 420, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowWBallArt2.png',
-  [8, 279, 368, 21, 21]
+  [8, 279, 368, 21, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowWBallArt3.png',
-  [8, 0, 342, 23, 21]
+  [8, 0, 342, 23, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowWBallArt4.png',
-  [8, 351, 381, 21, 19]
+  [8, 351, 381, 21, 19],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowWBallArt5.png',
-  [8, 422, 398, 20, 21]
+  [8, 422, 398, 20, 21],
 );
 V.set(
   'animate_exports/images_rugby/LuckyWalkYellowWBallArt6.png',
-  [8, 223, 370, 21, 21]
+  [8, 223, 370, 21, 21],
 );
 V.set('animate_exports/images_rugby/LuckyWalknArt5.png', [8, 0, 588, 14, 21]);
 V.set('animate_exports/images_rugby/LuckyWinArt.png', [8, 395, 445, 18, 21]);
@@ -36076,121 +36031,121 @@ V.set('animate_exports/images_rugby/MomoWinArt.png', [8, 153, 493, 16, 26]);
 V.set('animate_exports/images_rugby/MomotaroHandArt.png', [8, 144, 145, 3, 5]);
 V.set(
   'animate_exports/images_rugby/MomotaroIdleEArt.png',
-  [8, 443, 160, 15, 25]
+  [8, 443, 160, 15, 25],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroIdleNArt.png',
-  [8, 172, 493, 16, 26]
+  [8, 172, 493, 16, 26],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroIdleSArt11.png',
-  [8, 262, 493, 16, 26]
+  [8, 262, 493, 16, 26],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkEArt1.png',
-  [8, 89, 590, 13, 27]
+  [8, 89, 590, 13, 27],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkEArt2.png',
-  [8, 128, 494, 16, 24]
+  [8, 128, 494, 16, 24],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkEArt3.png',
-  [8, 148, 296, 17, 24]
+  [8, 148, 296, 17, 24],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkEArt4.png',
-  [8, 318, 593, 13, 27]
+  [8, 318, 593, 13, 27],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkEArt5.png',
-  [8, 233, 439, 18, 23]
+  [8, 233, 439, 18, 23],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkEArt6.png',
-  [8, 133, 469, 17, 22]
+  [8, 133, 469, 17, 22],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkNArt1.png',
-  [8, 233, 193, 12, 24]
+  [8, 233, 193, 12, 24],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkNArt2.png',
-  [8, 145, 568, 14, 24]
+  [8, 145, 568, 14, 24],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkNArt3.png',
-  [8, 94, 559, 14, 28]
+  [8, 94, 559, 14, 28],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkNArt4.png',
-  [8, 446, 295, 12, 23]
+  [8, 446, 295, 12, 23],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkNArt5.png',
-  [8, 395, 559, 14, 25]
+  [8, 395, 559, 14, 25],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkNArt6.png',
-  [8, 284, 567, 14, 24]
+  [8, 284, 567, 14, 24],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt.png',
-  [8, 348, 493, 16, 25]
+  [8, 348, 493, 16, 25],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt1.png',
-  [8, 170, 559, 14, 27]
+  [8, 170, 559, 14, 27],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt2.png',
-  [8, 256, 287, 12, 24]
+  [8, 256, 287, 12, 24],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt3.png',
-  [8, 361, 559, 14, 27]
+  [8, 361, 559, 14, 27],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt4.png',
-  [8, 378, 559, 14, 27]
+  [8, 378, 559, 14, 27],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt5.png',
-  [8, 281, 494, 16, 26]
+  [8, 281, 494, 16, 26],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt6.png',
-  [8, 367, 493, 16, 25]
+  [8, 367, 493, 16, 25],
 );
 V.set(
   'animate_exports/images_rugby/MomotaroWalkSArt7.png',
-  [8, 329, 493, 16, 26]
+  [8, 329, 493, 16, 26],
 );
 V.set('animate_exports/images_rugby/MonkeyHandArt.png', [8, 448, 149, 3, 5]);
 V.set('animate_exports/images_rugby/MonkeyIsleEArt.png', [8, 378, 469, 17, 21]);
 V.set('animate_exports/images_rugby/MonkeyIsleNArt.png', [8, 20, 490, 17, 20]);
 V.set(
   'animate_exports/images_rugby/MonkeyIsleSArt111.png',
-  [8, 317, 449, 18, 20]
+  [8, 317, 449, 18, 20],
 );
 V.set('animate_exports/images_rugby/MonkeySadArt.png', [8, 21, 469, 18, 18]);
 V.set('animate_exports/images_rugby/MonkeyWalkEArt1.png', [8, 95, 432, 19, 20]);
 V.set(
   'animate_exports/images_rugby/MonkeyWalkEArt10.png',
-  [8, 69, 437, 19, 20]
+  [8, 69, 437, 19, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkEArt11.png',
-  [8, 23, 421, 20, 20]
+  [8, 23, 421, 20, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkEArt12.png',
-  [8, 24, 373, 21, 21]
+  [8, 24, 373, 21, 21],
 );
 V.set('animate_exports/images_rugby/MonkeyWalkEArt2.png', [8, 91, 455, 18, 20]);
 V.set(
   'animate_exports/images_rugby/MonkeyWalkEArt3.png',
-  [8, 310, 263, 21, 23]
+  [8, 310, 263, 21, 23],
 );
 V.set('animate_exports/images_rugby/MonkeyWalkEArt4.png', [8, 69, 437, 19, 20]);
 V.set('animate_exports/images_rugby/MonkeyWalkEArt5.png', [8, 23, 421, 20, 20]);
@@ -36199,60 +36154,60 @@ V.set('animate_exports/images_rugby/MonkeyWalkEArt7.png', [8, 95, 432, 19, 20]);
 V.set('animate_exports/images_rugby/MonkeyWalkEArt8.png', [8, 91, 455, 18, 20]);
 V.set(
   'animate_exports/images_rugby/MonkeyWalkEArt9.png',
-  [8, 310, 263, 21, 23]
+  [8, 310, 263, 21, 23],
 );
 V.set('animate_exports/images_rugby/MonkeyWalkNArt1.png', [8, 40, 490, 17, 20]);
 V.set(
   'animate_exports/images_rugby/MonkeyWalkNArt2.png',
-  [8, 437, 468, 18, 19]
+  [8, 437, 468, 18, 19],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkNArt3.png',
-  [8, 418, 490, 17, 18]
+  [8, 418, 490, 17, 18],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkNArt4.png',
-  [8, 300, 521, 16, 20]
+  [8, 300, 521, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkNArt5.png',
-  [8, 251, 522, 16, 20]
+  [8, 251, 522, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkNArt6.png',
-  [8, 352, 589, 14, 18]
+  [8, 352, 589, 14, 18],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt1.png',
-  [8, 398, 490, 17, 20]
+  [8, 398, 490, 17, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt2.png',
-  [8, 210, 534, 16, 19]
+  [8, 210, 534, 16, 19],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt3.png',
-  [8, 229, 534, 16, 18]
+  [8, 229, 534, 16, 18],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt4.png',
-  [8, 319, 522, 16, 20]
+  [8, 319, 522, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt5.png',
-  [8, 338, 522, 16, 20]
+  [8, 338, 522, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt6.png',
-  [8, 229, 555, 15, 18]
+  [8, 229, 555, 15, 18],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt7.png',
-  [8, 357, 521, 16, 20]
+  [8, 357, 521, 16, 20],
 );
 V.set(
   'animate_exports/images_rugby/MonkeyWalkSArt8.png',
-  [8, 196, 556, 15, 18]
+  [8, 196, 556, 15, 18],
 );
 V.set('animate_exports/images_rugby/MonkeyWinArt.png', [8, 67, 460, 18, 20]);
 V.set('animate_exports/images_rugby/NoclipPowerup.png', [8, 443, 188, 15, 11]);
@@ -36262,36 +36217,36 @@ V.set('animate_exports/images_rugby/PassCursorArt.png', [8, 448, 102, 10, 11]);
 V.set('animate_exports/images_rugby/RedBallArt.png', [8, 60, 325, 11, 7]);
 V.set(
   'animate_exports/images_rugby/RedOniAttackEArt1.png',
-  [8, 88, 217, 38, 51]
+  [8, 88, 217, 38, 51],
 );
 V.set(
   'animate_exports/images_rugby/RedOniAttackEArt2.png',
-  [8, 233, 238, 37, 46]
+  [8, 233, 238, 37, 46],
 );
 V.set(
   'animate_exports/images_rugby/RedOniAttackEArt3.png',
-  [8, 254, 148, 44, 39]
+  [8, 254, 148, 44, 39],
 );
 V.set(
   'animate_exports/images_rugby/RedOniAttackNArt1.png',
-  [8, 44, 174, 41, 49]
+  [8, 44, 174, 41, 49],
 );
 V.set(
   'animate_exports/images_rugby/RedOniAttackNArt2.png',
-  [8, 352, 160, 43, 40]
+  [8, 352, 160, 43, 40],
 );
 V.set(
   'animate_exports/images_rugby/RedOniAttackSArt1.png',
-  [8, 153, 109, 46, 45]
+  [8, 153, 109, 46, 45],
 );
 V.set(
   'animate_exports/images_rugby/RedOniAttackSArt2.png',
-  [8, 249, 190, 41, 45]
+  [8, 249, 190, 41, 45],
 );
 V.set('animate_exports/images_rugby/RedOniBallArt.png', [8, 301, 162, 41, 50]);
 V.set(
   'animate_exports/images_rugby/RedOniRunEArt11.png',
-  [8, 293, 215, 39, 45]
+  [8, 293, 215, 39, 45],
 );
 V.set('animate_exports/images_rugby/RedOniRunEArt2.png', [8, 96, 164, 41, 50]);
 V.set('animate_exports/images_rugby/RedOniRunEArt3.png', [8, 183, 246, 37, 44]);
@@ -36300,7 +36255,7 @@ V.set('animate_exports/images_rugby/RedOniRunEArt5.png', [8, 96, 126, 45, 35]);
 V.set('animate_exports/images_rugby/RedOniRunEArt6.png', [8, 129, 249, 37, 44]);
 V.set(
   'animate_exports/images_rugby/RedOniRunNArt11.png',
-  [8, 144, 157, 43, 45]
+  [8, 144, 157, 43, 45],
 );
 V.set('animate_exports/images_rugby/RedOniRunNArt2.png', [8, 254, 107, 47, 38]);
 V.set('animate_exports/images_rugby/RedOniRunNArt4.png', [8, 398, 160, 42, 40]);
@@ -36315,17 +36270,17 @@ V.set('animate_exports/images_rugby/SweatdropArt3.png', [8, 433, 102, 4, 4]);
 V.set('animate_exports/images_rugby/SweatdropArt4.png', [8, 153, 95, 3, 3]);
 V.set(
   'animate_exports/images_rugby/TileLightFieldArt.png',
-  [8, 102, 75, 48, 48]
+  [8, 102, 75, 48, 48],
 );
 V.set('animate_exports/images_rugby/TreeBitmap.png', [8, 72, 385, 20, 49]);
 V.set('animate_exports/images_rugby/UIBGArt11.png', [8, 0, 0, 90, 60]);
 V.set(
   'animate_exports/images_rugby/VolcanoSide1Art.png',
-  [8, 375, 357, 16, 16]
+  [8, 375, 357, 16, 16],
 );
 V.set(
   'animate_exports/images_rugby/VolcanoWallSideEdgeArt.png',
-  [8, 144, 126, 3, 16]
+  [8, 144, 126, 3, 16],
 );
 V.set('animate_exports/images_rugby/WideRockArt.png', [8, 413, 253, 35, 39]);
 V.set('animate_exports/images_rugby/YellowBallArt1.png', [8, 60, 335, 11, 7]);
@@ -36343,36 +36298,36 @@ V.set('animate_exports/images_skate/CoinShadow2Art.png', [9, 787, 265, 6, 5]);
 V.set('animate_exports/images_skate/CoinShadow3Art.png', [9, 796, 265, 4, 5]);
 V.set(
   'animate_exports/images_skate/CrosswalkLineArt.png',
-  [9, 390, 240, 44, 18]
+  [9, 390, 240, 44, 18],
 );
 V.set(
   'animate_exports/images_skate/CrowdAnimals0001.png',
-  [9, 390, 267, 93, 58]
+  [9, 390, 267, 93, 58],
 );
 V.set(
   'animate_exports/images_skate/CrowdAnimals0004.png',
-  [9, 634, 274, 93, 58]
+  [9, 634, 274, 93, 58],
 );
 V.set('animate_exports/images_skate/CrowdAnimals0005.png', [9, 0, 291, 93, 58]);
 V.set(
   'animate_exports/images_skate/CrowdAnimals0006.png',
-  [9, 96, 291, 93, 58]
+  [9, 96, 291, 93, 58],
 );
 V.set(
   'animate_exports/images_skate/CrowdAnimals0007.png',
-  [9, 192, 291, 93, 58]
+  [9, 192, 291, 93, 58],
 );
 V.set(
   'animate_exports/images_skate/CrowdAnimals0008.png',
-  [9, 288, 303, 93, 58]
+  [9, 288, 303, 93, 58],
 );
 V.set(
   'animate_exports/images_skate/CrowdAnimals0009.png',
-  [9, 384, 328, 93, 58]
+  [9, 384, 328, 93, 58],
 );
 V.set(
   'animate_exports/images_skate/CrowdAnimals0010.png',
-  [9, 634, 335, 93, 58]
+  [9, 634, 335, 93, 58],
 );
 V.set('animate_exports/images_skate/CrowdStand1Art.png', [9, 538, 153, 96, 96]);
 V.set('animate_exports/images_skate/DoorBubbleArt1.png', [9, 149, 620, 14, 20]);
@@ -36382,87 +36337,87 @@ V.set('animate_exports/images_skate/Grafitti2Art.png', [9, 579, 51, 112, 48]);
 V.set('animate_exports/images_skate/Grafitti3Art.png', [9, 579, 102, 112, 48]);
 V.set(
   'animate_exports/images_skate/GrindSparksArt1.png',
-  [9, 343, 466, 25, 10]
+  [9, 343, 466, 25, 10],
 );
 V.set(
   'animate_exports/images_skate/GrindSparksArt2.png',
-  [9, 538, 136, 28, 14]
+  [9, 538, 136, 28, 14],
 );
 V.set(
   'animate_exports/images_skate/GrindSparksArt3.png',
-  [9, 390, 489, 30, 17]
+  [9, 390, 489, 30, 17],
 );
 V.set(
   'animate_exports/images_skate/GrindSparksArt4.png',
-  [9, 662, 558, 20, 13]
+  [9, 662, 558, 20, 13],
 );
 V.set('animate_exports/images_skate/GrindSparksArt5.png', [9, 802, 127, 1, 1]);
 V.set(
   'animate_exports/images_skate/GrindSparksArt6.png',
-  [9, 231, 514, 23, 15]
+  [9, 231, 514, 23, 15],
 );
 V.set('animate_exports/images_skate/GrindSparksArt7.png', [9, 362, 608, 17, 9]);
 V.set(
   'animate_exports/images_skate/InstructionBuildingArt1.png',
-  [9, 439, 0, 137, 133]
+  [9, 439, 0, 137, 133],
 );
 V.set(
   'animate_exports/images_skate/LargeMossyTilesArt.png',
-  [9, 220, 352, 48, 48]
+  [9, 220, 352, 48, 48],
 );
 V.set('animate_exports/images_skate/LargeRoad1Art.png', [9, 271, 364, 48, 48]);
 V.set(
   'animate_exports/images_skate/LargeSidewalkTile1Art.png',
-  [9, 322, 364, 48, 48]
+  [9, 322, 364, 48, 48],
 );
 V.set('animate_exports/images_skate/LatnernArt.png', [9, 793, 487, 9, 11]);
 V.set('animate_exports/images_skate/LuckyCrashArt.png', [9, 526, 442, 32, 20]);
 V.set(
   'animate_exports/images_skate/LuckyGrindEArt1.png',
-  [9, 699, 556, 20, 28]
+  [9, 699, 556, 20, 28],
 );
 V.set('animate_exports/images_skate/LuckyGrindEArt2.png', [9, 74, 544, 21, 29]);
 V.set('animate_exports/images_skate/LuckyGrindEArt3.png', [9, 50, 536, 21, 31]);
 V.set(
   'animate_exports/images_skate/LuckyGrindNArt1.png',
-  [9, 142, 521, 22, 30]
+  [9, 142, 521, 22, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyGrindNArt2.png',
-  [9, 167, 521, 22, 30]
+  [9, 167, 521, 22, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyGrindNArt3.png',
-  [9, 731, 521, 22, 30]
+  [9, 731, 521, 22, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyGrindSArt1.png',
-  [9, 700, 523, 22, 30]
+  [9, 700, 523, 22, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyGrindSArt2.png',
-  [9, 651, 524, 22, 30]
+  [9, 651, 524, 22, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyGrindSArt3.png',
-  [9, 565, 526, 22, 30]
+  [9, 565, 526, 22, 30],
 );
 V.set('animate_exports/images_skate/LuckyGrindWArt1.png', [9, 98, 556, 20, 29]);
 V.set(
   'animate_exports/images_skate/LuckyGrindWArt2.png',
-  [9, 192, 548, 21, 29]
+  [9, 192, 548, 21, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckyGrindWArt3.png',
-  [9, 368, 537, 21, 31]
+  [9, 368, 537, 21, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckyKickFlipEArt1.png',
-  [9, 190, 415, 25, 25]
+  [9, 190, 415, 25, 25],
 );
 V.set(
   'animate_exports/images_skate/LuckyKickFlipWArt1.png',
-  [9, 390, 509, 25, 25]
+  [9, 390, 509, 25, 25],
 );
 V.set('animate_exports/images_skate/LuckyMoveEArt2.png', [9, 343, 535, 22, 27]);
 V.set('animate_exports/images_skate/LuckyMoveEArt3.png', [9, 590, 526, 22, 28]);
@@ -36473,64 +36428,64 @@ V.set('animate_exports/images_skate/LuckyMoveNArt3.png', [9, 362, 620, 13, 29]);
 V.set('animate_exports/images_skate/LuckyMoveNArt4.png', [9, 362, 620, 13, 29]);
 V.set(
   'animate_exports/images_skate/LuckyMoveNEArt1.png',
-  [9, 561, 559, 19, 30]
+  [9, 561, 559, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNEArt2.png',
-  [9, 748, 578, 18, 31]
+  [9, 748, 578, 18, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNEArt3.png',
-  [9, 132, 588, 18, 29]
+  [9, 132, 588, 18, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNEArt4.png',
-  [9, 416, 560, 19, 30]
+  [9, 416, 560, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNWArt1.png',
-  [9, 216, 563, 19, 30]
+  [9, 216, 563, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNWArt2.png',
-  [9, 769, 578, 18, 31]
+  [9, 769, 578, 18, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNWArt3.png',
-  [9, 153, 588, 18, 29]
+  [9, 153, 588, 18, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveNWArt4.png',
-  [9, 279, 564, 19, 30]
+  [9, 279, 564, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveSEArt1.png',
-  [9, 301, 579, 18, 30]
+  [9, 301, 579, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveSEArt2.png',
-  [9, 188, 580, 18, 30]
+  [9, 188, 580, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveSEArt3.png',
-  [9, 662, 574, 18, 32]
+  [9, 662, 574, 18, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveSEArt4.png',
-  [9, 438, 564, 19, 30]
+  [9, 438, 564, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveSWArt1.png',
-  [9, 238, 582, 18, 30]
+  [9, 238, 582, 18, 30],
 );
 V.set('animate_exports/images_skate/LuckyMoveSWArt2.png', [9, 69, 576, 18, 32]);
 V.set(
   'animate_exports/images_skate/LuckyMoveSWArt3.png',
-  [9, 460, 564, 19, 30]
+  [9, 460, 564, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckyMoveSWArt4.png',
-  [9, 583, 584, 18, 30]
+  [9, 583, 584, 18, 30],
 );
 V.set('animate_exports/images_skate/LuckyMoveWArt1.png', [9, 25, 536, 22, 26]);
 V.set('animate_exports/images_skate/LuckyMoveWArt2.png', [9, 0, 536, 22, 27]);
@@ -36538,362 +36493,362 @@ V.set('animate_exports/images_skate/LuckyMoveWArt3.png', [9, 231, 532, 22, 28]);
 V.set('animate_exports/images_skate/LuckyMoveWArt4.png', [9, 443, 533, 22, 28]);
 V.set(
   'animate_exports/images_skate/LuckyNosegrabArt1.png',
-  [9, 731, 490, 28, 28]
+  [9, 731, 490, 28, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckyNosegrabArt2.png',
-  [9, 623, 510, 25, 24]
+  [9, 623, 510, 25, 24],
 );
 V.set(
   'animate_exports/images_skate/LuckyRideEArt11.png',
-  [9, 204, 514, 24, 31]
+  [9, 204, 514, 24, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckyRideNArt111.png',
-  [9, 468, 533, 14, 28]
+  [9, 468, 533, 14, 28],
 );
 V.set('animate_exports/images_skate/LuckyRideSArt1.png', [9, 174, 613, 14, 28]);
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt.png',
-  [9, 88, 500, 26, 41]
+  [9, 88, 500, 26, 41],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt1.png',
-  [9, 700, 490, 28, 30]
+  [9, 700, 490, 28, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt2.png',
-  [9, 526, 481, 34, 36]
+  [9, 526, 481, 34, 36],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt31.png',
-  [9, 133, 485, 33, 33]
+  [9, 133, 485, 33, 33],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt5.png',
-  [9, 423, 489, 29, 37]
+  [9, 423, 489, 29, 37],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt6.png',
-  [9, 782, 439, 21, 36]
+  [9, 782, 439, 21, 36],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt7.png',
-  [9, 669, 490, 28, 31]
+  [9, 669, 490, 28, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateBarrelRollArt8.png',
-  [9, 356, 489, 31, 43]
+  [9, 356, 489, 31, 43],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateIdkeNArt.png',
-  [9, 191, 613, 14, 27]
+  [9, 191, 613, 14, 27],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt1.png',
-  [9, 756, 550, 21, 25]
+  [9, 756, 550, 21, 25],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt2.png',
-  [9, 590, 557, 20, 24]
+  [9, 590, 557, 20, 24],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt3.png',
-  [9, 515, 588, 18, 29]
+  [9, 515, 588, 18, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt4.png',
-  [9, 0, 566, 19, 29]
+  [9, 0, 566, 19, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt5.png',
-  [9, 676, 524, 20, 31]
+  [9, 676, 524, 20, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt6.png',
-  [9, 257, 514, 20, 31]
+  [9, 257, 514, 20, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpEArt7.png',
-  [9, 256, 548, 20, 31]
+  [9, 256, 548, 20, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt1.png',
-  [9, 230, 615, 14, 27]
+  [9, 230, 615, 14, 27],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt2.png',
-  [9, 765, 612, 15, 26]
+  [9, 765, 612, 15, 26],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt3.png',
-  [9, 635, 584, 18, 30]
+  [9, 635, 584, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt4.png',
-  [9, 635, 584, 18, 30]
+  [9, 635, 584, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt5.png',
-  [9, 20, 598, 17, 31]
+  [9, 20, 598, 17, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt6.png',
-  [9, 322, 579, 17, 31]
+  [9, 322, 579, 17, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNArt7.png',
-  [9, 385, 602, 17, 30]
+  [9, 385, 602, 17, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt1.png',
-  [9, 47, 570, 19, 29]
+  [9, 47, 570, 19, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt2.png',
-  [9, 414, 593, 18, 28]
+  [9, 414, 593, 18, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt3.png',
-  [9, 683, 587, 18, 30]
+  [9, 683, 587, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt4.png',
-  [9, 25, 565, 19, 30]
+  [9, 25, 565, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt5.png',
-  [9, 392, 537, 21, 30]
+  [9, 392, 537, 21, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt6.png',
-  [9, 515, 555, 20, 30]
+  [9, 515, 555, 20, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNEArt7.png',
-  [9, 704, 587, 18, 30]
+  [9, 704, 587, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt1.png',
-  [9, 392, 570, 19, 29]
+  [9, 392, 570, 19, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt2.png',
-  [9, 209, 596, 18, 28]
+  [9, 209, 596, 18, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt3.png',
-  [9, 90, 588, 18, 30]
+  [9, 90, 588, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt4.png',
-  [9, 342, 565, 19, 30]
+  [9, 342, 565, 19, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt5.png',
-  [9, 615, 537, 21, 30]
+  [9, 615, 537, 21, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt6.png',
-  [9, 538, 555, 20, 30]
+  [9, 538, 555, 20, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpNWArt7.png',
-  [9, 111, 588, 18, 30]
+  [9, 111, 588, 18, 30],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt1.png',
-  [9, 578, 617, 14, 27]
+  [9, 578, 617, 14, 27],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt2.png',
-  [9, 783, 612, 15, 26]
+  [9, 783, 612, 15, 26],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt3.png',
-  [9, 318, 515, 22, 32]
+  [9, 318, 515, 22, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt4.png',
-  [9, 762, 515, 22, 32]
+  [9, 762, 515, 22, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt5.png',
-  [9, 515, 520, 22, 32]
+  [9, 515, 520, 22, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt6.png',
-  [9, 540, 520, 22, 32]
+  [9, 540, 520, 22, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSArt7.png',
-  [9, 117, 521, 22, 32]
+  [9, 117, 521, 22, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt1.png',
-  [9, 536, 588, 18, 29]
+  [9, 536, 588, 18, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt2.png',
-  [9, 121, 556, 17, 28]
+  [9, 121, 556, 17, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt3.png',
-  [9, 656, 609, 16, 31]
+  [9, 656, 609, 16, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt4.png',
-  [9, 787, 211, 16, 32]
+  [9, 787, 211, 16, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt5.png',
-  [9, 280, 597, 17, 32]
+  [9, 280, 597, 17, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt6.png',
-  [9, 435, 597, 17, 32]
+  [9, 435, 597, 17, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSEArt7.png',
-  [9, 342, 598, 17, 31]
+  [9, 342, 598, 17, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt1.png',
-  [9, 725, 588, 18, 29]
+  [9, 725, 588, 18, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt2.png',
-  [9, 604, 602, 17, 28]
+  [9, 604, 602, 17, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt3.png',
-  [9, 60, 611, 16, 31]
+  [9, 60, 611, 16, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt4.png',
-  [9, 787, 515, 16, 32]
+  [9, 787, 515, 16, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt5.png',
-  [9, 455, 597, 17, 32]
+  [9, 455, 597, 17, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt6.png',
-  [9, 0, 598, 17, 32]
+  [9, 0, 598, 17, 32],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpSWArt7.png',
-  [9, 40, 602, 17, 31]
+  [9, 40, 602, 17, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt1.png',
-  [9, 780, 550, 21, 25]
+  [9, 780, 550, 21, 25],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt2.png',
-  [9, 639, 557, 20, 24]
+  [9, 639, 557, 20, 24],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt3.png',
-  [9, 557, 592, 18, 29]
+  [9, 557, 592, 18, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt4.png',
-  [9, 613, 570, 19, 29]
+  [9, 613, 570, 19, 29],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt5.png',
-  [9, 142, 554, 20, 31]
+  [9, 142, 554, 20, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt6.png',
-  [9, 165, 554, 20, 31]
+  [9, 165, 554, 20, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateJumpWArt7.png',
-  [9, 725, 554, 20, 31]
+  [9, 725, 554, 20, 31],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateMoveSArt2.png',
-  [9, 503, 620, 13, 28]
+  [9, 503, 620, 13, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateMoveSArt3.png',
-  [9, 519, 620, 12, 28]
+  [9, 519, 620, 12, 28],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateStillArt2.png',
-  [9, 534, 620, 12, 27]
+  [9, 534, 620, 12, 27],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateStillArt3.png',
-  [9, 675, 620, 12, 27]
+  [9, 675, 620, 12, 27],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateStopEArt.png',
-  [9, 318, 550, 21, 26]
+  [9, 318, 550, 21, 26],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateStopNW1Art.png',
-  [9, 624, 617, 14, 26]
+  [9, 624, 617, 14, 26],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateStopSArt.png',
-  [9, 690, 620, 12, 27]
+  [9, 690, 620, 12, 27],
 );
 V.set(
   'animate_exports/images_skate/LuckySkateStopSEArt.png',
-  [9, 247, 618, 14, 25]
+  [9, 247, 618, 14, 25],
 );
 V.set(
   'animate_exports/images_skate/ModernBuilding1Art.png',
-  [9, 480, 343, 87, 96]
+  [9, 480, 343, 87, 96],
 );
 V.set(
   'animate_exports/images_skate/ModernBuilding2Art.png',
-  [9, 694, 127, 105, 81]
+  [9, 694, 127, 105, 81],
 );
 V.set(
   'animate_exports/images_skate/ModernBuilding3Art.png',
-  [9, 694, 0, 107, 124]
+  [9, 694, 0, 107, 124],
 );
 V.set(
   'animate_exports/images_skate/ModernCityBuildingCluster2Art1.png',
-  [9, 291, 0, 145, 237]
+  [9, 291, 0, 145, 237],
 );
 V.set(
   'animate_exports/images_skate/ModernCityBuildingClusterArt1.png',
-  [9, 0, 352, 85, 181]
+  [9, 0, 352, 85, 181],
 );
 V.set(
   'animate_exports/images_skate/OldBuildingArt1.png',
-  [9, 439, 136, 96, 128]
+  [9, 439, 136, 96, 128],
 );
 V.set(
   'animate_exports/images_skate/OldBuildingArt3.png',
-  [9, 730, 349, 65, 87]
+  [9, 730, 349, 65, 87],
 );
 V.set(
   'animate_exports/images_skate/OldBuildingArt4.png',
-  [9, 538, 252, 93, 88]
+  [9, 538, 252, 93, 88],
 );
 V.set('animate_exports/images_skate/PainStarArt1.png', [9, 277, 352, 3, 3]);
 V.set('animate_exports/images_skate/PixelShadowArt.png', [9, 677, 201, 8, 5]);
 V.set(
   'animate_exports/images_skate/PowerlinePoleArt1.png',
-  [9, 486, 491, 26, 102]
+  [9, 486, 491, 26, 102],
 );
 V.set(
   'animate_exports/images_skate/RailHorizontal1Art.png',
-  [9, 787, 246, 16, 16]
+  [9, 787, 246, 16, 16],
 );
 V.set(
   'animate_exports/images_skate/RailVerical1BottomEdge1Art.png',
-  [9, 569, 136, 6, 12]
+  [9, 569, 136, 6, 12],
 );
 V.set(
   'animate_exports/images_skate/RailVertical1Art.png',
-  [9, 515, 491, 6, 16]
+  [9, 515, 491, 6, 16],
 );
 V.set('animate_exports/images_skate/RampArt.png', [9, 570, 343, 56, 69]);
 V.set('animate_exports/images_skate/RampSteepArt.png', [9, 280, 481, 35, 80]);
@@ -36902,27 +36857,27 @@ V.set('animate_exports/images_skate/Road1Art.png', [9, 319, 613, 16, 16]);
 V.set('animate_exports/images_skate/ScreenBGArt.png', [9, 637, 211, 96, 60]);
 V.set(
   'animate_exports/images_skate/SkateboardTrick1Art1.png',
-  [9, 657, 201, 17, 4]
+  [9, 657, 201, 17, 4],
 );
 V.set(
   'animate_exports/images_skate/SkateboardTrick1Art2.png',
-  [9, 637, 201, 17, 6]
+  [9, 637, 201, 17, 6],
 );
 V.set(
   'animate_exports/images_skate/SkateboardTrick1Art3.png',
-  [9, 601, 466, 16, 6]
+  [9, 601, 466, 16, 6],
 );
 V.set(
   'animate_exports/images_skate/SkateboardTrick1Art4.png',
-  [9, 711, 423, 15, 7]
+  [9, 711, 423, 15, 7],
 );
 V.set(
   'animate_exports/images_skate/SkateboardTrick1Art5.png',
-  [9, 782, 478, 16, 6]
+  [9, 782, 478, 16, 6],
 );
 V.set(
   'animate_exports/images_skate/SkateboardTrick1Art6.png',
-  [9, 98, 544, 15, 7]
+  [9, 98, 544, 15, 7],
 );
 V.set('animate_exports/images_skate/SparksEArt1.png', [9, 241, 454, 25, 8]);
 V.set('animate_exports/images_skate/SparksEArt2.png', [9, 139, 398, 26, 11]);
@@ -36935,47 +36890,47 @@ V.set('animate_exports/images_skate/SparksEArt8.png', [9, 802, 127, 1, 1]);
 V.set('animate_exports/images_skate/SparksEArt9.png', [9, 802, 127, 1, 1]);
 V.set(
   'animate_exports/images_skate/SquareShadowArt.png',
-  [9, 746, 612, 16, 16]
+  [9, 746, 612, 16, 16],
 );
 V.set(
   'animate_exports/images_skate/StoneLantern1Art.png',
-  [9, 364, 571, 18, 34]
+  [9, 364, 571, 18, 34],
 );
 V.set('animate_exports/images_skate/TVLinesArt.png', [9, 291, 240, 96, 60]);
 V.set(
   'animate_exports/images_skate/TanookiDisappearArt6.png',
-  [9, 318, 481, 35, 31]
+  [9, 318, 481, 35, 31],
 );
 V.set(
   'animate_exports/images_skate/TanookiDisappearArt7.png',
-  [9, 623, 478, 43, 29]
+  [9, 623, 478, 43, 29],
 );
 V.set(
   'animate_exports/images_skate/TanookiDisappearArt8.png',
-  [9, 88, 480, 42, 17]
+  [9, 88, 480, 42, 17],
 );
 V.set(
   'animate_exports/images_skate/TanookiDisappearArt9.png',
-  [9, 480, 330, 40, 7]
+  [9, 480, 330, 40, 7],
 );
 V.set('animate_exports/images_skate/TrafficConeArt.png', [9, 482, 596, 18, 25]);
 V.set('animate_exports/images_skate/TriggerBitmap.png', [9, 802, 131, 1, 1]);
 V.set(
   'animate_exports/images_skate/VendingMachine1Art.png',
-  [9, 300, 612, 16, 25]
+  [9, 300, 612, 16, 25],
 );
 V.set('animate_exports/images_skate/WireArt.png', [9, 637, 196, 48, 2]);
 V.set(
   'animate_exports/images_skate/_12Platform1Art.png',
-  [9, 373, 389, 48, 48]
+  [9, 373, 389, 48, 48],
 );
 V.set(
   'animate_exports/images_skate/_12Platform2Art.png',
-  [9, 424, 389, 48, 48]
+  [9, 424, 389, 48, 48],
 );
 V.set(
   'animate_exports/images_skate/_12Platform3Art.png',
-  [9, 629, 396, 48, 48]
+  [9, 629, 396, 48, 48],
 );
 V.set('animate_exports/images_skate/_12Wall2Art.png', [9, 241, 466, 48, 12]);
 V.set('animate_exports/images_skate/_12Wall3Art.png', [9, 292, 466, 48, 12]);
@@ -36983,41 +36938,41 @@ V.set('animate_exports/images_skate/_18Wall1Art.png', [9, 526, 466, 48, 12]);
 V.set('animate_exports/images_skate/_28Platform1Art.png', [9, 88, 398, 48, 48]);
 V.set(
   'animate_exports/images_skate/_28Platform2Art.png',
-  [9, 220, 403, 48, 48]
+  [9, 220, 403, 48, 48],
 );
 V.set(
   'animate_exports/images_skate/_28Platform3Art.png',
-  [9, 139, 415, 48, 48]
+  [9, 139, 415, 48, 48],
 );
 V.set('animate_exports/images_skate/_28Wall1Art.png', [9, 621, 447, 48, 28]);
 V.set('animate_exports/images_skate/_28Wall2Art.png', [9, 88, 449, 48, 28]);
 V.set('animate_exports/images_skate/_28Wall3Art.png', [9, 190, 454, 48, 28]);
 V.set(
   'animate_exports/images_skate/_30DegreeDiagonalWireArt.png',
-  [9, 139, 466, 48, 16]
+  [9, 139, 466, 48, 16],
 );
 V.set(
   'animate_exports/images_skate/_46Platform1Art.png',
-  [9, 271, 415, 48, 48]
+  [9, 271, 415, 48, 48],
 );
 V.set(
   'animate_exports/images_skate/_46Platform2Art.png',
-  [9, 322, 415, 48, 48]
+  [9, 322, 415, 48, 48],
 );
 V.set(
   'animate_exports/images_skate/_46Platform3Art.png',
-  [9, 570, 415, 48, 48]
+  [9, 570, 415, 48, 48],
 );
 V.set('animate_exports/images_skate/_46Wall1Art.png', [9, 373, 440, 48, 46]);
 V.set('animate_exports/images_skate/_46Wall2Art.png', [9, 424, 440, 48, 46]);
 V.set('animate_exports/images_skate/_46Wall3Art.png', [9, 475, 442, 48, 46]);
 V.set(
   'animate_exports/images_skate/_60Platform1Art.png',
-  [9, 680, 439, 48, 48]
+  [9, 680, 439, 48, 48],
 );
 V.set(
   'animate_exports/images_skate/_60Platform3Art.png',
-  [9, 731, 439, 48, 48]
+  [9, 731, 439, 48, 48],
 );
 V.set('animate_exports/images_skate/_60Wall1Art.png', [9, 736, 211, 48, 60]);
 V.set('animate_exports/images_skate/_60Wall2Art.png', [9, 486, 267, 48, 60]);
@@ -37028,7 +36983,7 @@ V.set('animate_exports/images_skate/championart2.png', [9, 577, 478, 43, 45]);
 V.set('animate_exports/images_skate/championart3.png', [9, 637, 153, 53, 40]);
 V.set(
   'animate_exports/images_skate/championskateboardart1.png',
-  [9, 680, 423, 28, 7]
+  [9, 680, 423, 28, 7],
 );
 V.set('animate_exports/images_skate/sparkle1.png', [9, 271, 352, 3, 5]);
 V.set('animate_exports/images_skate/sparkleart2.png', [9, 523, 330, 7, 9]);
@@ -37040,320 +36995,320 @@ V.set('animate_exports/images_skate/teaketlleart2.png', [9, 241, 481, 36, 30]);
 V.set('animate_exports/images_skate/teakettleart1.png', [9, 169, 485, 32, 33]);
 V.set(
   'animate_exports/images_syncswim/ArrowLeftMiss.png',
-  [10, 286, 183, 23, 19]
+  [10, 286, 183, 23, 19],
 );
 V.set(
   'animate_exports/images_syncswim/ArrowLeftSucceed.png',
-  [10, 702, 247, 23, 19]
+  [10, 702, 247, 23, 19],
 );
 V.set(
   'animate_exports/images_syncswim/ArrowTrackgradient.png',
-  [10, 448, 506, 24, 180]
+  [10, 448, 506, 24, 180],
 );
 V.set('animate_exports/images_syncswim/BoundBitmap.png', [10, 625, 94, 72, 72]);
 V.set(
   'animate_exports/images_syncswim/ButtonPress.png',
-  [10, 608, 207, 12, 12]
+  [10, 608, 207, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/ButtonPressmiss.png',
-  [10, 608, 222, 12, 12]
+  [10, 608, 222, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/ButtonPresssuccess.png',
-  [10, 608, 237, 12, 12]
+  [10, 608, 237, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/ButtonPresssuccess0001.png',
-  [10, 728, 269, 12, 12]
+  [10, 728, 269, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/CircleBorder.png',
-  [10, 709, 49, 28, 28]
+  [10, 709, 49, 28, 28],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0000.png',
-  [10, 495, 303, 60, 76]
+  [10, 495, 303, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0002.png',
-  [10, 558, 309, 60, 76]
+  [10, 558, 309, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0007.png',
-  [10, 621, 309, 60, 76]
+  [10, 621, 309, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0009.png',
-  [10, 684, 309, 60, 76]
+  [10, 684, 309, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0011.png',
-  [10, 419, 310, 60, 76]
+  [10, 419, 310, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0014.png',
-  [10, 0, 318, 60, 76]
+  [10, 0, 318, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/GrassFishies0016.png',
-  [10, 268, 324, 60, 76]
+  [10, 268, 324, 60, 76],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyDown0003_trim.png',
-  [10, 528, 533, 34, 55]
+  [10, 528, 533, 34, 55],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyDown0005_trim.png',
-  [10, 361, 546, 33, 44]
+  [10, 361, 546, 33, 44],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyDown0015_trim.png',
-  [10, 528, 533, 34, 55]
+  [10, 528, 533, 34, 55],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyIdle0000_trim.png',
-  [10, 409, 506, 36, 54]
+  [10, 409, 506, 36, 54],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0001_trim.png',
-  [10, 569, 507, 36, 53]
+  [10, 569, 507, 36, 53],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0003_trim.png',
-  [10, 709, 0, 37, 46]
+  [10, 709, 0, 37, 46],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0004_trim.png',
-  [10, 704, 505, 37, 46]
+  [10, 704, 505, 37, 46],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0005_trim.png',
-  [10, 528, 482, 38, 48]
+  [10, 528, 482, 38, 48],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0012_trim.png',
-  [10, 255, 488, 38, 48]
+  [10, 255, 488, 38, 48],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0014_trim.png',
-  [10, 680, 554, 30, 53]
+  [10, 680, 554, 30, 53],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0015_trim.png',
-  [10, 298, 556, 29, 51]
+  [10, 298, 556, 29, 51],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyRight0016_trim.png',
-  [10, 713, 554, 29, 56]
+  [10, 713, 554, 29, 56],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyUp0003_trim.png',
-  [10, 111, 531, 35, 55]
+  [10, 111, 531, 35, 55],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyUp0005_trim.png',
-  [10, 262, 539, 33, 56]
+  [10, 262, 539, 33, 56],
 );
 V.set(
   'animate_exports/images_syncswim/LuckyUp0015_trim.png',
-  [10, 149, 531, 35, 55]
+  [10, 149, 531, 35, 55],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0002_trim.png',
-  [10, 0, 507, 36, 54]
+  [10, 0, 507, 36, 54],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0003_trim.png',
-  [10, 647, 554, 30, 57]
+  [10, 647, 554, 30, 57],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0004_trim.png',
-  [10, 564, 207, 41, 48]
+  [10, 564, 207, 41, 48],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0005_trim.png',
-  [10, 663, 505, 38, 46]
+  [10, 663, 505, 38, 46],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0007_trim.png',
-  [10, 608, 507, 36, 46]
+  [10, 608, 507, 36, 46],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0012_trim.png',
-  [10, 187, 532, 35, 46]
+  [10, 187, 532, 35, 46],
 );
 V.set(
   'animate_exports/images_syncswim/Luckyleft0015_trim.png',
-  [10, 225, 539, 34, 54]
+  [10, 225, 539, 34, 54],
 );
 V.set(
   'animate_exports/images_syncswim/OldManIdle0000_trim.png',
-  [10, 69, 275, 65, 92]
+  [10, 69, 275, 65, 92],
 );
 V.set(
   'animate_exports/images_syncswim/OldMandown0003_trim.png',
-  [10, 356, 207, 67, 91]
+  [10, 356, 207, 67, 91],
 );
 V.set(
   'animate_exports/images_syncswim/OldMandown0005_trim.png',
-  [10, 0, 183, 70, 87]
+  [10, 0, 183, 70, 87],
 );
 V.set(
   'animate_exports/images_syncswim/OldManleft0002_trim.png',
-  [10, 63, 370, 58, 93]
+  [10, 63, 370, 58, 93],
 );
 V.set(
   'animate_exports/images_syncswim/OldManleft0004_trim.png',
-  [10, 495, 207, 66, 93]
+  [10, 495, 207, 66, 93],
 );
 V.set(
   'animate_exports/images_syncswim/OldManleft0015_trim.png',
-  [10, 356, 301, 60, 93]
+  [10, 356, 301, 60, 93],
 );
 V.set(
   'animate_exports/images_syncswim/OldManright0002_trim.png',
-  [10, 482, 382, 58, 91]
+  [10, 482, 382, 58, 91],
 );
 V.set(
   'animate_exports/images_syncswim/OldManright0004_trim.png',
-  [10, 137, 275, 63, 88]
+  [10, 137, 275, 63, 88],
 );
 V.set(
   'animate_exports/images_syncswim/OldManup0003_trim.png',
-  [10, 137, 366, 59, 92]
+  [10, 137, 366, 59, 92],
 );
 V.set(
   'animate_exports/images_syncswim/OldManup0005_trim.png',
-  [10, 625, 169, 70, 92]
+  [10, 625, 169, 70, 92],
 );
 V.set(
   'animate_exports/images_syncswim/OtoDown_0003_trim.png',
-  [10, 426, 207, 66, 100]
+  [10, 426, 207, 66, 100],
 );
 V.set(
   'animate_exports/images_syncswim/OtoDown_0005_trim.png',
-  [10, 625, 0, 81, 91]
+  [10, 625, 0, 81, 91],
 );
 V.set(
   'animate_exports/images_syncswim/OtoDown_0006_trim.png',
-  [10, 543, 388, 58, 91]
+  [10, 543, 388, 58, 91],
 );
 V.set(
   'animate_exports/images_syncswim/OtoIdle0000_trim.png',
-  [10, 0, 397, 54, 107]
+  [10, 0, 397, 54, 107],
 );
 V.set(
   'animate_exports/images_syncswim/OtoLeft0003_trim.png',
-  [10, 57, 466, 51, 117]
+  [10, 57, 466, 51, 117],
 );
 V.set(
   'animate_exports/images_syncswim/OtoLeft0005_trim.png',
-  [10, 663, 388, 56, 114]
+  [10, 663, 388, 56, 114],
 );
 V.set(
   'animate_exports/images_syncswim/OtoRight0003_trim.png',
-  [10, 419, 389, 56, 114]
+  [10, 419, 389, 56, 114],
 );
 V.set(
   'animate_exports/images_syncswim/OtoRight0005_trim.png',
-  [10, 286, 207, 67, 114]
+  [10, 286, 207, 67, 114],
 );
 V.set(
   'animate_exports/images_syncswim/OtoRight0015_trim.png',
-  [10, 604, 388, 56, 116]
+  [10, 604, 388, 56, 116],
 );
 V.set(
   'animate_exports/images_syncswim/OtoUp0003_trim.png',
-  [10, 203, 275, 62, 113]
+  [10, 203, 275, 62, 113],
 );
 V.set(
   'animate_exports/images_syncswim/OtoUp0005_trim.png',
-  [10, 478, 476, 47, 129]
+  [10, 478, 476, 47, 129],
 );
 V.set(
   'animate_exports/images_syncswim/PortraitLucky.png',
-  [10, 388, 397, 22, 22]
+  [10, 388, 397, 22, 22],
 );
 V.set(
   'animate_exports/images_syncswim/SyncSwimGameNewBG.png',
-  [10, 0, 0, 320, 180]
+  [10, 0, 0, 320, 180],
 );
 V.set(
   'animate_exports/images_syncswim/Turtledown0003_trim.png',
-  [10, 199, 391, 55, 66]
+  [10, 199, 391, 55, 66],
 );
 V.set(
   'animate_exports/images_syncswim/Turtledown0005_trim.png',
-  [10, 361, 480, 45, 63]
+  [10, 361, 480, 45, 63],
 );
 V.set(
   'animate_exports/images_syncswim/Turtledown0015_trim.png',
-  [10, 199, 391, 55, 66]
+  [10, 199, 391, 55, 66],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleidle_trim.png',
-  [10, 124, 461, 53, 67]
+  [10, 124, 461, 53, 67],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleleft0003_trim.png',
-  [10, 698, 169, 47, 75]
+  [10, 698, 169, 47, 75],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleleft0005_trim.png',
-  [10, 257, 403, 53, 82]
+  [10, 257, 403, 53, 82],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleleft0015_trim.png',
-  [10, 698, 169, 47, 75]
+  [10, 698, 169, 47, 75],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleright0003_trim.png',
-  [10, 700, 94, 46, 70]
+  [10, 700, 94, 46, 70],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleright0005_trim.png',
-  [10, 331, 397, 54, 80]
+  [10, 331, 397, 54, 80],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleright0015_trim.png',
-  [10, 700, 94, 46, 70]
+  [10, 700, 94, 46, 70],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleup0003_trim.png',
-  [10, 199, 460, 53, 69]
+  [10, 199, 460, 53, 69],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleup0005_trim.png',
-  [10, 313, 480, 45, 73]
+  [10, 313, 480, 45, 73],
 );
 V.set(
   'animate_exports/images_syncswim/Turtleup0015_trim.png',
-  [10, 199, 460, 53, 69]
+  [10, 199, 460, 53, 69],
 );
 V.set(
   'animate_exports/images_syncswim/Uparrowbubbles0004.png',
-  [10, 73, 230, 66, 42]
+  [10, 73, 230, 66, 42],
 );
 V.set(
   'animate_exports/images_syncswim/Uparrowbubbles0005.png',
-  [10, 142, 230, 66, 42]
+  [10, 142, 230, 66, 42],
 );
 V.set(
   'animate_exports/images_syncswim/Uparrowbubbles0008.png',
-  [10, 211, 230, 66, 42]
+  [10, 211, 230, 66, 42],
 );
 V.set(
   'animate_exports/images_syncswim/Uparrowbubbles0010.png',
-  [10, 564, 264, 66, 42]
+  [10, 564, 264, 66, 42],
 );
 V.set(
   'animate_exports/images_syncswim/Uparrowbubbles0013.png',
-  [10, 633, 264, 66, 42]
+  [10, 633, 264, 66, 42],
 );
 V.set(
   'animate_exports/images_syncswim/Uparrowbubbles0016.png',
-  [10, 0, 273, 66, 42]
+  [10, 0, 273, 66, 42],
 );
 V.set('animate_exports/images_syncswim/arrowdown.png', [10, 331, 324, 19, 23]);
 V.set('animate_exports/images_syncswim/arrowleft.png', [10, 702, 269, 23, 19]);
@@ -37361,43 +37316,43 @@ V.set('animate_exports/images_syncswim/arrowright.png', [10, 722, 388, 23, 19]);
 V.set('animate_exports/images_syncswim/arrowup.png', [10, 331, 350, 19, 23]);
 V.set(
   'animate_exports/images_syncswim/buttonlongleft.png',
-  [10, 268, 275, 12, 12]
+  [10, 268, 275, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/buttonlongleftmiss.png',
-  [10, 728, 284, 12, 12]
+  [10, 728, 284, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/buttonlongmid.png',
-  [10, 268, 290, 12, 12]
+  [10, 268, 290, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/buttonlongmidmiss.png',
-  [10, 702, 291, 12, 12]
+  [10, 702, 291, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/buttonlongright.png',
-  [10, 268, 305, 12, 12]
+  [10, 268, 305, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/buttonlongrightmiss.png',
-  [10, 331, 376, 12, 12]
+  [10, 331, 376, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/buttonlongrightsuccess.png',
-  [10, 313, 403, 12, 12]
+  [10, 313, 403, 12, 12],
 );
 V.set(
   'animate_exports/images_syncswim/discoball0000.png',
-  [10, 73, 183, 68, 44]
+  [10, 73, 183, 68, 44],
 );
 V.set(
   'animate_exports/images_syncswim/discoball0005.png',
-  [10, 144, 183, 68, 44]
+  [10, 144, 183, 68, 44],
 );
 V.set(
   'animate_exports/images_syncswim/discoball0010.png',
-  [10, 215, 183, 68, 44]
+  [10, 215, 183, 68, 44],
 );
 V.set('animate_exports/images_syncswim/dotlarge.png', [10, 709, 80, 7, 7]);
 V.set('animate_exports/images_syncswim/dotsmall.png', [10, 740, 49, 4, 4]);
@@ -37405,19 +37360,19 @@ V.set('animate_exports/images_syncswim/koifish0000.png', [10, 323, 0, 148, 66]);
 V.set('animate_exports/images_syncswim/koifish0008.png', [10, 474, 0, 148, 66]);
 V.set(
   'animate_exports/images_syncswim/koifish0016.png',
-  [10, 323, 69, 148, 66]
+  [10, 323, 69, 148, 66],
 );
 V.set(
   'animate_exports/images_syncswim/koifishspotted0000.png',
-  [10, 474, 69, 148, 66]
+  [10, 474, 69, 148, 66],
 );
 V.set(
   'animate_exports/images_syncswim/koifishspotted0008.png',
-  [10, 323, 138, 148, 66]
+  [10, 323, 138, 148, 66],
 );
 V.set(
   'animate_exports/images_syncswim/koifishspotted0016.png',
-  [10, 474, 138, 148, 66]
+  [10, 474, 138, 148, 66],
 );
 V.set('animate_exports/images_syncswim/spark.png', [10, 728, 247, 17, 19]);
 var An = function (b) {
@@ -37541,7 +37496,7 @@ var Bn = function (b) {
     Qc(b, 'ended', !1, {});
   },
   Cn = function (b) {
-    var g = !getLocalStorageItem('MUTED', !1);
+    var g = !th('MUTED', !1);
     b.ha.muted = !g;
   };
 var Dn = function () {
@@ -37562,7 +37517,7 @@ Dn.prototype.load = function (b) {
     if (1 == a.ha) {
       g.tb.style.background = '#000';
       m = '/logos/2020/kitsune/rc7/' + b + '.mp4';
-      if (m in g.Ob) return (k = g.Ob[m]), (g.ha = k), a.return(k);
+      if (m in g.Ob) return ((k = g.Ob[m]), (g.ha = k), a.return(k));
       c = new An();
       g.ha = c;
       g.Ob[m] = c;
@@ -37695,9 +37650,9 @@ var On = function (b) {
             Gd(g) ||
             ('function' === typeof r.Promise && g instanceof r.Promise)
           )
-            (k = !0), (b.fe = !0);
+            ((k = !0), (b.fe = !0));
         } catch (d) {
-          (g = d), (b.Ob = !0), On(b) || (m = !0);
+          ((g = d), (b.Ob = !0), On(b) || (m = !0));
         }
     }
     b.Ea = g;
@@ -37844,12 +37799,12 @@ X.prototype.disable = function () {
   this.fe = !1;
 };
 X.prototype.tick = function () {};
-var PresetLocation = function (dimension, room, warpPoint) {
-  this.name = dimension;
-  this.ha = void 0 === room ? null : room;
-  this.Ea = void 0 === warpPoint ? null : warpPoint;
+var $n = function (b, g, m) {
+  this.name = b;
+  this.ha = void 0 === g ? null : g;
+  this.Ea = void 0 === m ? null : m;
 };
-PresetLocation.prototype.toString = function () {
+$n.prototype.toString = function () {
   var b = this.name;
   this.ha && (b += ':' + this.ha);
   this.Ea && (b += '@' + this.Ea);
@@ -37866,10 +37821,10 @@ var ao = function (b) {
     } else if (1 == k.length) b = k[0];
     else throw Error('M`' + b);
     k = b.split(':');
-    if (2 == k.length) (b = k[0]), (g = k[1]);
+    if (2 == k.length) ((b = k[0]), (g = k[1]));
     else if (1 == k.length) b = k[0];
     else throw Error('N`' + b);
-    return new PresetLocation(b, g, m);
+    return new $n(b, g, m);
   },
   bo = function (b, g, m) {
     m = void 0 === m ? [] : m;
@@ -37894,9 +37849,9 @@ var co = function (b) {
         ha(
           b.jw.map(function (g) {
             return g();
-          })
-        )
-      )
+          }),
+        ),
+      ),
     ).then(function () {
       Vn(b.SH);
       b.eA = !0;
@@ -37942,15 +37897,15 @@ var Pj = function (b, g) {
     k = void 0 === k ? !1 : k;
     if (g instanceof createjs.Bitmap) g.tickEnabled = !1;
     else if (g instanceof createjs.Text)
-      (b = Bh[Gg] || 0.66),
+      ((b = Bh[Gg] || 0.66),
         g.size || (g.size = parseInt(g.font.split(' ')[0], 10)),
-        (m = Ch || 'modern' == getLocalStorageItem('FONT', 'retro')),
+        (m = Ch || 'modern' == th('FONT', 'retro')),
         (g.font =
           Math.round(g.size * b) +
           'px' +
           (m ? ' Sans-Serif' : ' PixelMplus10, Sans-Serif')),
         g.Ea || (g.Ea = g.lineHeight),
-        (g.lineHeight = g.Ea * b);
+        (g.lineHeight = g.Ea * b));
     else {
       k && g.advance && g.advance(0);
       if (g.T && !g.ec) {
@@ -37967,7 +37922,7 @@ var Pj = function (b, g) {
                   'number' == typeof a[c].x &&
                   void 0 !== a[c].y &&
                   'number' == typeof a[c].y
-                    ? getCoordinates(a[c].x, a[c].y)
+                    ? B(a[c].x, a[c].y)
                     : a[c];
               var h = new Je[d](n);
               g.ec.set(h.constructor, h);
@@ -38008,10 +37963,10 @@ var Pj = function (b, g) {
   fo = function (b, g) {
     if (g.ec)
       for (var m = p(g.ec.keys()), k = m.next(); !k.done; k = m.next())
-        (k = k.value),
+        ((k = k.value),
           g.ec.get(k).jJ &&
             (b.$e.get(k) || b.$e.set(k, []),
-            b.$e.get(k).includes(g) || b.$e.get(k).push(g));
+            b.$e.get(k).includes(g) || b.$e.get(k).push(g)));
   };
 bo.prototype.aw = function (b) {
   this.Ea.gotoAndStop(b);
@@ -38068,7 +38023,7 @@ var jo = function (b) {
     return 'overworld' == b || 'interior' == b;
   },
   lo = function (b) {
-    return !!getLocalStorageItem(b + '_VIDEO_SEEN', !1);
+    return !!th(b + '_VIDEO_SEEN', !1);
   },
   mo = function (b) {
     return jo(b) ? b + 'intro' : '';
@@ -38146,7 +38101,7 @@ var po = [5, 6, 7, 8, 9, 11, 12, 16],
     for (
       window.google && window.google.log
         ? window.google.log('doodle', m)
-        : undefined;
+        : Bf(m);
       0 < to.length;
 
     )
@@ -38201,10 +38156,10 @@ function Ao(b) {
   );
 }
 var Bo = function (b) {
-    return getLocalStorageItem(b + '_score', null);
+    return th(b + '_score', null);
   },
   Co = function (b) {
-    return getLocalStorageItem(b + '_rating', 0);
+    return th(b + '_rating', 0);
   },
   Do = function (b, g) {
     b = zo[b];
@@ -38212,17 +38167,17 @@ var Bo = function (b) {
       ? g < b.zt
         ? 3
         : g < b.At
-        ? 2
-        : g < b.xt
-        ? 1
-        : 0
+          ? 2
+          : g < b.xt
+            ? 1
+            : 0
       : g > b.zt
-      ? 3
-      : g > b.At
-      ? 2
-      : g > b.xt
-      ? 1
-      : 0;
+        ? 3
+        : g > b.At
+          ? 2
+          : g > b.xt
+            ? 1
+            : 0;
   },
   Eo = function () {
     for (var b = p(Yg), g = b.next(); !g.done; g = b.next())
@@ -38240,12 +38195,12 @@ var Bo = function (b) {
       ('points' == zo[b].type && Bo(b) < g) ||
       ('time' == zo[b].type && (null == Bo(b) || Bo(b) > g))
     )
-      setLocalStorageItem(b + '_score', g), (k = !0);
+      (uh(b + '_score', g), (k = !0));
     if (0 >= m) return k;
-    Co(b) < m && setLocalStorageItem(b + '_rating', m);
-    var c = Number.parseInt(getLocalStorageItem('SUBMITTED_SCORES', 0), 10);
-    setLocalStorageItem('SUBMITTED_SCORES', c + m);
-    c = $g.get(getLocalStorageItem('PLAYER_TEAM', ''));
+    Co(b) < m && uh(b + '_rating', m);
+    var c = Number.parseInt(th('SUBMITTED_SCORES', 0), 10);
+    uh('SUBMITTED_SCORES', c + m);
+    c = $g.get(th('PLAYER_TEAM', ''));
     b = Zg.get(b);
     var a = Dg('submitScoreUrl', void 0);
     a &&
@@ -38261,7 +38216,7 @@ var Bo = function (b) {
         },
         'POST',
         JSON.stringify({ team: c, event: b, score: Math.trunc(m) }),
-        { 'content-type': 'application/json' }
+        { 'content-type': 'application/json' },
       );
     xo(g, m, k);
     return k;
@@ -38300,9 +38255,9 @@ var Bo = function (b) {
               var d = h;
               if (d) {
                 var e = Io(d.GlobalScoresTotal);
-                setLocalStorageItem(
+                uh(
                   'CACHED_LEADERBOARD',
-                  JSON.stringify({ timestamp: Date.now(), data: e })
+                  JSON.stringify({ timestamp: Date.now(), data: e }),
                 );
                 k(e);
               } else k(Jo());
@@ -38311,13 +38266,13 @@ var Bo = function (b) {
             }
           else k(Jo());
         },
-        'GET'
+        'GET',
       );
     });
   };
 function Ho(b) {
   b = void 0 === b ? !1 : b;
-  var g = getLocalStorageItem('CACHED_LEADERBOARD', void 0);
+  var g = th('CACHED_LEADERBOARD', void 0);
   if (g) {
     try {
       g = JSON.parse(g);
@@ -38416,24 +38371,19 @@ var No = new Map([
       g = m.KI;
       var k = m.CN;
       if (0 < b.length && g.ec.get(wi).CN) {
-        var c = getLocalizedString('ARIA_BUTTON_SELECTED').replace(
-          '{{}}',
-          g.ec.get(wi).CN
-        );
+        var c = L('ARIA_BUTTON_SELECTED').replace('{{}}', g.ec.get(wi).CN);
         m.u4 ? (So(c), So(k)) : (So(k), So(c));
         g.ec.has(zi) &&
           ((m = g.ec.get(wi).CN),
           (g = g.text.text),
-          g == getLocalizedString('MAPPING_LABEL')
-            ? So(getLocalizedString('ARIA_PRESS_TO_MAP').replace('{{}}', m))
+          g == L('MAPPING_LABEL')
+            ? So(L('ARIA_PRESS_TO_MAP').replace('{{}}', m))
             : So(
-                getLocalizedString('ARIA_CURRENT_MAPPING')
-                  .replace('{{}}', m)
-                  .replace('{{}}', g)
+                L('ARIA_CURRENT_MAPPING').replace('{{}}', m).replace('{{}}', g),
               ));
-        1 < b.length && So(getLocalizedString('ARIA_OTHER_OPTIONS'));
-        So(getLocalizedString('ARIA_SELECT_OPTION'));
-      } else k && (So(k), So(getLocalizedString('ARIA_NO_OPTIONS')));
+        1 < b.length && So(L('ARIA_OTHER_OPTIONS'));
+        So(L('ARIA_SELECT_OPTION'));
+      } else k && (So(k), So(L('ARIA_NO_OPTIONS')));
     }
   };
 var Uo = function (b) {
@@ -38441,49 +38391,47 @@ var Uo = function (b) {
   this.Ob = null;
 };
 q(Uo, bo);
-var showText = function (b, text, textOptions, k) {
-    textOptions = void 0 === textOptions ? {} : textOptions;
+var Wo = function (b, g, m, k) {
+    m = void 0 === m ? {} : m;
     k = void 0 === k ? !0 : k;
     b.Ob && (go(b.Ob), (b.Ob = null));
-    var c = textOptions.size || 60,
-      a = textOptions.scale || 2,
-      n = textOptions.nA || getCoordinates(480, 540 * 0.28),
-      h = textOptions.duration || 2e3;
+    var c = m.size || 60,
+      a = m.scale || 2,
+      n = m.nA || B(480, 540 * 0.28),
+      h = m.duration || 2e3;
     b.Ob = new createjs.MovieClip();
     b.Ob.mouseEnabled = !1;
-    if (textOptions.shadow) {
-      var d = Vo(b, text, c, textOptions.shadow);
+    if (m.shadow) {
+      var d = Vo(b, g, c, m.shadow);
       d.alpha = 0.8;
       d.y += c / 12;
     }
-    textOptions.outline &&
-      (Vo(b, text, c, textOptions.outline).outline =
-        2 * textOptions.outlinePixels || 2);
-    Vo(b, text, c, textOptions.color || '#fff');
-    k && So(text);
+    m.outline && (Vo(b, g, c, m.outline).outline = 2 * m.bA || 2);
+    Vo(b, g, c, m.color || '#fff');
+    k && So(g);
     Qj(b, b.Ob, b.Ea);
-    b.Ob.cache(-text.length * c, 2 * -c, text.length * c * 2, 4 * c);
+    b.Ob.cache(-g.length * c, 2 * -c, g.length * c * 2, 4 * c);
     Dj(b.Ob, n);
-    'scale' == textOptions.type
+    'scale' == m.type
       ? ((b.Ob.scaleX = a),
         (b.Ob.scaleY = a),
         createjs.Tween.get(b.Ob)
           .to({ scaleX: 1, scaleY: 1 }, 500, createjs.Ease.quintOut)
           .wait(h)
           .to({ alpha: 0 }, 300))
-      : 'scroll_right' == textOptions.type
-      ? ((text = b.Ob.x),
-        (b.Ob.x -= 1e3),
-        createjs.Tween.get(b.Ob)
-          .to({ x: text }, 400, createjs.Ease.cubicOut)
-          .wait(h)
-          .to({ x: text + 1e3 }, 300, createjs.Ease.cubicIn))
-      : ((text = b.Ob.x),
-        (b.Ob.x += 1e3),
-        createjs.Tween.get(b.Ob)
-          .to({ x: text }, 400, createjs.Ease.cubicOut)
-          .wait(h)
-          .to({ x: text - 1e3 }, 300, createjs.Ease.cubicIn));
+      : 'scroll_right' == m.type
+        ? ((g = b.Ob.x),
+          (b.Ob.x -= 1e3),
+          createjs.Tween.get(b.Ob)
+            .to({ x: g }, 400, createjs.Ease.cubicOut)
+            .wait(h)
+            .to({ x: g + 1e3 }, 300, createjs.Ease.cubicIn))
+        : ((g = b.Ob.x),
+          (b.Ob.x += 1e3),
+          createjs.Tween.get(b.Ob)
+            .to({ x: g }, 400, createjs.Ease.cubicOut)
+            .wait(h)
+            .to({ x: g - 1e3 }, 300, createjs.Ease.cubicIn));
   },
   Vo = function (b, g, m, k) {
     g = new createjs.Text(g, m + 'px PixelMplus10', k);
@@ -38500,10 +38448,9 @@ Xo.prototype.tick = function () {
   var b = this.ha.Lc.fm.name,
     g = oo(b);
   b &&
-    !getLocalStorageItem(b + '_TUTORIAL_SEEN', !1) &&
+    !th(b + '_TUTORIAL_SEEN', !1) &&
     g &&
-    (setLocalStorageItem(b + '_TUTORIAL_SEEN', !0),
-    openScreen(this.ha.Lc.ha, g));
+    (uh(b + '_TUTORIAL_SEEN', !0), Yo(this.ha.Lc.ha, g));
   this.disable();
 };
 var Zo = function (b, g) {
@@ -38516,38 +38463,38 @@ Zo.prototype.tick = function () {
   for (var b = p(this.tb), g = b.next(); !g.done; g = b.next())
     io(this.ha, g.value).disable();
   if (90 == this.Ea)
-    showText(this.ha.Lc.Ea, '3', {
+    (Wo(this.ha.Lc.Ea, '3', {
       size: 100,
       shadow: '#222',
       outline: '#aaa',
-      outlinePixels: 2,
+      bA: 2,
       type: 'scroll_left',
     }),
-      A.X5.play();
+      A.X5.play());
   else if (60 == this.Ea)
-    showText(this.ha.Lc.Ea, '2', {
+    (Wo(this.ha.Lc.Ea, '2', {
       size: 100,
       shadow: '#222',
       outline: '#aaa',
-      outlinePixels: 2,
+      bA: 2,
       type: 'scroll_left',
     }),
-      A.X5.play();
+      A.X5.play());
   else if (30 == this.Ea)
-    showText(this.ha.Lc.Ea, '1', {
+    (Wo(this.ha.Lc.Ea, '1', {
       size: 100,
       shadow: '#222',
       outline: '#aaa',
-      outlinePixels: 2,
+      bA: 2,
       type: 'scroll_left',
     }),
-      A.X5.play();
+      A.X5.play());
   else if (0 == this.Ea) {
-    showText(this.ha.Lc.Ea, getLocalizedString('GO'), {
+    Wo(this.ha.Lc.Ea, L('GO'), {
       size: 100,
       shadow: '#222',
       outline: '#aaa',
-      outlinePixels: 2,
+      bA: 2,
       type: 'scroll_left',
     });
     A.Sxa.play();
@@ -38629,8 +38576,7 @@ var cp = function (b) {
       (b = m.ec.get(Le)),
       (c = m.ec.get(M)),
       (b.RA = k),
-      (c.velocity =
-        'champ' == k ? getCoordinates(0, -13) : getCoordinates(0, -10)),
+      (c.velocity = 'champ' == k ? B(0, -13) : B(0, -10)),
       Fj(m, g));
   },
   fp = function (b, g, m, k) {
@@ -38687,7 +38633,7 @@ gp.prototype.tick = function () {
           m = k.ec.get(Qe);
           var c = Gj(k),
             a = N(k);
-          a = getCoordinates(a.x - c.x, a.y - c.y);
+          a = B(a.x - c.x, a.y - c.y);
           c = a.x - c.width;
           a = 320 + a.x;
           var n = ph(30, 290);
@@ -38702,7 +38648,7 @@ gp.prototype.tick = function () {
               n = a;
           }
           m.left = 160 > n;
-          Fj(k, getCoordinates(n, ph(g.Jc, g.Ob)));
+          Fj(k, B(n, ph(g.Jc, g.Ob)));
         }
         g.lA = g.ha;
       }
@@ -38735,7 +38681,7 @@ ip.prototype.tick = function () {
       k = g.ec.get(Qe),
       c = N(g);
     c = ((8 + c.y) / 80) * Math.pow(b.mA, 0.8) * 0.8;
-    m.velocity = getCoordinates(k.left ? c : -c, 0);
+    m.velocity = B(k.left ? c : -c, 0);
     'fan' == k.type && (m.velocity = He(m.velocity, 0.5));
     k = Gj(g);
     ((k.x < -k.width - 5 && 0 > m.velocity.x) ||
@@ -38760,7 +38706,7 @@ jp.prototype.tick = function () {
       0 == k.aP.length &&
         'player' == k.RA &&
         0 == c.aY.alpha &&
-        ((k = N(m)), (k.y = 40), dp(b.ha, k, getLocalizedString('MISS')));
+        ((k = N(m)), (k.y = 40), dp(b.ha, k, L('MISS')));
       go(m);
     }
     k = p(g);
@@ -38778,7 +38724,7 @@ var kp = function (b, g, m) {
       n = Q(b.ha, Ne).ec.get(Ne),
       h = Q(b.ha, Me).ec.get(Me),
       d = Q(b.ha, Oe).ec.get(Oe);
-    if ('bomb' == k.type) lp(b, N(m), k.RA), go(g);
+    if ('bomb' == k.type) (lp(b, N(m), k.RA), go(g));
     else {
       var e = '';
       'player' == k.RA
@@ -38789,13 +38735,11 @@ var kp = function (b, g, m) {
       switch (c.type) {
         case 'obstacle':
           if ('pierce' == k.type || 'explosive' == k.type)
-            (d = 50 * k.aP.length), (e = '' + d), go(m);
+            ((d = 50 * k.aP.length), (e = '' + d), go(m));
           else {
             A.Yva.play();
             m = N(m);
-            'player' == k.RA &&
-              m &&
-              dp(b.ha, m, getLocalizedString('BLOCKED'), k.RA);
+            'player' == k.RA && m && dp(b.ha, m, L('BLOCKED'), k.RA);
             k.aP = [];
             go(g);
             return;
@@ -38825,10 +38769,10 @@ var kp = function (b, g, m) {
           go(m);
           break;
         case 'explosive':
-          (c = N(m)),
+          ((c = N(m)),
             go(m),
             lp(b, c, k.RA),
-            'pierce' != k.type && 'explosive' != k.type && go(g);
+            'pierce' != k.type && 'explosive' != k.type && go(g));
       }
       A.Wva.play();
       'player' == k.RA ? (h.DH += d) : 'champ' == k.RA && (h.II += d);
@@ -38848,7 +38792,7 @@ var kp = function (b, g, m) {
       m = b.ha.find(Qe);
       m = p(m);
       for (a = m.next(); !a.done; a = m.next())
-        (a = a.value), Ej(a) && g && 35 > C(N(a).sub(g)) && kp(b, c, a);
+        ((a = a.value), Ej(a) && g && 35 > C(N(a).sub(g)) && kp(b, c, a));
       m = Pj(b.ha, b.ha.ha.PIa);
       k && g && (Qj(b.ha, m, k), Fj(m, g));
       go(c);
@@ -38909,10 +38853,7 @@ np.prototype.tick = function () {
       if (
         ((c = g.ec.get(mi)), c || ((c = new mi()), g.ec.set(mi, c)), 0 >= k.l2)
       ) {
-        if (
-          ((a = getCoordinates(Math.round(ph(40, 280)), 169.2)),
-          20 < C(a.sub(m)))
-        )
+        if (((a = B(Math.round(ph(40, 280)), 169.2)), 20 < C(a.sub(m))))
           switch (
             ((c.g5 = a),
             (c.speed = 2.5 * Math.pow(b.mA, 0.5)),
@@ -38929,7 +38870,7 @@ np.prototype.tick = function () {
             default:
               k.l2 = 90 / Math.pow(b.mA, 1.5);
           }
-      } else k.l2--, Nj(g, 'shoot', this.ha), g.cZ.gotoAndStop(0);
+      } else (k.l2--, Nj(g, 'shoot', this.ha), g.cZ.gotoAndStop(0));
   }
 };
 var op = function () {
@@ -38943,12 +38884,12 @@ op.prototype.tick = function () {
     k = this.ha.Lc.Dk.ha,
     c = 2;
   c += (c * m.Pt) / 45;
-  g.velocity = He(getCoordinates(k.x, 0), c);
+  g.velocity = He(B(k.x, 0), c);
   0 == k.x
     ? Nj(b, 'idle', this.ha)
     : 0 < k.x
-    ? Nj(b, 'right', this.ha)
-    : Nj(b, 'left', this.ha);
+      ? Nj(b, 'right', this.ha)
+      : Nj(b, 'left', this.ha);
   m.lA = Math.max(0, m.lA - 1);
   this.ha.Lc.Dk.tb[4] &&
     0 == m.lA &&
@@ -38975,16 +38916,12 @@ pp.prototype.tick = function () {
       k.lA = 9999999;
       c.lA = 9999999;
       bp(this, b.DH, m);
-      showText(
-        this.ha.Lc.Ea,
-        getLocalizedString(0 < g ? 'YOU_WIN' : 'YOICHI_WINS'),
-        {
-          size: 80,
-          shadow: '#111',
-          outline: '#555',
-          outlinePixels: 2,
-        }
-      );
+      Wo(this.ha.Lc.Ea, L(0 < g ? 'YOU_WIN' : 'YOICHI_WINS'), {
+        size: 80,
+        shadow: '#111',
+        outline: '#555',
+        bA: 2,
+      });
     }
   }
 };
@@ -39020,7 +38957,7 @@ sp.prototype.tick = function () {
   b = p(b);
   for (var m = b.next(); !m.done; m = b.next()) {
     m = m.value;
-    var k = getCoordinates(m.ec.get(M).velocity);
+    var k = B(m.ec.get(M).velocity);
     if (k && !(0 >= C(k))) {
       for (var c = p(g), a = c.next(); !a.done; a = c.next()) {
         var n = a.value;
@@ -39030,10 +38967,10 @@ sp.prototype.tick = function () {
             d = Gj(n);
           if (null != d) {
             if ((n = Gj(m)))
-              (d.x += a.x - n.width - n.x),
+              ((d.x += a.x - n.width - n.x),
                 (d.y += a.y - n.height - n.y),
                 (d.width += n.width),
-                (d.height += n.height);
+                (d.height += n.height));
             if (d.contains(h.x, h.y)) {
               n = d.x;
               var e = d.x + d.width,
@@ -39069,7 +39006,7 @@ var up = [],
     var m = document,
       k =
         'mousedown mouseout touchstart mouseup mousemove touchend touchmove contextmenu keypress keydown keyup'.split(
-          ' '
+          ' ',
         );
     Array.isArray(k) || (k && (up[0] = k.toString()), (k = up));
     for (var c = 0; c < k.length; c++) {
@@ -39084,7 +39021,7 @@ var up = [],
       function (g, m) {
         this.ha.hasOwnProperty(m) && Nc(g);
       },
-      b
+      b,
     );
     b.ha = {};
   };
@@ -39143,10 +39080,10 @@ var Bp = function () {
     b.Xi = !k && el();
     b.Bd = !0;
     if (b.Ob || b.tb)
-      sg(document.body, 'margin', '0'),
+      (sg(document.body, 'margin', '0'),
         sg(b.ha, 'overflow', 'visible', 'width', '100%', 'height', '100%'),
         (document.body.scrollLeft = 0),
-        Ec(window, 'scroll', Ep, !0);
+        Ec(window, 'scroll', Ep, !0));
   };
 yp.prototype.close = function () {
   this.ik = !0;
@@ -39175,7 +39112,7 @@ yp.prototype.update = function () {
             d = (g - f) / 2 + f;
             var u = (m - e) / 2;
             v += 'rotate(90deg)';
-          } else (d = (g - e) / 2), (u = (m - f) / 2);
+          } else ((d = (g - e) / 2), (u = (m - f) / 2));
           n = this.Jc ? n : e;
           h = this.Jc ? h : f;
           wg(a, 'TransformOrigin', '0 0');
@@ -39191,7 +39128,7 @@ yp.prototype.update = function () {
             'left',
             d + 'px',
             'top',
-            u + 'px'
+            u + 'px',
           );
         } else $f() && sg(a, 'height', m + 'px');
       }
@@ -39208,7 +39145,7 @@ yp.prototype.update = function () {
           sg(
             document.body,
             'width',
-            Math.min(document.body.scrollWidth, g) + 'px'
+            Math.min(document.body.scrollWidth, g) + 'px',
           ),
         document.body.clientWidth > g && sg(document.body, 'width', g + 'px'));
       sg(this.ha, 'height', '100%', 'width', '100%');
@@ -39252,7 +39189,7 @@ var Hp = function (b) {
 q(Jp, X);
 Jp.prototype.tick = function () {
   var b = this.ha.Lc.Dk;
-  b.Ea[5] && ((b.Ea[5] = !1), openScreen(this.ha.Lc.ha, 'pause'));
+  b.Ea[5] && ((b.Ea[5] = !1), Yo(this.ha.Lc.ha, 'pause'));
 };
 var Kp = function () {
   X.apply(this, arguments);
@@ -39262,9 +39199,7 @@ Kp.prototype.tick = function () {
   var b = this.ha.Lc.Dk;
   b.Ea[5] &&
     ((b.Ea[5] = !1),
-    getLocalStorageItem('TUTORIAL_DONE', !1)
-      ? openCompassMenu(this.ha.Lc.ha)
-      : openScreen(this.ha.Lc.ha, 'skip'));
+    th('TUTORIAL_DONE', !1) ? Lp(this.ha.Lc.ha) : Yo(this.ha.Lc.ha, 'skip'));
 };
 var Mp = function () {
   X.apply(this, arguments);
@@ -39282,8 +39217,8 @@ Mp.prototype.tick = function () {
         si(g, function (m) {
           var k = m.ec.get(jf).Gib,
             c = b.ha.Lc.Dk;
-          setMapPinPos(m, He(c.ha, k));
-          setMapPinPos(g, c.fe.fe);
+          Aj(m, He(c.ha, k));
+          Aj(g, c.fe.fe);
         }))
       : (g.visible = !1));
 };
@@ -39339,13 +39274,11 @@ Rp.prototype.Cw = function (b) {
   var g = this;
   if (b.ec.get(lf))
     b.button.on('click', function () {
-      openScreen(g.ha.Lc.ha, 'pause');
+      Yo(g.ha.Lc.ha, 'pause');
     });
   if (b.ec.get(mf))
     b.button.on('click', function () {
-      getLocalStorageItem('TUTORIAL_DONE', !1)
-        ? openCompassMenu(g.ha.Lc.ha)
-        : openScreen(g.ha.Lc.ha, 'skip');
+      th('TUTORIAL_DONE', !1) ? Lp(g.ha.Lc.ha) : Yo(g.ha.Lc.ha, 'skip');
     });
   if (b.ec.get(nf))
     b.button.on('click', function () {
@@ -39356,8 +39289,8 @@ var Sp = function (b) {
     return b.ec && b.ec.has(Wh)
       ? b.ec.get(Wh).pva
       : b.visible
-      ? N(b).y
-      : -999999999999999;
+        ? N(b).y
+        : -999999999999999;
   },
   Tp = function (b) {
     if (!b.ec) return N(b).y;
@@ -39416,7 +39349,7 @@ Xp.prototype.tick = function () {
       m.speed &&
       ((g = m.g5.sub(g)),
       (b.velocity = C(g) > m.speed ? Ie(g, m.speed) : g),
-      0.01 > C(b.velocity) && (b.velocity = getCoordinates(0, 0)));
+      0.01 > C(b.velocity) && (b.velocity = B(0, 0)));
   });
 };
 var Yp = function () {
@@ -39440,7 +39373,7 @@ Zp.prototype.tick = function () {
     var g = 1440;
     g = void 0 === g ? 0 : g;
     var m = b.localToGlobal(0, 0);
-    m = null != m ? getCoordinates(m) : getCoordinates(NaN, NaN);
+    m = null != m ? B(m) : B(NaN, NaN);
     g = Hj(Ug, g).contains(m.x, m.y);
     g || go(b);
   });
@@ -39468,9 +39401,7 @@ aq.prototype.tick = function () {
       (k.G4 = function () {
         var c = Pj(b.ha, m.ifa),
           a = g.ec.get(aj);
-        a
-          ? setMapPinPos(c, getCoordinates(g.x, g.y - a.z))
-          : setMapPinPos(c, getCoordinates(g.x, g.y));
+        a ? Aj(c, B(g.x, g.y - a.z)) : Aj(c, B(g.x, g.y));
         g.parent && Qj(b.ha, c, g.parent);
       });
     k.tick();
@@ -39532,12 +39463,12 @@ gq.prototype.tick = function () {
       var m = fq(g, [ci, bi]),
         k;
       if ((k = m))
-        (k = Jj(g)),
+        ((k = Jj(g)),
           (k =
             k.includes('n') &&
             k.includes('s') &&
             k.includes('e') &&
-            k.includes('w'));
+            k.includes('w')));
       k && ((m = m.ec.get(bi).direction), Lj(g, m));
     }
 };
@@ -39566,7 +39497,7 @@ iq.prototype.tick = function () {
     if (((g = g.value), g.visible)) {
       var m;
       if ((m = fq(g, [ci, bi])))
-        (m = Jj(g)), (m = m.includes('walk') && m.includes('idle'));
+        ((m = Jj(g)), (m = m.includes('walk') && m.includes('idle')));
       m &&
         (0 < C(this.ha.Lc.Dk.ha)
           ? Nj(g, 'walk', this.ha)
@@ -39583,7 +39514,7 @@ jq.prototype.tick = function () {
   for (var g = b.next(); !g.done; g = b.next())
     if (((g = g.value), g.visible)) {
       var m = vi(g, aj, 3);
-      m && ((m = m.ec.get(aj)), Dj(g, getCoordinates(0, -m.z)));
+      m && ((m = m.ec.get(aj)), Dj(g, B(0, -m.z)));
     }
 };
 var kq = function () {
@@ -39594,7 +39525,7 @@ kq.prototype.tick = function () {
   Y(this.ha, M, function (b) {
     var g = b.ec.get(M),
       m = Cj(b);
-    Dj(b, getCoordinates(m.x + g.velocity.x, m.y + g.velocity.y));
+    Dj(b, B(m.x + g.velocity.x, m.y + g.velocity.y));
   });
 };
 var lq = function (b) {
@@ -39658,7 +39589,7 @@ var nq = function (b) {
       b.Xi.style.opacity = 1 - b.Ob.alpha;
     });
 };
-var oq = getCoordinates(0, -27),
+var oq = B(0, -27),
   pq = function (b, g) {
     b = ch(g.n4, b, g.ZO);
     return -Math.floor((b - g.ZO) / 16);
@@ -39734,20 +39665,19 @@ vq.prototype.tick = function () {
     var m = yq(b, g),
       k = g.ec.get($e);
     if ('grab_cooldown' == k.mode)
-      (m = g.ec.get($e)),
-        (g.ec.get(M).velocity = getCoordinates(0, 0)),
+      ((m = g.ec.get($e)),
+        (g.ec.get(M).velocity = B(0, 0)),
         zq(g, m.j2),
         m.Zaa--,
         0 >= m.Zaa && (m.mode = 'hang_on_hold'),
-        (m.OO = Number.MAX_SAFE_INTEGER);
+        (m.OO = Number.MAX_SAFE_INTEGER));
     else if ('hang_on_hold' == k.mode) {
       m = g.ec.get($e);
       var c = g.ec.get(M),
         a = b.ha.Lc.Dk.ha;
-      c.velocity = getCoordinates(0, 0);
+      c.velocity = B(0, 0);
       zq(g, m.j2);
-      b.ha.Lc.Dk.Ea[4] &&
-        ((c.velocity = getCoordinates(1.5 * a.x, -7)), xq(b, g));
+      b.ha.Lc.Dk.Ea[4] && ((c.velocity = B(1.5 * a.x, -7)), xq(b, g));
       0.84 < a.y && xq(b, g);
     } else if ('jump' == k.mode) {
       c = g.ec.get($e);
@@ -39778,7 +39708,7 @@ vq.prototype.tick = function () {
         ? ((m = g.ec.get($e)),
           (n = g.ec.get(bi)),
           (c = g.ec.get(M)),
-          (c.velocity = getCoordinates(0, 0)),
+          (c.velocity = B(0, 0)),
           (a = b.ha.Lc.Dk.ha),
           0 < C(a)
             ? ((c.velocity = He(a, 2)),
@@ -39791,7 +39721,7 @@ vq.prototype.tick = function () {
           (m.Uaa = 0 < C(a)),
           (m.j2 = null),
           b.ha.Lc.Dk.Ea[4] &&
-            ((c.velocity = getCoordinates(1.5 * a.x, -7)),
+            ((c.velocity = B(1.5 * a.x, -7)),
             xq(b, g),
             (m.OO = g.y),
             (m.v4 = rq(zj(g), b.ha.Ea, [Se]))))
@@ -39814,7 +39744,7 @@ vq.prototype.tick = function () {
           a === m.v4 &&
             m.OO !== Number.MAX_SAFE_INTEGER &&
             m.OO + c.velocity.y >= g.y &&
-            setMapPinPos(g, getCoordinates(zj(g).x, m.OO)),
+            Aj(g, B(zj(g).x, m.OO)),
           (m.v4 = null),
           (m.OO = Number.MAX_SAFE_INTEGER))
         : 'ground' === m.mode && (m.mode = 'jump'));
@@ -39877,7 +39807,7 @@ Aq.prototype.tick = function () {
       m.S1 = !0;
       m.delay = m.nva;
     }
-    b.ec.get(M).velocity = getCoordinates(0, -4);
+    b.ec.get(M).velocity = B(0, -4);
     g.mode = 'fall';
     A.sEa.play();
     A.Xha.play();
@@ -39890,15 +39820,15 @@ Aq.prototype.tick = function () {
     43 < m.altitude
       ? (g = 3)
       : 25 < m.altitude
-      ? (g = 2)
-      : 15 < m.altitude && (g = 1);
+        ? (g = 2)
+        : 15 < m.altitude && (g = 1);
     m = Pj(this.ha, this.ha.ha.MA);
     var k = Q(this.ha, $e),
       c = Q(this.ha, Vh);
     Qj(this.ha, m, c);
     c = (Math.random() - 0.5) * [300, 300, 300, 300][g];
     c += (0 > c ? -1 : 1) * [60, 30, 0, 0][g];
-    Fj(m, N(k).sub(getCoordinates(c, 300)));
+    Fj(m, N(k).sub(B(c, 300)));
     b.Xaa = [60, 50, 40, 30][g];
   }
 };
@@ -39913,7 +39843,7 @@ var Bq = function (b) {
               createjs.Tween.get(g, { override: !0, useTicks: !0 }).to(
                 { alpha: 0, y: m.ZO + 180 },
                 30,
-                createjs.Ease.getPowIn(2.2)
+                createjs.Ease.getPowIn(2.2),
               ),
               (m.O4 = m.Nib)))
           : 0 < m.O4 &&
@@ -39928,8 +39858,8 @@ var Bq = function (b) {
       Fj(
         g,
         m.MW.add(
-          Ie(m.Ugb, ((Math.sin(m.sM * Math.PI * 2) + 1) / 2) * m.distance)
-        )
+          Ie(m.Ugb, ((Math.sin(m.sM * Math.PI * 2) + 1) / 2) * m.distance),
+        ),
       );
     });
     Y(b.ha, Xe, function (g) {
@@ -39937,7 +39867,7 @@ var Bq = function (b) {
       null === m.MW && (m.MW = N(g));
       m.sM = (m.sM + m.speed * Sg) % 1;
       var k = m.Jgb ? 1 - m.sM : m.sM;
-      k = getCoordinates(Math.sin(k * Math.PI * 2), Math.cos(k * Math.PI * 2));
+      k = B(Math.sin(k * Math.PI * 2), Math.cos(k * Math.PI * 2));
       k = Ie(k, m.radius);
       Fj(g, m.MW.add(k));
     });
@@ -39988,27 +39918,19 @@ Eq.prototype.tick = function () {
     var b = Q(this.ha, bf).ec.get(bf),
       g = Q(this.ha, $e);
     if (rq(zj(g), this.ha.Ea, [Te]))
-      showText(this.ha.Lc.Ea, getLocalizedString('YOU_WIN'), {
-        size: 80,
-        shadow: '#222',
-        outlinePixels: 2,
-      }),
+      (Wo(this.ha.Lc.Ea, L('YOU_WIN'), { size: 80, shadow: '#222', bA: 2 }),
         (b = pq(N(g).y, Q(this.ha, Re).ec.get(Re))),
         bp(this, b, 3),
         (g.ec.get($e).Uaa = !1),
-        (g.ec.get(M).velocity = getCoordinates(0, 0));
+        (g.ec.get(M).velocity = B(0, 0)));
     else if (0 > b.u2) {
-      showText(this.ha.Lc.Ea, getLocalizedString('TIMES_UP'), {
-        size: 80,
-        shadow: '#222',
-        outlinePixels: 2,
-      });
+      Wo(this.ha.Lc.Ea, L('TIMES_UP'), { size: 80, shadow: '#222', bA: 2 });
       b = pq(N(g).y, Q(this.ha, Re).ec.get(Re));
       var m = 0;
       60 < b ? (m = 2) : 30 < b && (m = 1);
       bp(this, b, m);
       g.ec.get($e).Uaa = !1;
-      g.ec.get(M).velocity = getCoordinates(0, 0);
+      g.ec.get(M).velocity = B(0, 0);
     }
   }
 };
@@ -40033,14 +39955,14 @@ Fq.prototype.tick = function () {
 var Gq = function (b, g, m) {
     var k = N(g),
       c = m.localToLocal(480, 270, b);
-    c = getCoordinates(k.x - c.x, k.y - c.y);
+    c = B(k.x - c.x, k.y - c.y);
     k = b.localToLocal(0, 0, m);
     m = b.localToLocal(c.x, c.y, m);
     g = g.ec.get(aj);
-    g = getCoordinates(m.x - k.x, m.y - k.y - (g ? 0.6 * g.z * 3 : 0));
+    g = B(m.x - k.x, m.y - k.y - (g ? 0.6 * g.z * 3 : 0));
     0.1 > Math.abs(g.x) && (g.x = 0);
     0.1 > Math.abs(g.y) && (g.y = 0);
-    return getCoordinates(b.x - g.x, b.y - g.y);
+    return B(b.x - g.x, b.y - g.y);
   },
   Hq = function () {
     X.apply(this, arguments);
@@ -40064,7 +39986,7 @@ Iq.prototype.tick = function () {
     m = C(g.nA.sub(zj(b)));
   (m = Math.min(g.ahb * m, g.speed) / m) &&
     g.Kea &&
-    ((m = gh(zj(b), m, g.nA)), setMapPinPos(b, m));
+    ((m = gh(zj(b), m, g.nA)), Aj(b, m));
   m = b.globalToLocal(0, 0);
   b = b.globalToLocal(960, 540);
   b = new createjs.Rectangle(m.x, m.y, b.x - m.x, b.y - m.y);
@@ -40078,7 +40000,7 @@ Jq.prototype.uw = function (b) {
   if (b.ec.has(Xh)) {
     var g = Q(this.ha, Yh),
       m = this.ha.Ea;
-    g && ((g = Gq(b, g, m)), setMapPinPos(b, g));
+    g && ((g = Gq(b, g, m)), Aj(b, g));
   }
 };
 var Kq = function (b) {
@@ -40130,8 +40052,7 @@ Lq.prototype.Cw = function (b) {
   var g = this;
   b.ec.has(oi) &&
     b.addEventListener('tick', function () {
-      b.currentFrame + 1 >= b.totalFrames &&
-        Mq(g.ha.Lc, new PresetLocation('overworld'));
+      b.currentFrame + 1 >= b.totalFrames && Mq(g.ha.Lc, new $n('overworld'));
     });
 };
 var Nq = function () {
@@ -40142,10 +40063,10 @@ Nq.prototype.Cw = function (b) {
   var g = this;
   b.ec.has(yi) &&
     (b.addEventListener('close', function () {
-      return Mq(g.ha.Lc, new PresetLocation('overworld'));
+      return Mq(g.ha.Lc, new $n('overworld'));
     }),
     b.addEventListener('skip', function () {
-      return Mq(g.ha.Lc, new PresetLocation('overworld'));
+      return Mq(g.ha.Lc, new $n('overworld'));
     }));
 };
 var Oq = function (b, g, m) {
@@ -40194,7 +40115,7 @@ Qq.prototype.tick = function () {
         !n.done;
         c = { FH: c.FH, uZ: c.uZ }, n = a.next()
       )
-        (c.FH = n.value),
+        ((c.FH = n.value),
           (c.FH.cursor = 'pointer'),
           (c.uZ = c.FH.ec.get(wi)),
           c.FH.stop(),
@@ -40205,7 +40126,7 @@ Qq.prototype.tick = function () {
                 return function () {
                   return (m.KI = e.FH);
                 };
-              })(c)
+              })(c),
             ),
           c.FH.hasEventListener('mousedown') ||
             c.FH.addEventListener(
@@ -40214,7 +40135,7 @@ Qq.prototype.tick = function () {
                 return function () {
                   return (e.uZ.iJ = !0);
                 };
-              })(c)
+              })(c),
             ),
           c.FH.hasEventListener('pressup') ||
             c.FH.addEventListener(
@@ -40223,7 +40144,7 @@ Qq.prototype.tick = function () {
                 return function () {
                   return (e.uZ.iJ = !1);
                 };
-              })(c)
+              })(c),
             ),
           c.FH.hasEventListener('click') ||
             c.FH.addEventListener(
@@ -40233,21 +40154,21 @@ Qq.prototype.tick = function () {
                   g.dispatchEvent(e.uZ.eventId);
                   A.z8.play();
                 };
-              })(c)
-            );
+              })(c),
+            ));
       (m.KI && m.KI.visible) || (m.KI = Rq(g)[0]);
       To(g);
       k = p(k);
       for (n = k.next(); !n.done; n = k.next())
-        (n = n.value),
+        ((n = n.value),
           n.ec.get(wi).iJ
             ? n.gotoAndStop('down')
             : m.KI == n
-            ? n.gotoAndStop('focus')
-            : n.gotoAndStop('idle');
+              ? n.gotoAndStop('focus')
+              : n.gotoAndStop('idle'));
       if (b.Ea[4] && m.KI) {
         if ((n = m.KI.ec.get(wi)))
-          (b.Ea[4] = !1), g.dispatchEvent(n.eventId), A.z8.play();
+          ((b.Ea[4] = !1), g.dispatchEvent(n.eventId), A.z8.play());
       } else if (
         ((k = b.ha), (n = b.Bd), 0 < C(k) && (1 == n || (15 < n && 0 == n % 3)))
       ) {
@@ -40268,7 +40189,7 @@ Qq.prototype.tick = function () {
             }
           }
         else
-          Cj(h),
+          (Cj(h),
             (k = n.filter(function (e) {
               return e != h;
             })),
@@ -40276,7 +40197,7 @@ Qq.prototype.tick = function () {
               return Oq(h, f, d) - Oq(h, e, d);
             })),
             (n = Pq(h, n, d)),
-            0 < n.length && (m.KI = n[n.length - 1]);
+            0 < n.length && (m.KI = n[n.length - 1]));
         To(g, !0);
       }
     }
@@ -40312,7 +40233,7 @@ q(Tq, S);
 Tq.prototype.uw = function (b) {
   if (b.ec.has(ni)) {
     var g = b.ec.get(ni).id;
-    g = getLocalizedString(g);
+    g = L(g);
     b.text.text = g;
     'cutscene' == this.ha.Lc.fm.name && So(g);
   }
@@ -40345,15 +40266,15 @@ var Wq = function (b) {
   },
   Xq =
     'karasu ushi tengu trophyMaster coach oni racer momoDad locksmith grandpa blueOni redOni leader'.split(
-      ' '
+      ' ',
     ),
   Yq =
     'lucky inari otohime littleMonkey rainBoy convini TaroMom sleepyCat kijiKid gatekeeper birthdayKid crab momoMom momo dangoKid shiba otter snowOwl'.split(
-      ' '
+      ' ',
     ),
   Zq =
     'TaroMom Urashima arrowCollector bat bigCat birthdayKid birthdayMom blueOni coach convini crab dangoKid darkWolfie deer fish1 fish2 froggy gatekeeper grandpa hare inari invisibleOctopus kappa karasu kijiDad kijiKid kijimuna koma1 koma2 leaderBlue leaderGreen leaderRed leaderYellow littleMonkey locksmith lucky momoBird momoBlue momoDad momoDog momoMom momoMonkey momo momotaro monkeyBaker monkeyRetired noodleCook nova oniBaker oniDreamer otohime otter pango porcupine racerA racerB rainBoy redOni scroll seahorse shiba sister1 sister2 sister3 sleepingCat sleepyCat snowOwl statueArchery statueClimbing statueMarathon statueRugby statueSkate statueSwim statueTableTennis superMountainGirl tanooki tengu trainWorker traineeNoodle traineeRun trophyMaster ushi whiteOni wolfie yoichi youngArcher'.split(
-      ' '
+      ' ',
     ),
   $q = function (b) {
     var g = A.Gna;
@@ -40391,7 +40312,7 @@ ar.prototype.tick = function () {
   k.visible = !0;
   if (this.Ea >= this.text.length - 1)
     if (0 == this.node.U.length || bl(this.node))
-      (b.kV.y = m - 5), (b.kV.visible = !0);
+      ((b.kV.y = m - 5), (b.kV.visible = !0));
     else {
       k.visible = !1;
       k = this.getOptions();
@@ -40407,7 +40328,7 @@ ar.prototype.tick = function () {
             void 0 == this.tb[a - 1] ||
             this.tb[a - 1] == this.Ob[a - 1].length
           )
-            (n.visible = !0), (this.tb[a] = 0);
+            ((n.visible = !0), (this.tb[a] = 0));
           break;
         }
       }
@@ -40439,11 +40360,7 @@ var br = function (b) {
         g = k;
         break;
       }
-    return Zq.includes(g)
-      ? getLocalizedString(g)
-      : Zq.includes(b.V)
-      ? getLocalizedString(b.V)
-      : '';
+    return Zq.includes(g) ? L(g) : Zq.includes(b.V) ? L(b.V) : '';
   },
   cr = function (b, g, m) {
     b.V = g;
@@ -40482,14 +40399,13 @@ var br = function (b) {
       k = b.getOptions();
       b.tb = [0, 0, 0];
       for (c = 0; c < k.length; c++)
-        (a = k[c]),
+        ((a = k[c]),
           b.node.U[c] &&
             ((b.Ob[c] = Wq(b.node.U[c])),
             (a.text.text = ''),
             (a.ec.get(wi).CN = Wq(b.node.U[c]))),
-          (a.visible = !1);
-      b.node.tags.Dd &&
-        setLocalStorageItem(b.node.tags.Dd[0], b.node.tags.Dd[1]);
+          (a.visible = !1));
+      b.node.tags.Dd && uh(b.node.tags.Dd[0], b.node.tags.Dd[1]);
       yo(g, m);
     } else
       console.error('Dialog for NPC: ' + g + ' and Node: ' + m + ' not found.');
@@ -40498,12 +40414,12 @@ var br = function (b) {
     b.Ea < b.text.length - 1
       ? (b.Ea = b.text.length - 1)
       : (g = b.node.U[g])
-      ? cr(b, b.node.V, g.next)
-      : ((b = b.ha.Lc.Jc),
-        b.Lc.tb.enable(),
-        b.Lc.tb.sZ(),
-        b.disable(),
-        (b.Ea.alpha = 0));
+        ? cr(b, b.node.V, g.next)
+        : ((b = b.ha.Lc.Jc),
+          b.Lc.tb.enable(),
+          b.Lc.tb.sZ(),
+          b.disable(),
+          (b.Ea.alpha = 0));
   },
   er = function () {
     S.apply(this, arguments);
@@ -40567,8 +40483,8 @@ var jr = function (b) {
     var g = ir(b);
     b = Q(b, Bi);
     b = N(b);
-    setLocalStorageItem('PLAYER_LOC', g.ec.get(Ki).name);
-    setLocalStorageItem('PLAYER_POS', b.toJSON());
+    uh('PLAYER_LOC', g.ec.get(Ki).name);
+    uh('PLAYER_POS', b.toJSON());
   },
   ir = function (b) {
     var g = Q(b, Bi),
@@ -40585,25 +40501,25 @@ var jr = function (b) {
       })[0])
     ) {
       var k = Gj(b);
-      b = k ? getCoordinates(k.x + k.width / 2, k.y + k.height) : N(b);
+      b = k ? B(k.x + k.width / 2, k.y + k.height) : N(b);
       Fj(m, b);
     }
   },
-  teleportToLocation = function (b, location) {
+  mr = function (b, g) {
     var m = Q(b, [Bi, M]),
       k = b.find(Ki).filter(function (d) {
-        return d.ec.get(Ki).name == location;
+        return d.ec.get(Ki).name == g;
       })[0],
       c = Q(b, Xh);
     if (k && !createjs.Tween.hasActiveTweens(c)) {
       var a = Gj(k),
         n = N(m),
-        h = a ? getCoordinates(a.x + a.width / 2, a.y + a.height) : N(k);
+        h = a ? B(a.x + a.width / 2, a.y + a.height) : N(k);
       Rj(b.ha.T$, b, n).ec.set(ii, new ii());
       Fj(m, h);
       m.alpha = 0;
       k = Gq(c, m, b.Ea);
-      m.ec.get(M).velocity = getCoordinates(0, 0);
+      m.ec.get(M).velocity = B(0, 0);
       Nj(m, 'idle', b);
       io(b, lr).disable();
       c.ec.get(Xh).Kea = !1;
@@ -40612,7 +40528,7 @@ var jr = function (b) {
         .to({ x: k.x, y: k.y }, 30, createjs.Ease.quadInOut)
         .call(function () {
           m.alpha = 1;
-          var d = Rj(b.ha.T$, b, h.add(getCoordinates(0, 0.1)));
+          var d = Rj(b.ha.T$, b, h.add(B(0, 0.1)));
           d.gotoAndPlay(2);
           d.ec.set(ii, new ii());
           io(b, lr).enable();
@@ -40643,7 +40559,7 @@ var nr = function (b) {
         ((m = ao(g.name)),
         jo(m.name) &&
           null == m.ha &&
-          ((g = mo(m.name)), lo(g) || (m = new PresetLocation('video', g))),
+          ((g = mo(m.name)), lo(g) || (m = new $n('video', g))),
         jr(b.ha),
         Mq(b.ha.Lc, m));
     });
@@ -40686,14 +40602,16 @@ lr.prototype.tick = function () {
     0 < m.Rea
       ? m.Rea--
       : 0 < C(n)
-      ? a.Ea[4]
-        ? (Nj(g, 'roll', b.ha),
-          (m.Rea = 9),
-          (k.velocity = Ie(n, 5)),
-          (c.direction = d),
-          A.zoa.play())
-        : (Nj(g, 'walk', b.ha), (k.velocity = Ie(n, 3 * h)), (c.direction = d))
-      : (Nj(g, 'idle', b.ha), (k.velocity = getCoordinates(0, 0)));
+        ? a.Ea[4]
+          ? (Nj(g, 'roll', b.ha),
+            (m.Rea = 9),
+            (k.velocity = Ie(n, 5)),
+            (c.direction = d),
+            A.zoa.play())
+          : (Nj(g, 'walk', b.ha),
+            (k.velocity = Ie(n, 3 * h)),
+            (c.direction = d))
+        : (Nj(g, 'idle', b.ha), (k.velocity = B(0, 0)));
   });
 };
 var sr = function () {
@@ -40709,7 +40627,7 @@ sr.prototype.tick = function () {
         g.sort(function (m, k) {
           return k.GlobalScore - m.GlobalScore;
         });
-        setLocalStorageItem('FIRST_PLACE', ah[g[0].TeamId]);
+        uh('FIRST_PLACE', ah[g[0].TeamId]);
       }),
     (b.currentFrame = Math.max(b.currentFrame + 1, 0)));
 };
@@ -40763,7 +40681,7 @@ ur.prototype.tick = function () {
       var a = dh(b, N(c));
       a < k && ((m = c), (k = a));
     }
-    50 > k && So(getLocalizedString(m.ec.get(Hi).label));
+    50 > k && So(L(m.ec.get(Hi).label));
   }
 };
 var vr = function () {
@@ -40798,10 +40716,10 @@ wr.prototype.tick = function () {
   g &&
     k &&
     ((k = Gj(k, !0)),
-    (k = getCoordinates(k.x, k.y + k.height)),
+    (k = B(k.x, k.y + k.height)),
     (m = Math.min(
       ch(0, (m.x - k.x - 250) / 300, 1),
-      ch(0, (k.y - m.y) / 400, 1)
+      ch(0, (k.y - m.y) / 400, 1),
     )),
     (g.alpha *= 0.8),
     (g.alpha += 0.2 * m));
@@ -40815,9 +40733,8 @@ xr.prototype.uw = function (b) {
     b = this.ha.find(Ki);
     b = p(b);
     for (var g = b.next(); !g.done; g = b.next())
-      (g = g.value), g.ec.get(ei) || (g.alpha = 0);
-    (b = this.ha.Lc.fm.Ea || getLocalStorageItem('PLAYER_LOC', null)) &&
-      kr(this.ha, b);
+      ((g = g.value), g.ec.get(ei) || (g.alpha = 0));
+    (b = this.ha.Lc.fm.Ea || th('PLAYER_LOC', null)) && kr(this.ha, b);
   }
 };
 var yr = function () {
@@ -40860,7 +40777,7 @@ Ar.prototype.Cw = function (b) {
         var c = ao(k.name);
         if (jo(c.name) && null == c.ha) {
           var a = mo(c.name);
-          lo(a) || (c = new PresetLocation('video', a));
+          lo(a) || (c = new $n('video', a));
         }
         jr(g.ha);
         Mq(g.ha.Lc, c);
@@ -40884,7 +40801,7 @@ var Cr = function (b) {
     return new CANNON.Vec3(
       g.x + g.width / 2,
       g.y + g.height / 2,
-      (k ? m.z : 0) + (k ? b.height : 100) / 2
+      (k ? m.z : 0) + (k ? b.height : 100) / 2,
     );
   },
   Dr = function () {
@@ -40931,7 +40848,7 @@ Dr.prototype.tick = function () {
               [3, 5, 4, 2],
               [4, 5, 1, 0],
             ],
-            null
+            null,
           );
         } else u = new CANNON.Box(u.clone().scale(0.5));
         H.call(G, u);
@@ -40964,12 +40881,12 @@ Dr.prototype.tick = function () {
     var v = f.ec.get(Ui).Qs;
     if (v) {
       var u = f.ec.get(M);
-      u.velocity = getCoordinates(v.velocity.x / 30, v.velocity.y / 30);
+      u.velocity = B(v.velocity.x / 30, v.velocity.y / 30);
       u.QI = v.velocity.z / 30;
       u = Gj(f);
       var E = N(f);
-      u = getCoordinates(v.position.x, v.position.y).add(
-        E.sub(getCoordinates(u.x + u.width / 2, u.y + u.height / 2))
+      u = B(v.position.x, v.position.y).add(
+        E.sub(B(u.x + u.width / 2, u.y + u.height / 2)),
       );
       Fj(f, u);
       u = f.ec.get(aj);
@@ -40990,7 +40907,7 @@ Dr.prototype.tick = function () {
         d = new CANNON.Vec3(
           d.bi.position.x + d.ri.x,
           d.bi.position.y + d.ri.y,
-          d.bi.position.z + d.ri.z
+          d.bi.position.z + d.ri.z,
         );
         n.contacts.has(a) || n.contacts.set(a, new Yi(e));
         n.contacts.get(a).Qea.push(d);
@@ -41006,7 +40923,7 @@ Er.prototype.tick = function () {
     if (!b.ec.has(Ui) || !b.ec.has(ei)) {
       var g = b.ec.get(M).velocity,
         m = N(b);
-      m && Fj(b, getCoordinates(m.x + g.x, m.y + g.y));
+      m && Fj(b, B(m.x + g.x, m.y + g.y));
     }
   });
 };
@@ -41022,10 +40939,10 @@ Fr.prototype.tick = function () {
       var k = Gj(g);
       k = k
         ? [
-            getCoordinates(k.x, k.y),
-            getCoordinates(k.x + k.width, k.y),
-            getCoordinates(k.x, k.y + k.height),
-            getCoordinates(k.x + k.width, k.y + k.height),
+            B(k.x, k.y),
+            B(k.x + k.width, k.y),
+            B(k.x, k.y + k.height),
+            B(k.x + k.width, k.y + k.height),
           ]
         : [N(g)];
       g = 0;
@@ -41094,7 +41011,7 @@ Kr.prototype.Cw = function (b) {
   if (pi(b, [Gk, sk])) {
     var g = b.ec.get(sk);
     b.on('trigger', function () {
-      setLocalStorageItem(g.key, g.value);
+      uh(g.key, g.value);
     });
   }
 };
@@ -41107,7 +41024,7 @@ Lr.prototype.tick = function () {
   Y(this.ha, [tk, Gk], function (g) {
     var m = g.ec.get(Gk);
     g = g.ec.get(tk);
-    0 < m.CA.length && b.ha.Lc.Dk.Ea[4] && setLocalStorageItem(g.key, g.value);
+    0 < m.CA.length && b.ha.Lc.Dk.Ea[4] && uh(g.key, g.value);
   });
 };
 var Mr = function () {
@@ -41261,10 +41178,10 @@ Wr.prototype.tick = function () {
   0 < g.IN
     ? (g.IN--, Vi(b, 3))
     : 0 < g.lV
-    ? (g.lV--,
-      Vi(b, 3),
-      4 == g.lV && Qj(this.ha, Pj(this.ha, this.ha.ha.L1a), b))
-    : (Vi(b, 19), g.I4 ? k.VO++ : (k.VO = 0.9 * k.VO));
+      ? (g.lV--,
+        Vi(b, 3),
+        4 == g.lV && Qj(this.ha, Pj(this.ha, this.ha.ha.L1a), b))
+      : (Vi(b, 19), g.I4 ? k.VO++ : (k.VO = 0.9 * k.VO));
   0 < g.M4
     ? g.M4--
     : 0 == g.IN &&
@@ -41285,9 +41202,9 @@ Wr.prototype.tick = function () {
       (n = 0 == g.IN ? Math.pow(1 - a, 2) : 0),
       0 < b.ec.get(M).velocity.x &&
         ((b.ec.get(M).velocity.x *= n), (k.VO += a * a * 0.4)))
-    : (b.ec.get(M).velocity = getCoordinates(0, 0));
+    : (b.ec.get(M).velocity = B(0, 0));
   if (0 == C(c) || 0 < g.IN)
-    (m = 5 * ch(0, m.x / 320 - 0.1, 0.4)), (b.ec.get(M).velocity.x -= m);
+    ((m = 5 * ch(0, m.x / 320 - 0.1, 0.4)), (b.ec.get(M).velocity.x -= m));
   m = Ur(k.tI);
   0 < g.IN
     ? Kj(b, 'stumble')
@@ -41341,7 +41258,7 @@ Yr.prototype.tick = function () {
       5 > v.x &&
       ((n = Math.pow((6 - Math.abs(ch(-5, v.x + 1, 6))) / 9, 1.5)),
       (d = d * (1 - n) + a.tI * n));
-    n = getCoordinates(d * u, 0);
+    n = B(d * u, 0);
     (n = c
       .filter(function (P) {
         return !!Ej(P) && N(P).x > h.x;
@@ -41349,10 +41266,10 @@ Yr.prototype.tick = function () {
       .sort(function (P, K) {
         return N(P).x - N(K).x;
       })[0])
-      ? ((e = N(n).add(getCoordinates(0, e)).sub(h)),
+      ? ((e = N(n).add(B(0, e)).sub(h)),
         (u += 0.15 * Ie(e, 1).y),
         (n = Ie(e, Math.min(d * u, C(e)))))
-      : (n = Ie(getCoordinates(1, 0), 0.7 * d * u));
+      : (n = Ie(B(1, 0), 0.7 * d * u));
     m.I4 &&
       20 < E &&
       1.5 > Math.abs(v.y) &&
@@ -41396,8 +41313,8 @@ $r.prototype.tick = function () {
       Qj(this.ha, k, b);
       var c = k.ec.get(wf);
       's' == c.direction
-        ? Fj(k, getCoordinates(340, 20))
-        : 'n' == c.direction && Fj(k, getCoordinates(340, 160));
+        ? Fj(k, B(340, 20))
+        : 'n' == c.direction && Fj(k, B(340, 160));
     }
     this.Ea--;
     4.5 < g.tI &&
@@ -41405,7 +41322,7 @@ $r.prototype.tick = function () {
       ((this.Ea = qh(170, 200) * m),
       (g = Pj(this.ha, rh(this.ha.tb.OBSTACLES))),
       Qj(this.ha, g, b),
-      Fj(g, getCoordinates(340, qh(40, 140))));
+      Fj(g, B(340, qh(40, 140))));
   }
 };
 var as = function () {
@@ -41423,7 +41340,7 @@ as.prototype.tick = function () {
   for (var n = 0; n < a; n++) {
     var h = Pj(this.ha, this.ha.ha.Psa);
     Qj(this.ha, h, b);
-    Fj(h, getCoordinates(340 - qh(1, 10), qh(5, 175)));
+    Fj(h, B(340 - qh(1, 10), qh(5, 175)));
     h.alpha = m[g];
     h.scaleX = k[g];
     h.ec.get(M).velocity.x = c[g];
@@ -41461,16 +41378,16 @@ cs.prototype.tick = function () {
   });
   b = p(b);
   for (var g = b.next(); !g.done; g = b.next())
-    (g = g.value), go(g), Wa(this.cA, g);
+    ((g = g.value), go(g), Wa(this.cA, g));
   g = this.cA[this.cA.length - 1];
   var m = g.ec.get(yf).width;
   b = N(g).x + m;
   800 > b &&
     ((Vr(g, this.ha) + m) / 24 > this.ha.tb.TOTAL_METER
-      ? ds(this, this.ha.ha.ppa, getCoordinates(b, 0))
+      ? ds(this, this.ha.ha.ppa, B(b, 0))
       : ((g = g.ec.get(yf).end),
         (g = rh(this.Ea.get(g))),
-        ds(this, g, getCoordinates(b, 0))));
+        ds(this, g, B(b, 0))));
 };
 var ds = function (b, g, m) {
     var k = Q(b.ha, rf);
@@ -41489,54 +41406,48 @@ fs.prototype.tick = function () {
     g = Q(this.ha, rf).ec.get(rf);
   if (Vr(b, this.ha) / 24 > this.ha.tb.TOTAL_METER && !this.Ea) {
     Vi(b, 1);
-    b.ec.get(M).velocity = Ie(
-      getCoordinates(1, 0),
-      C(b.ec.get(M).velocity) + g.tI
-    );
+    b.ec.get(M).velocity = Ie(B(1, 0), C(b.ec.get(M).velocity) + g.tI);
     g.tI = 0;
     for (
       var m = this.ha.find(uf), k = p(m), c = k.next();
       !c.done;
       c = k.next()
     )
-      (c = c.value),
-        (c.ec.get(M).velocity = Ie(
-          getCoordinates(1, 0),
-          C(c.ec.get(M).velocity)
-        ));
+      ((c = c.value),
+        (c.ec.get(M).velocity = Ie(B(1, 0), C(c.ec.get(M).velocity))));
     m = m.filter(function (a) {
       return N(a).x > N(b).x;
     }).length;
     0 == m
-      ? showText(this.ha.Lc.Ea, getLocalizedString('FIRST_PLACE'), {
+      ? Wo(this.ha.Lc.Ea, L('FIRST_PLACE'), {
           size: 80,
           shadow: '#111',
           color: '#ffde38',
           outline: '#a18722',
-          outlinePixels: 2,
+          bA: 2,
         })
       : 1 == m
-      ? showText(this.ha.Lc.Ea, getLocalizedString('SECOND_PLACE'), {
-          size: 80,
-          shadow: '#111',
-          color: '#a1a4a6',
-          outline: '#5f6263',
-          outlinePixels: 2,
-        })
-      : 2 == m
-      ? showText(this.ha.Lc.Ea, getLocalizedString('THIRD_PLACE'), {
-          size: 80,
-          shadow: '#111',
-          color: '#b58657',
-          outline: '#6b4a29',
-          outlinePixels: 2,
-        })
-      : showText(this.ha.Lc.Ea, getLocalizedString('FINISH'), {
-          size: 80,
-          shadow: '#111',
-          outline: '#555',
-          outlinePixels: 2,
-        });
+        ? Wo(this.ha.Lc.Ea, L('SECOND_PLACE'), {
+            size: 80,
+            shadow: '#111',
+            color: '#a1a4a6',
+            outline: '#5f6263',
+            bA: 2,
+          })
+        : 2 == m
+          ? Wo(this.ha.Lc.Ea, L('THIRD_PLACE'), {
+              size: 80,
+              shadow: '#111',
+              color: '#b58657',
+              outline: '#6b4a29',
+              bA: 2,
+            })
+          : Wo(this.ha.Lc.Ea, L('FINISH'), {
+              size: 80,
+              shadow: '#111',
+              outline: '#555',
+              bA: 2,
+            });
     bp(this, g.tick, Math.max(0, 3 - m));
   }
 };
@@ -41597,7 +41508,7 @@ es.prototype.tick = function () {
           : ((d.cw.text = '-' + d.cw.text), (d.cw.color = '#c11')));
     e = 0 <= v && 5 > v ? 1 : 0;
     f = Cj(d);
-    Dj(d, gh(f, 0.5, getCoordinates(u, 0)));
+    Dj(d, gh(f, 0.5, B(u, 0)));
     d.alpha = eh(d.alpha, 0.5, e);
   }
   c.SO.alpha = ch(0, (k.tick - 45) / 30, 1);
@@ -41610,7 +41521,7 @@ gs.prototype.Cw = function (b) {
   if (pi(b, [rf])) {
     var g = Pj(this.ha, this.ha.ha.cka);
     Qj(this.ha, g, b);
-    Fj(g, getCoordinates(24 * this.ha.tb.TOTAL_METER + 20, 34));
+    Fj(g, B(24 * this.ha.tb.TOTAL_METER + 20, 34));
   }
 };
 var hs = function () {
@@ -41788,14 +41699,14 @@ var ls = function (b, g) {
       c
         ? ((c = m.Jc),
           a == c.ha
-            ? (a = getLocalizedString('MAPPING_LABEL'))
+            ? (a = L('MAPPING_LABEL'))
             : ((a = c.Ea[a]),
               0 == a.length
                 ? (a = '')
                 : ((a = c.Bd[a[0]]), ' ' == a && (a = 'Spacebar'))))
         : ((c = m.Ob),
           a == c.ha
-            ? (a = getLocalizedString('MAPPING_LABEL'))
+            ? (a = L('MAPPING_LABEL'))
             : ((a = c.Ea[a]),
               0 == a.length
                 ? (a = '')
@@ -41826,15 +41737,15 @@ q(ms, S);
 ms.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'controls' == b.ec.get(yi).id) {
-    Z(b, getLocalizedString('CONTROLS_MENU'));
-    b.MQ.text = getLocalizedString('CONTROLS');
+    Z(b, L('CONTROLS_MENU'));
+    b.MQ.text = L('CONTROLS');
     b.addEventListener(
       'click',
       function (c) {
         if (null != m.Jc.ha || null != m.Ob.ha)
-          c.stopImmediatePropagation(), (m.Jc.ha = null), (m.Ob.ha = null);
+          (c.stopImmediatePropagation(), (m.Jc.ha = null), (m.Ob.ha = null));
       },
-      !0
+      !0,
     );
     var m = this.ha.Lc.Dk,
       k = function (c, a, n, h) {
@@ -41847,25 +41758,25 @@ ms.prototype.uw = function (b) {
             if (h) {
               var e = m.Jc;
               null == e.ha && (e.ha = n);
-            } else (e = m.Ob), null == e.ha && (e.ha = n);
+            } else ((e = m.Ob), null == e.ha && (e.ha = n));
         });
-        Z(c, getLocalizedString(a));
+        Z(c, L(a));
       };
     b.addEventListener('back', function () {
       g.ha.Lc.ha.close();
     });
-    Z(b.back, getLocalizedString('BACK'));
+    Z(b.back, L('BACK'));
     b.addEventListener('okay', function () {
       g.ha.Lc.ha.close();
     });
-    Z(b.eY, getLocalizedString('CONFIRM'));
-    b.eY.label.text = getLocalizedString('CONFIRM');
+    Z(b.eY, L('CONFIRM'));
+    b.eY.label.text = L('CONFIRM');
     b.addEventListener('defaults', function () {
       Ph(m.Jc);
       Th(m.Ob);
     });
-    Z(b.gY, getLocalizedString('DEFAULTS'));
-    b.gY.label.text = getLocalizedString('DEFAULTS');
+    Z(b.gY, L('DEFAULTS'));
+    b.gY.label.text = L('DEFAULTS');
     k(b.KY, 'KEYBOARD_UP', 2, !0);
     k(b.HY, 'KEYBOARD_DOWN', 3, !0);
     k(b.IY, 'KEYBOARD_LEFT', 0, !0);
@@ -41890,10 +41801,10 @@ ns.prototype.uw = function (b) {
     b.addEventListener('back', function () {
       g.ha.Lc.ha.close();
     });
-    var m = createButton(b, 'back');
-    Z(m, getLocalizedString('CLOSE'));
-    b.title.text = getLocalizedString('LEADERBOARD');
-    b.PM.text = getLocalizedString('LOADING');
+    var m = xi(b, 'back');
+    Z(m, L('CLOSE'));
+    b.title.text = L('LEADERBOARD');
+    b.PM.text = L('LOADING');
   }
 };
 var os = function () {
@@ -41903,26 +41814,26 @@ q(os, S);
 os.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'newgame' == b.ec.get(yi).id) {
-    Z(b, getLocalizedString('NEW_GAME'));
-    b.title.text = getLocalizedString('NEW_GAME');
-    b.prompt.text = Dh(getLocalizedString('NEW_GAME_PROMPT'));
+    Z(b, L('NEW_GAME'));
+    b.title.text = L('NEW_GAME');
+    b.prompt.text = Dh(L('NEW_GAME_PROMPT'));
     b.addEventListener('no', function () {
       g.ha.Lc.ha.close();
     });
-    var m = createButton(b, 'no');
-    m.label.text = getLocalizedString('NO');
-    Z(m, getLocalizedString('NO'));
+    var m = xi(b, 'no');
+    m.label.text = L('NO');
+    Z(m, L('NO'));
     b.addEventListener('yes', function () {
       vh();
-      setSoundState();
-      Mq(g.ha.Lc, new PresetLocation('overworld'));
+      ps();
+      Mq(g.ha.Lc, new $n('overworld'));
       var k = g.ha.Lc.ha;
       k.Ob.splice(0, k.Ob.length);
       qs(k);
     });
-    b = createButton(b, 'yes');
-    b.label.text = getLocalizedString('YES');
-    Z(b, getLocalizedString('YES'));
+    b = xi(b, 'yes');
+    b.label.text = L('YES');
+    Z(b, L('YES'));
   }
 };
 var rs = function () {
@@ -41932,28 +41843,28 @@ q(rs, S);
 rs.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'pause' == b.ec.get(yi).id) {
-    Z(b, getLocalizedString('PAUSE_MENU'));
-    b.title.text = getLocalizedString('PAUSED');
-    var m = createButton(b, 'resume');
-    m.label.text = getLocalizedString('CONTINUE');
+    Z(b, L('PAUSE_MENU'));
+    b.title.text = L('PAUSED');
+    var m = xi(b, 'resume');
+    m.label.text = L('CONTINUE');
     Z(m, m.label.text);
-    m = createButton(b, 'how');
-    m.label.text = getLocalizedString('HOW_TO_PLAY');
+    m = xi(b, 'how');
+    m.label.text = L('HOW_TO_PLAY');
     Z(m, m.label.text);
-    m = createButton(b, 'restart');
-    m.label.text = getLocalizedString('RESTART');
+    m = xi(b, 'restart');
+    m.label.text = L('RESTART');
     Z(m, m.label.text);
-    m = createButton(b, 'quit');
-    m.label.text = getLocalizedString('QUIT');
+    m = xi(b, 'quit');
+    m.label.text = L('QUIT');
     Z(m, m.label.text);
     b.addEventListener('quit', function () {
-      Mq(g.ha.Lc, new PresetLocation('overworld'));
+      Mq(g.ha.Lc, new $n('overworld'));
       g.ha.Lc.ha.close();
     });
     b.addEventListener('how', function () {
       var k = g.ha.Lc.fm.name,
         c = oo(k);
-      c && k && openScreen(g.ha.Lc.ha, c);
+      c && k && Yo(g.ha.Lc.ha, c);
     });
     b.addEventListener('restart', function () {
       Mq(g.ha.Lc, g.ha.Lc.fm);
@@ -41970,7 +41881,7 @@ var vs = function (b) {
     return za(function (n) {
       switch (n.ha) {
         case 1:
-          return (m = 'string' === typeof b ? b : b.value), ra(n, ss(m), 2);
+          return ((m = 'string' === typeof b ? b : b.value), ra(n, ss(m), 2));
         case 2:
           var h;
           if (!(h = n.tb))
@@ -41990,7 +41901,7 @@ var vs = function (b) {
                       'top',
                       0,
                       'pointerEvents',
-                      'none'
+                      'none',
                     ),
                     document.body.appendChild(ts)),
                   (ts.value = b),
@@ -42007,7 +41918,7 @@ var vs = function (b) {
               v.removeAllRanges();
               v.addRange(f);
               try {
-                h.select(), h.setSelectionRange(0, h.value.length);
+                (h.select(), h.setSelectionRange(0, h.value.length));
               } catch (E) {}
               h.contentEditable = d;
               h.readOnly = e;
@@ -42057,8 +41968,8 @@ var vs = function (b) {
               },
               function () {
                 return !1;
-              }
-            )
+              },
+            ),
           )
         : g.return(!1);
     });
@@ -42076,7 +41987,7 @@ var vs = function (b) {
           b.onchange = function () {
             return m(ws(b));
           };
-        })
+        }),
       );
     });
   },
@@ -42090,7 +42001,7 @@ var vs = function (b) {
         return ra(
           g,
           navigator.permissions.query({ name: 'clipboard-write' }),
-          2
+          2,
         );
       }
       return g.return(b(g.tb));
@@ -42160,14 +42071,14 @@ q(Fs, S);
 Fs.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'results' == b.ec.get(yi).id) {
-    var m = createButton(b, 'overworld');
-    Z(m, getLocalizedString('OVERWORLD'));
-    m = createButton(b, 'replay');
-    Z(m, getLocalizedString('REPLAY'));
-    m = createButton(b, 'share');
-    Z(m, getLocalizedString('SHARE'));
-    b.title.text = getLocalizedString('RESULTS');
-    b.MO.text = getLocalizedString('HIGH_SCORE');
+    var m = xi(b, 'overworld');
+    Z(m, L('OVERWORLD'));
+    m = xi(b, 'replay');
+    Z(m, L('REPLAY'));
+    m = xi(b, 'share');
+    Z(m, L('SHARE'));
+    b.title.text = L('RESULTS');
+    b.MO.text = L('HIGH_SCORE');
     var k = function () {
       return (
         5 < b.MN.mV.currentFrame ||
@@ -42177,7 +42088,7 @@ Fs.prototype.uw = function (b) {
       );
     };
     b.addEventListener('overworld', function () {
-      k() && (Mq(g.ha.Lc, new PresetLocation('overworld')), g.ha.Lc.ha.close());
+      k() && (Mq(g.ha.Lc, new $n('overworld')), g.ha.Lc.ha.close());
     });
     b.addEventListener('replay', function () {
       k() && (Mq(g.ha.Lc, g.ha.Lc.fm), g.ha.Lc.ha.close());
@@ -42194,47 +42105,47 @@ q(Hs, S);
 Hs.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'settings' == b.ec.get(yi).id) {
-    Z(b, getLocalizedString('SETTINGS'));
-    b.WO.text = getLocalizedString('SETTINGS');
+    Z(b, L('SETTINGS'));
+    b.WO.text = L('SETTINGS');
     b.addEventListener('back', function () {
       g.ha.Lc.ha.close();
     });
-    var m = createButton(b, 'back');
-    Z(m, getLocalizedString('CLOSE'));
+    var m = xi(b, 'back');
+    Z(m, L('CLOSE'));
     b.addEventListener('newGame', function () {
-      openScreen(g.ha.Lc.ha, 'newgame');
+      Yo(g.ha.Lc.ha, 'newgame');
     });
-    m = createButton(b, 'newGame');
-    Z(m, getLocalizedString('NEW_GAME'));
-    m.text.text = getLocalizedString('NEW_GAME');
+    m = xi(b, 'newGame');
+    Z(m, L('NEW_GAME'));
+    m.text.text = L('NEW_GAME');
     b.addEventListener('soundOn', function () {
-      setLocalStorageItem('MUTED', !1);
-      setSoundState();
+      uh('MUTED', !1);
+      ps();
     });
-    m = createButton(b, 'soundOn');
-    m.text.text = getLocalizedString('SOUND_ON');
-    Z(m, getLocalizedString('SOUND_ON'));
-    b.KW.text = getLocalizedString('SOUND');
+    m = xi(b, 'soundOn');
+    m.text.text = L('SOUND_ON');
+    Z(m, L('SOUND_ON'));
+    b.KW.text = L('SOUND');
     b.addEventListener('soundOff', function () {
-      setLocalStorageItem('MUTED', !0);
-      setSoundState();
+      uh('MUTED', !0);
+      ps();
     });
-    m = createButton(b, 'soundOff');
-    m.text.text = getLocalizedString('SOUND_OFF');
-    Z(m, getLocalizedString('SOUND_OFF'));
-    b.UW.text = getLocalizedString('TEXT_STYLE');
+    m = xi(b, 'soundOff');
+    m.text.text = L('SOUND_OFF');
+    Z(m, L('SOUND_OFF'));
+    b.UW.text = L('TEXT_STYLE');
     b.addEventListener('textRetro', function () {
-      setLocalStorageItem('FONT', 'retro');
+      uh('FONT', 'retro');
     });
-    m = createButton(b, 'textRetro');
-    m.text.text = getLocalizedString('TEXT_STYLE_RETRO');
-    Z(m, getLocalizedString('TEXT_STYLE_RETRO'));
+    m = xi(b, 'textRetro');
+    m.text.text = L('TEXT_STYLE_RETRO');
+    Z(m, L('TEXT_STYLE_RETRO'));
     b.addEventListener('textModern', function () {
-      setLocalStorageItem('FONT', 'modern');
+      uh('FONT', 'modern');
     });
-    b = createButton(b, 'textModern');
-    b.text.text = getLocalizedString('TEXT_STYLE_MODERN');
-    Z(b, getLocalizedString('TEXT_STYLE_MODERN'));
+    b = xi(b, 'textModern');
+    b.text.text = L('TEXT_STYLE_MODERN');
+    Z(b, L('TEXT_STYLE_MODERN'));
   }
 };
 var Is = new Map([
@@ -42254,8 +42165,8 @@ Js.prototype.uw = function (b) {
   var g = this;
   b.ec.has(yi) &&
     'share' == b.ec.get(yi).id &&
-    (Z(b, getLocalizedString('SHARE_YOUR_SCORE')),
-    (b.label.text = getLocalizedString('SHARE_YOUR_SCORE')),
+    (Z(b, L('SHARE_YOUR_SCORE')),
+    (b.label.text = L('SHARE_YOUR_SCORE')),
     b.addEventListener('closeShare', function () {
       var m = g.ha.Lc.ha;
       m.Xi &&
@@ -42264,7 +42175,7 @@ Js.prototype.uw = function (b) {
         (m.Ea.NW.mouseEnabled = !0),
         (m.Ea.dA.mouseEnabled = !0));
     }),
-    Z(createButton(b, 'closeShare'), getLocalizedString('CLOSE')),
+    Z(xi(b, 'closeShare'), L('CLOSE')),
     b.addEventListener('facebook', function () {
       var m = Mo();
       Eg() ||
@@ -42277,7 +42188,7 @@ Js.prototype.uw = function (b) {
         Zb(m),
         vo(5));
     }),
-    Z(createButton(b, 'facebook'), getLocalizedString('SHARE_FB')),
+    Z(xi(b, 'facebook'), L('SHARE_FB')),
     b.addEventListener('twitter', function () {
       var m = Mo(),
         k = Ks(g);
@@ -42287,7 +42198,7 @@ Js.prototype.uw = function (b) {
         Zb('http://twitter.com/intent/tweet?' + m),
         vo(6));
     }),
-    Z(createButton(b, 'twitter'), getLocalizedString('SHARE_TW')),
+    Z(xi(b, 'twitter'), L('SHARE_TW')),
     b.addEventListener('mail', function () {
       var m = Mo(),
         k = Ks(g);
@@ -42301,30 +42212,30 @@ Js.prototype.uw = function (b) {
         c.href = k;
       }
     }),
-    Z(createButton(b, 'mail'), getLocalizedString('SHARE_EM')),
+    Z(xi(b, 'mail'), L('SHARE_EM')),
     b.addEventListener('srp', function () {
       var m = google.doodle ? google.doodle.url : '';
       m && zg(m, !0);
     }),
-    Z(createButton(b, 'srp'), getLocalizedString('SEARCH')),
+    Z(xi(b, 'srp'), L('SEARCH')),
     b.addEventListener('copy', function () {
       var m = Mo();
       m = zs(m);
       Es(m);
-      showText(g.ha.Lc.Ea, getLocalizedString('LINK_COPIED'), {
+      Wo(g.ha.Lc.Ea, L('LINK_COPIED'), {
         size: 30,
         outline: '#1b0a01',
         color: '#ece3ba',
-        outlinePixels: 4,
+        bA: 4,
       });
     }),
-    Z(createButton(b, 'copy'), getLocalizedString('SHARE_CP')));
+    Z(xi(b, 'copy'), L('SHARE_CP')));
 };
 var Ks = function (b) {
   var g = Is.get(b.ha.Lc.fm.name);
   return g && 0 != b.ha.Ea.dA.ig.pM
-    ? getLocalizedString(g).replace('{{}}', b.ha.Ea.dA.ig.text)
-    : getLocalizedString('SHARE_MSG');
+    ? L(g).replace('{{}}', b.ha.Ea.dA.ig.text)
+    : L('SHARE_MSG');
 };
 var Ls = function () {
   S.apply(this, arguments);
@@ -42333,48 +42244,48 @@ q(Ls, S);
 Ls.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'skip' == b.ec.get(yi).id) {
-    Z(b, getLocalizedString('SKIP_TUTORIAL'));
-    b.label.text = getLocalizedString('SKIP_TUTORIAL');
+    Z(b, L('SKIP_TUTORIAL'));
+    b.label.text = L('SKIP_TUTORIAL');
     b.addEventListener('no', function () {
       g.ha.Lc.ha.close();
     });
-    var m = createButton(b, 'no');
-    m.label.text = getLocalizedString('NO');
-    Z(m, getLocalizedString('NO'));
+    var m = xi(b, 'no');
+    m.label.text = L('NO');
+    Z(m, L('NO'));
     b.addEventListener('yes', function () {
-      setLocalStorageItem('TUTORIAL_BEGIN', !0);
-      setLocalStorageItem('TUTORIAL_DONE', !0);
+      uh('TUTORIAL_BEGIN', !0);
+      uh('TUTORIAL_DONE', !0);
       g.ha.Lc.ha.close();
       var k = g.ha.Lc.tb;
-      k && teleportToLocation(k, 'hub');
+      k && mr(k, 'hub');
     });
-    m = createButton(b, 'yes');
-    m.label.text = getLocalizedString('YES');
-    Z(m, getLocalizedString('YES'));
+    m = xi(b, 'yes');
+    m.label.text = L('YES');
+    Z(m, L('YES'));
     b.addEventListener('share', function () {
       bg() && !dg() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha);
     });
-    m = createButton(b, 'share');
-    m.label.label.text = getLocalizedString('SHARE');
-    Z(m, getLocalizedString('SHARE'));
+    m = xi(b, 'share');
+    m.label.label.text = L('SHARE');
+    Z(m, L('SHARE'));
     b.addEventListener('controls', function () {
-      openScreen(g.ha.Lc.ha, 'controls');
+      Yo(g.ha.Lc.ha, 'controls');
     });
-    m = createButton(b, 'controls');
-    m.label.label.text = getLocalizedString('CONTROLS');
-    Z(m, getLocalizedString('CONTROLS'));
+    m = xi(b, 'controls');
+    m.label.label.text = L('CONTROLS');
+    Z(m, L('CONTROLS'));
     b.addEventListener('leader', function () {
       qr(g.ha.Lc.ha);
     });
-    m = createButton(b, 'leader');
-    m.label.label.text = getLocalizedString('LEADERBOARD');
-    Z(m, getLocalizedString('LEADERBOARD'));
+    m = xi(b, 'leader');
+    m.label.label.text = L('LEADERBOARD');
+    Z(m, L('LEADERBOARD'));
     b.addEventListener('settings', function () {
-      openScreen(g.ha.Lc.ha, 'settings');
+      Yo(g.ha.Lc.ha, 'settings');
     });
-    b = createButton(b, 'settings');
-    b.label.label.text = getLocalizedString('SETTINGS');
-    Z(b, getLocalizedString('SETTINGS'));
+    b = xi(b, 'settings');
+    b.label.label.text = L('SETTINGS');
+    Z(b, L('SETTINGS'));
   }
 };
 var Ms = function () {
@@ -42384,37 +42295,37 @@ q(Ms, S);
 Ms.prototype.uw = function (b) {
   var g = this;
   if (b.ec.has(yi) && 'stats' == b.ec.get(yi).id) {
-    Z(b, getLocalizedString('STATS_MENU'));
-    b.label.text = getLocalizedString('CHAMPION_ISLAND');
+    Z(b, L('STATS_MENU'));
+    b.label.text = L('CHAMPION_ISLAND');
     b.addEventListener('close', function () {
       g.ha.Lc.ha.close();
     });
-    var m = createButton(b, 'close');
-    Z(m, getLocalizedString('CLOSE'));
+    var m = xi(b, 'close');
+    Z(m, L('CLOSE'));
     b.addEventListener('share', function () {
       bg() && !dg() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha);
     });
-    m = createButton(b, 'share');
-    m.label.label.text = getLocalizedString('SHARE');
-    Z(m, getLocalizedString('SHARE'));
+    m = xi(b, 'share');
+    m.label.label.text = L('SHARE');
+    Z(m, L('SHARE'));
     b.addEventListener('controls', function () {
-      openScreen(g.ha.Lc.ha, 'controls');
+      Yo(g.ha.Lc.ha, 'controls');
     });
-    m = createButton(b, 'controls');
-    m.label.label.text = getLocalizedString('CONTROLS');
-    Z(m, getLocalizedString('CONTROLS'));
+    m = xi(b, 'controls');
+    m.label.label.text = L('CONTROLS');
+    Z(m, L('CONTROLS'));
     b.addEventListener('leader', function () {
       qr(g.ha.Lc.ha);
     });
-    m = createButton(b, 'leader');
-    m.label.label.text = getLocalizedString('LEADERBOARD');
-    Z(m, getLocalizedString('LEADERBOARD'));
+    m = xi(b, 'leader');
+    m.label.label.text = L('LEADERBOARD');
+    Z(m, L('LEADERBOARD'));
     b.addEventListener('settings', function () {
-      openScreen(g.ha.Lc.ha, 'settings');
+      Yo(g.ha.Lc.ha, 'settings');
     });
-    m = createButton(b, 'settings');
-    m.label.label.text = getLocalizedString('SETTINGS');
-    Z(m, getLocalizedString('SETTINGS'));
+    m = xi(b, 'settings');
+    m.label.label.text = L('SETTINGS');
+    Z(m, L('SETTINGS'));
     m = {};
     for (
       var k = p([
@@ -42440,14 +42351,14 @@ Ms.prototype.uw = function (b) {
             g.ha.Lc.ha.close();
             var h = g.ha.Lc.tb;
             'overworld' == g.ha.Lc.fm.name && h
-              ? teleportToLocation(h, n.B2)
-              : Mq(g.ha.Lc, new PresetLocation('overworld', null, n.B2));
+              ? mr(h, n.B2)
+              : Mq(g.ha.Lc, new $n('overworld', null, n.B2));
           };
-        })(m)
+        })(m),
       );
-      a = createButton(b, c);
-      a.label.label.text = getLocalizedString(c.toUpperCase());
-      Z(a, getLocalizedString(c.toUpperCase()));
+      a = xi(b, c);
+      a.label.label.text = L(c.toUpperCase());
+      Z(a, L(c.toUpperCase()));
     }
   }
 };
@@ -42461,9 +42372,9 @@ Ns.prototype.uw = function (b) {
     b.addEventListener('start', function () {
       g.ha.Lc.ha.close();
     });
-    var m = createButton(b, 'start');
-    Z(m, getLocalizedString('OK'));
-    m.label.text = getLocalizedString('OK');
+    var m = xi(b, 'start');
+    Z(m, L('OK'));
+    m.label.text = L('OK');
     var k = (m = ''),
       c = '',
       a = '';
@@ -42547,16 +42458,16 @@ Ns.prototype.uw = function (b) {
         a = 'TUT_SWIM_ACTION';
         break;
       case 'tutSwimMobile':
-        (m = 'swim'),
+        ((m = 'swim'),
           (k = 'TUT_SWIM'),
           (c = 'TUT_SWIM_MOBILE_MOVE'),
-          (a = 'TUT_SWIM_ACTION');
+          (a = 'TUT_SWIM_ACTION'));
     }
-    b.title.text = getLocalizedString(m.toUpperCase());
-    b.Md.text = getLocalizedString('RULES');
-    b.Kd.text = Dh(getLocalizedString(k));
-    b.Id.text = Dh(getLocalizedString(c));
-    b.Jd.text = Dh(getLocalizedString(a));
+    b.title.text = L(m.toUpperCase());
+    b.Md.text = L('RULES');
+    b.Kd.text = Dh(L(k));
+    b.Id.text = Dh(L(c));
+    b.Jd.text = Dh(L(a));
     Z(b, [b.title.text, b.Kd.text, b.Id.text, b.Jd.text].join('. '));
   }
 };
@@ -42600,7 +42511,7 @@ Qs.prototype.tick = function () {
   qi(g, function (m) {
     if (m == g) return !1;
     if (!m.ec || m.parent != g) return !0;
-    if (m.ec.has(hi)) return wj(m, Ij(g, m, 0, !0, !0)), !0;
+    if (m.ec.has(hi)) return (wj(m, Ij(g, m, 0, !0, !0)), !0);
     if (
       m.ec.has(Ei) ||
       m.ec.has(Bi) ||
@@ -42694,14 +42605,14 @@ Us.prototype.uw = function (b) {
         !h.done;
         h = n.next()
       )
-        (h = h.value), b.removeChild(h), k.addChild(h), c++;
+        ((h = h.value), b.removeChild(h), k.addChild(h), c++);
       for (c = 0; c < g.a2; c++) {
         n = c * g.sva;
         var d = new createjs.MovieClip();
         d.addChild(k);
         var e = p(a);
         for (h = e.next(); !h.done; h = e.next())
-          (h = h.value), h.gotoAndStop && h.gotoAndStop(n);
+          ((h = h.value), h.gotoAndStop && h.gotoAndStop(n));
         d.cache(m.x, m.y, m.width, m.height);
         d.removeChild(k);
         d.tickEnabled = !1;
@@ -42726,7 +42637,7 @@ Vs.prototype.Cw = function (b) {
 };
 var Ws = ['0star', '1star', '2star', '3star'],
   Xs = ['ZERO_STARS', 'ONE_STAR', 'TWO_STARS', 'THREE_STARS'],
-  teamColors = new Map([
+  Ys = new Map([
     ['BLUE', '#60ADF7'],
     ['GREEN', '#6BF368'],
     ['RED', '#FF5A5A'],
@@ -42745,10 +42656,10 @@ var Ws = ['0star', '1star', '2star', '3star'],
     var g = parseInt((b / 30) % 60, 10);
     b = parseInt((b / 1800) % 60, 10);
     return 0 < b
-      ? getLocalizedString('TIME_IS_MIN_SEC')
+      ? L('TIME_IS_MIN_SEC')
           .replace('{{}}', b.toString())
           .replace('{{}}', g.toString())
-      : getLocalizedString('TIME_IS_SEC').replace('{{}}', g.toString());
+      : L('TIME_IS_SEC').replace('{{}}', g.toString());
   },
   ct = function (b) {
     bo.call(this, b);
@@ -42774,8 +42685,8 @@ ct.prototype.start = function () {
   ];
   this.Xi = null;
 };
-var openScreen = function (b, screenId) {
-    dt(b, screenId) && b.Ob.push(screenId);
+var Yo = function (b, g) {
+    dt(b, g) && b.Ob.push(g);
   },
   dt = function (b, g) {
     if (!yj(b.Ea, g)) return !1;
@@ -42804,8 +42715,8 @@ var qs = function (b) {
     uo('d3', b.Ea.currentLabel, !0);
     vo(108);
   },
-  openCompassMenu = function (b) {
-    openScreen(b, 'stats');
+  Lp = function (b) {
+    Yo(b, 'stats');
     b = b.Ea.NW;
     for (
       var g = p([
@@ -42831,52 +42742,43 @@ var qs = function (b) {
         : (c.text = '???');
       k.gotoAndStop(Ws[Co(m)]);
     }
-    let playerTeam = getLocalStorageItem(
-      'PLAYER_TEAM',
-      'NO_TEAM'
-    ).toUpperCase();
-    b.teamName.text = getLocalizedString(playerTeam);
-    b.teamName.color = teamColors.get(playerTeam);
-    (g = getLocalStorageItem('PLAYER_POS', null)) &&
+    g = th('PLAYER_TEAM', 'NO_TEAM').toUpperCase();
+    b.ON.text = L(g);
+    b.ON.color = Ys.get(g);
+    (g = th('PLAYER_POS', null)) &&
       g instanceof Object &&
-      ((g = getCoordinates(g)),
-      (g = getCoordinates(
-        fh($s.x, g.x, $s.x + $s.width),
-        fh($s.y, g.y, $s.y + $s.height)
-      )),
-      setMapPinPos(
+      ((g = B(g)),
+      (g = B(fh($s.x, g.x, $s.x + $s.width), fh($s.y, g.y, $s.y + $s.height))),
+      Aj(
         b.map.Lf,
-        getCoordinates(
+        B(
           eh(at.x, ch(0.1, g.x, 0.9), at.x + at.width),
-          eh(at.y, ch(0.1, g.y, 0.85), at.y + at.height)
-        )
+          eh(at.y, ch(0.1, g.y, 0.85), at.y + at.height),
+        ),
       ));
   },
   $o = function (b, g, m) {
     m = void 0 === m ? null : m;
-    var k = new PresetLocation(b.Lc.fm.name, b.Lc.fm.ha).toString();
+    var k = new $n(b.Lc.fm.name, b.Lc.fm.ha).toString();
     if (k) {
       var c = no(b.Lc.fm.name);
       null == m && (m = Do(k, g));
       var a = Go(k, g, m);
       if (3 == m) {
         if (!lo(c)) {
-          Mq(b.Lc, new PresetLocation('video', c));
+          Mq(b.Lc, new $n('video', c));
           return;
         }
         if (!lo('outro') && Eo()) {
-          Mq(b.Lc, new PresetLocation('video', 'outro'));
+          Mq(b.Lc, new $n('video', 'outro'));
           return;
         }
       }
-      openScreen(b, 'results');
+      Yo(b, 'results');
       var n = zo[k].type;
-      c = getLocalizedString('GAME_OVER') + '\n';
-      c += getLocalizedString(Xs[m]) + '\n';
-      c +=
-        'time' == n
-          ? bt(g)
-          : getLocalizedString('SCORE_IS').replace('{{}}', g.toString());
+      c = L('GAME_OVER') + '\n';
+      c += L(Xs[m]) + '\n';
+      c += 'time' == n ? bt(g) : L('SCORE_IS').replace('{{}}', g.toString());
       Z(b.Ea.dA, c);
       var h = function (e) {
         return 'time' == n ? lk(e) : Math.ceil(e);
@@ -42918,20 +42820,20 @@ var qs = function (b) {
       (b.Ea.dA.mouseEnabled = !1));
   },
   qr = function (b) {
-    openScreen(b, 'leaderboard');
+    Yo(b, 'leaderboard');
     var g = b.Ea.g2;
     Vj(g, 'loading').visible = !0;
     for (b = 0; 4 > b; b++)
-      (Vj(g, 'teamName' + b).visible = !1),
-        (Vj(g, 'teamScore' + b).visible = !1);
+      ((Vj(g, 'teamName' + b).visible = !1),
+        (Vj(g, 'teamScore' + b).visible = !1));
     Ko().then(function (m) {
-      var k = getLocalizedString('LEADERBOARD_MENU');
+      var k = L('LEADERBOARD_MENU');
       g.children.find(function (f) {
         return 'loading' === f.name;
       }).visible = !1;
       for (var c = 0; 4 > c; c++)
-        (Vj(g, 'teamName' + c).visible = !0),
-          (Vj(g, 'teamScore' + c).visible = !0);
+        ((Vj(g, 'teamName' + c).visible = !0),
+          (Vj(g, 'teamScore' + c).visible = !0));
       c = {};
       m = p(m);
       for (
@@ -42950,18 +42852,15 @@ var qs = function (b) {
               return function () {
                 Vj(g, 'teamScore' + f.TM.TeamId).text = '' + Math.ceil(f.C2.ig);
               };
-            })(c)
+            })(c),
           );
-        var n = getLocalizedString(ah[c.TM.TeamId].toUpperCase()),
-          h = teamColors.get(ah[c.TM.TeamId].toUpperCase()),
+        var n = L(ah[c.TM.TeamId].toUpperCase()),
+          h = Ys.get(ah[c.TM.TeamId].toUpperCase()),
           d = Vj(g, 'teamName' + c.TM.TeamId),
           e = Vj(g, 'teamScore' + c.TM.TeamId);
         k +=
           ' ' +
-          getLocalizedString(Zs.get(ah[c.TM.TeamId].toUpperCase())).replace(
-            '{{}}',
-            '' + a
-          );
+          L(Zs.get(ah[c.TM.TeamId].toUpperCase())).replace('{{}}', '' + a);
         d.text = '' + n;
         e.text = '' + a;
         d.color = h;
@@ -43033,8 +42932,8 @@ et.prototype.start = function () {
   ];
 };
 var ft = -135 * Sg * Sg,
-  gt = new Coordinates(22, 0),
-  ht = new Coordinates(-22, 0),
+  gt = new Ge(22, 0),
+  ht = new Ge(-22, 0),
   it = [0, 1, 5, 13, 16, 19, 22, 25],
   jt = function () {
     X.apply(this, arguments);
@@ -43089,20 +42988,20 @@ var lt = function (b, g) {
         f = mt(f, e);
         e = d.ec.get(M);
         if ((u = N(d)))
-          (f = f.sub(u)),
+          ((f = f.sub(u)),
             (e.velocity = Ie(f, v)),
             (f = C(f) / v),
             (v = d.ec.get(aj).z),
             (u = a.ec.get(aj).z + a.ec.get(bj).height),
-            (e.QI = (u - 0.5 * ft * f * f - v) / f);
+            (e.QI = (u - 0.5 * ft * f * f - v) / f));
         m.gotoAndStop('swing');
         m.ec.get(dj).state = 1;
         if ((e = m.ec.get(li)))
-          (e.jJ = !1), (m.ec.get(M).velocity = new Coordinates(0, 0));
+          ((e.jJ = !1), (m.ec.get(M).velocity = new Ge(0, 0)));
         if (g === gj)
-          c.Pea++,
+          (c.Pea++,
             (c.w2 = ch(0, c.w2 + 1 / (6 + 1.2 * nt(c)), 1)),
-            A.E0a.play();
+            A.E0a.play());
         else if (g === hj) {
           c.dhb++;
           A.D0a.play();
@@ -43131,7 +43030,7 @@ var lt = function (b, g) {
     g.gotoAndPlay('super');
     var c = g.ec.get(li);
     c.jJ = !1;
-    g.ec.get(M).velocity = new Coordinates(0, 0);
+    g.ec.get(M).velocity = new Ge(0, 0);
     var a = Q(b.ha, [dj, hj]),
       n = a.ec.get(dj);
     n.state = 3;
@@ -43162,7 +43061,7 @@ var lt = function (b, g) {
             (P.Qs.wakeUp(),
             (K.sleep = !1),
             (P = E.ec.get(M)),
-            (P.velocity = new Coordinates(20, 0)),
+            (P.velocity = new Ge(20, 0)),
             (P.QI = 0),
             E.ec.delete(gj),
             E.ec.delete(hj),
@@ -43170,7 +43069,7 @@ var lt = function (b, g) {
         }
       },
       null,
-      !0
+      !0,
     );
     g.on(
       'super_end',
@@ -43184,7 +43083,7 @@ var lt = function (b, g) {
         v.alpha = 0;
       },
       null,
-      !0
+      !0,
     );
     return !0;
   },
@@ -43268,8 +43167,8 @@ qt.prototype.tick = function () {
   Uj(m.PW, g.w2);
   m.PW.RM &&
     (m.PW.RM.text = cg()
-      ? getLocalizedString('TUT_PINGPONG_MOBILE_ACTION')
-      : getLocalizedString('TUT_PINGPONG_DESKTOP_ACTION'));
+      ? L('TUT_PINGPONG_MOBILE_ACTION')
+      : L('TUT_PINGPONG_DESKTOP_ACTION'));
 };
 var st = function () {
   X.apply(this, arguments);
@@ -43296,7 +43195,7 @@ tt.prototype.tick = function () {
   var b = this.ha.find(cj);
   b = p(b);
   for (var g = b.next(); !g.done; g = b.next())
-    (g = g.value), g.ec.get(cj).OY || go(g);
+    ((g = g.value), g.ec.get(cj).OY || go(g));
 };
 var ut = function (b) {
   ap.call(this, b, [jt, ot, st, qt]);
@@ -43310,22 +43209,18 @@ ut.prototype.tick = function () {
     30 <= b.Fs ? (g = 3) : 20 <= b.Fs ? (g = 2) : 10 <= b.Fs && (g = 1);
     var m = 100 * (b.Fs + Math.max(0, b.Fs - b.Bw));
     this.Ea ||
-      (showText(
-        this.ha.Lc.Ea,
-        getLocalizedString(b.Fs > b.Bw ? 'YOU_WIN' : 'TENGU_WINS'),
-        {
-          size: 80,
-          shadow: '#111',
-          outline: '#555',
-          outlinePixels: 2,
-        }
-      ),
+      (Wo(this.ha.Lc.Ea, L(b.Fs > b.Bw ? 'YOU_WIN' : 'TENGU_WINS'), {
+        size: 80,
+        shadow: '#111',
+        outline: '#555',
+        bA: 2,
+      }),
       bp(this, m, g));
   }
 };
 var vt = function (b) {
   ap.call(this, b, [jt, ot, st], function () {
-    return Mq(g.ha.Lc, new PresetLocation('cutscene', 'intro'));
+    return Mq(g.ha.Lc, new $n('cutscene', 'intro'));
   });
   var g = this;
 };
@@ -43335,18 +43230,14 @@ vt.prototype.tick = function () {
   var b = Q(this.ha, ij).ec.get(ij);
   (b.Fs >= b.oM || b.Bw >= b.oM) &&
     !this.Ea &&
-    (showText(
-      this.ha.Lc.Ea,
-      getLocalizedString(b.Fs > b.Bw ? 'YOU_WIN' : 'YOU_LOSE'),
-      {
-        size: 80,
-        shadow: '#111',
-        outline: '#555',
-        outlinePixels: 2,
-      }
-    ),
+    (Wo(this.ha.Lc.Ea, L(b.Fs > b.Bw ? 'YOU_WIN' : 'YOU_LOSE'), {
+      size: 80,
+      shadow: '#111',
+      outline: '#555',
+      bA: 2,
+    }),
     bp(this, 1, 3),
-    setLocalStorageItem('TUTORIAL_DONE', !0));
+    uh('TUTORIAL_DONE', !0));
 };
 var wt = function () {
   S.apply(this, arguments);
@@ -43397,7 +43288,7 @@ var mt = function (b, g) {
     if (!b) throw Error('R');
     if (g === hj) return Tj(b);
     if (m.currentTarget)
-      return m.currentTarget.add(new Coordinates(0, 4 * Math.random() - 2));
+      return m.currentTarget.add(new Ge(0, 4 * Math.random() - 2));
     g = Tj(b);
     m.currentTarget = g;
     setTimeout(function () {
@@ -43428,8 +43319,7 @@ yt.prototype.tick = function () {
     var g = ti(b, [$i, di]);
     b = b.ec.get(aj);
     g = p(g);
-    for (var m = g.next(); !m.done; m = g.next())
-      Dj(m.value, getCoordinates(0, -b.pY));
+    for (var m = g.next(); !m.done; m = g.next()) Dj(m.value, B(0, -b.pY));
   });
 };
 var zt = function (b) {
@@ -43500,7 +43390,7 @@ Bt.prototype.tick = function () {
   C(c)
     ? ((k.velocity = Ie(c, 'speed' == g.UH ? 4 : 2.5)),
       (b.ec.get(bi).direction = mh(c)))
-    : (k.velocity = getCoordinates(0, 0));
+    : (k.velocity = B(0, 0));
   var a = kh(b.ec.get(bi).direction),
     n = 'idle';
   0 < C(k.velocity) && (n = 'walk');
@@ -43509,10 +43399,10 @@ Bt.prototype.tick = function () {
       'speed' == g.UH
         ? n + 'Speed'
         : 'pacman' == g.UH
-        ? n + 'Pacman'
-        : 'noclip' == g.UH
-        ? n + 'Noclip'
-        : n + 'Ball');
+          ? n + 'Pacman'
+          : 'noclip' == g.UH
+            ? n + 'Noclip'
+            : n + 'Ball');
   Nj(b, n, this.ha);
   g.qY && 'noclip' == g.UH ? Vi(b, 1) : Vi(b, 3);
   b.wt.QM.visible = !1;
@@ -43586,8 +43476,8 @@ Ct.prototype.tick = function () {
     'speed' == m.UH
       ? (h = 'speed')
       : 'pacman' == m.UH
-      ? (h = 'pacman')
-      : 'noclip' == m.UH && (h = 'noclip');
+        ? (h = 'pacman')
+        : 'noclip' == m.UH && (h = 'noclip');
     Nj(b, h, this.ha);
     1 < c
       ? ((g.ec.get(oj).qY = !0), go(b), A.F4a.play())
@@ -43628,11 +43518,11 @@ Dt.prototype.tick = function () {
       }
       e = g.tM.indexOf(a);
       f = g.fJ.indexOf(a);
-      if (0 <= e) d.target = m.add(He(getCoordinates(-20, -55), 1 + e));
-      else if (0 <= f) d.target = m.add(He(getCoordinates(-20, 55), 1 + f));
+      if (0 <= e) d.target = m.add(He(B(-20, -55), 1 + e));
+      else if (0 <= f) d.target = m.add(He(B(-20, 55), 1 + f));
       else continue;
       d = d.path;
-      h.velocity = getCoordinates(0, 0);
+      h.velocity = B(0, 0);
       if (0 < d.length) {
         e = 'speed' == g.UH ? 4 : 2.5;
         f = d[0];
@@ -43681,7 +43571,7 @@ Et.prototype.tick = function () {
           : (c.g4--,
             30 > c.g4 &&
               ((h.velocity = He(h.velocity, 0.9)), Nj(k, 'idle', b.ha)))
-        : ((c = getCoordinates(0, 0)),
+        : ((c = B(0, 0)),
           C(n) < a.V1 &&
             ((c = Ie(n, a.speed)),
             d && 'pacman' == d.UH
@@ -43707,7 +43597,7 @@ Ft.prototype.tick = function () {
     b = b.ec.get(Ui).contacts.values();
     if ('heavy' == g.type || 'charge' == g.type)
       for (g = p(b), b = g.next(); !b.done; b = g.next())
-        (b = b.value), b.Qaa && b.Qaa.ec.has(qj) && go(b.Qaa);
+        ((b = b.value), b.Qaa && b.Qaa.ec.has(qj) && go(b.Qaa));
   });
 };
 var Gt = function () {
@@ -43731,9 +43621,9 @@ Gt.prototype.tick = function () {
           6 == c.Oaa &&
             m.qY &&
             ((m.lva = !0),
-            (b.ec.get(M).velocity = getCoordinates(0, 0)),
+            (b.ec.get(M).velocity = B(0, 0)),
             Nj(b, 'dead', this.ha),
-            (k.ec.get(M).velocity = getCoordinates(0, 0)),
+            (k.ec.get(M).velocity = B(0, 0)),
             Nj(k, 'ball', this.ha)))
       : (c.Oaa = 0);
   }
@@ -43781,17 +43671,17 @@ Jt.prototype.tick = function () {
       m = g.ec.get(oj),
       k = this.ha.find(pj);
     if (m.lva)
-      showText(this.ha.Lc.Ea, getLocalizedString('ONIS_WIN'), {
+      (Wo(this.ha.Lc.Ea, L('ONIS_WIN'), {
         size: 100,
         shadow: '#222',
         outline: '#aaa',
-        outlinePixels: 2,
+        bA: 2,
       }),
         bp(this, m.ig),
         k.map(function (a) {
-          a.ec.get(M).velocity = getCoordinates(0, 0);
+          a.ec.get(M).velocity = B(0, 0);
           Nj(a, 'dead', b.ha);
-        });
+        }));
     else {
       var c = Q(this.ha, [vj, Gk]);
       m.k5 || (m.k5 = Gj(c).x - N(g).x);
@@ -43806,11 +43696,11 @@ Jt.prototype.tick = function () {
         }),
         bp(this, m.ig, 3),
         A.J4a.play(),
-        showText(this.ha.Lc.Ea, getLocalizedString('YOU_WIN'), {
+        Wo(this.ha.Lc.Ea, L('YOU_WIN'), {
           size: 100,
           shadow: '#222',
           outline: '#aaa',
-          outlinePixels: 2,
+          bA: 2,
         }));
     }
   }
@@ -43878,7 +43768,7 @@ Lt.prototype.tick = function () {
       c = null;
       a = p(k.path);
       for (var n = a.next(); !n.done; n = a.next())
-        (n = n.value),
+        ((n = n.value),
           c &&
             (g.ha.cA.graphics.setStrokeStyle(0.5).beginStroke('#00F'),
             g.ha.cA.graphics.moveTo(n.x, n.y),
@@ -43886,7 +43776,7 @@ Lt.prototype.tick = function () {
             g.ha.cA.graphics.endStroke()),
           g.ha.cA.graphics.beginFill('#00F'),
           g.ha.cA.graphics.drawCircle(n.x, n.y, 1),
-          (c = n);
+          (c = n));
       k.start &&
         ((c = Ni(b, k.start.nA)),
         g.ha.cA.graphics.beginFill('#FF0'),
@@ -43920,8 +43810,8 @@ Lt.prototype.RQ = function () {
         var c = g.ec.get(Ui);
         if (g && k && c.Qs && c.Qs.collisionFilterGroup & 2)
           for (
-            g = Mi(m, getCoordinates(k.x, k.y)),
-              k = Mi(m, getCoordinates(k.x + k.width, k.y + k.height)),
+            g = Mi(m, B(k.x, k.y)),
+              k = Mi(m, B(k.x + k.width, k.y + k.height)),
               c = g.x;
             c <= k.x;
             c++
@@ -44196,11 +44086,11 @@ Tt.prototype.tick = function () {
             (this.Js.EH.color = '#FF1111'),
             createjs.Tween.get(this.Js.BA, { override: !0, useTicks: !0 }).to(
               { alpha: 0 },
-              30
+              30,
             ),
             createjs.Tween.get(this.Js.EH, { override: !0, useTicks: !0 }).to(
               { alpha: 0 },
-              30
+              30,
             ))
           : (Ut(this, 'land'), (this.Ea.Jc = 8)))
       : b && !this.Ea.sI && (Vt(this), Ut(this, 'air'));
@@ -44215,7 +44105,7 @@ Tt.prototype.tick = function () {
       k = k.value;
       c = Rt(k);
       a = c[1].vsub(c[0], null);
-      a = getCoordinates(a.x, a.y);
+      a = B(a.x, a.y);
       var n = b.distanceTo(St(c[0], c[1], b, !1)),
         h = St(c[0], c[1], b);
       this.Ea.ha
@@ -44311,27 +44201,27 @@ Tt.prototype.tick = function () {
   b = !1;
   if (0 < this.Ea.FN) b = Kj(this.Lf, 'fall');
   else if (0 < this.Ea.tb)
-    (g = this.Ea.PN[this.Ea.PN.length - 1]),
-      g.ha.frame && (b = Kj(this.Lf, g.ha.frame));
+    ((g = this.Ea.PN[this.Ea.PN.length - 1]),
+      g.ha.frame && (b = Kj(this.Lf, g.ha.frame)));
   else if (this.Ea.ha) b = Kj(this.Lf, 'grind');
   else if (0 < this.Ea.Ob || 0 < this.Ea.Ea) {
     if (1 == this.Ea.Ob || 1 == this.Ea.Ea)
       for (b = ti(this.Lf, di), b = p(b), g = b.next(); !g.done; g = b.next())
         for (g = p(g.value.children), m = g.next(); !m.done; m = g.next())
-          (m = m.value), void 0 != m.currentFrame && m.gotoAndPlay(0);
+          ((m = m.value), void 0 != m.currentFrame && m.gotoAndPlay(0));
     b = Kj(this.Lf, 'jump');
   } else
     b =
       0 == C(g) && 0.3 > C(this.tb.velocity)
         ? Kj(this.Lf, 'stop')
         : 2 > C(this.tb.velocity)
-        ? Kj(this.Lf, 'slow')
-        : Kj(this.Lf, 'fast');
+          ? Kj(this.Lf, 'slow')
+          : Kj(this.Lf, 'fast');
   b && Mj(this.ha, this.Lf, !0, !0);
   b = ti(this.Lf, di);
   b = p(b);
   for (g = b.next(); !g.done; g = b.next())
-    (g = g.value), g.visible && Lj(g, this.Bd.direction);
+    ((g = g.value), g.visible && Lj(g, this.Bd.direction));
   this.Lf.ec.get(Yh).offset.y = -this.Jc.z / 2;
 };
 var Xt = function (b) {
@@ -44340,9 +44230,9 @@ var Xt = function (b) {
     if ((g = b.Ea.ha)) {
       var k = Rt(g),
         c = k[1].vsub(k[0], null);
-      g = getCoordinates(c.x, c.y);
+      g = B(c.x, c.y);
       m = St(k[0], k[1], m, !0);
-      Fj(b.Lf, getCoordinates(m.x, m.y));
+      Fj(b.Lf, B(m.x, m.y));
       b.Jc.z = m.z + 2;
       b.Jc.pY = b.Jc.z;
       m = c.unit(null).scale(5, null);
@@ -44386,7 +44276,7 @@ var Xt = function (b) {
             createjs.Tween.get(n, { override: !0, useTicks: !0 }).to(
               { x: h },
               5,
-              createjs.Ease.cubicOut
+              createjs.Ease.cubicOut,
             ),
             k &&
               0 == a &&
@@ -44411,14 +44301,14 @@ var Xt = function (b) {
       var a;
       m = p(Pt);
       for (k = m.next(); !k.done; k = m.next())
-        (k = k.value),
+        ((k = k.value),
           (c = k.actions.length),
           g < c ||
             (a && a.ig >= k.ig) ||
             ((c = b.Ea.actions.slice(-c).map(function (n) {
               return n.type;
             })),
-            mk(k.actions, c) && (a = k));
+            mk(k.actions, c) && (a = k)));
       a &&
         (a === Yj &&
           (a.frame =
@@ -44432,7 +44322,7 @@ var Xt = function (b) {
     b.Ea.PN.push(new Zj(g, m));
     0 < g.duration && (b.Ea.tb = g.duration);
     b.Ea.actions = [];
-    setLocalStorageItem(g.name + '_COMPLETE', !0);
+    uh(g.name + '_COMPLETE', !0);
     $t(b);
     if (0 != b.Ob.ha.length) {
       m = b.Ob.ha.length;
@@ -44444,7 +44334,7 @@ var Xt = function (b) {
         createjs.Tween.get(h, { override: !0, useTicks: !0 }).to(
           { x: n },
           5,
-          createjs.Ease.cubicOut
+          createjs.Ease.cubicOut,
         );
         a < c
           ? createjs.Tween.get(h, { useTicks: !0 }).to({ alpha: 0 }, 5)
@@ -44481,11 +44371,11 @@ var Xt = function (b) {
     b.Js.SM.text = b.Ea.ig;
     createjs.Tween.get(b.Js.BA, { override: !0, useTicks: !0 }).to(
       { alpha: 0 },
-      30
+      30,
     );
     createjs.Tween.get(b.Js.EH, { override: !0, useTicks: !0 }).to(
       { alpha: 0 },
-      30
+      30,
     );
     0 == b.Ea.FN &&
       0 < g &&
@@ -44510,7 +44400,7 @@ cu.prototype.tick = function () {
       (b = rh(
         b.filter(function (m) {
           return !m.active;
-        })
+        }),
       )),
       (this.Ea.active = !1),
       this.Ea.gotoAndStop('out'),
@@ -44519,9 +44409,9 @@ cu.prototype.tick = function () {
   else if ((this.Ea = rh(b))) {
     b = p(b);
     for (var g = b.next(); !g.done; g = b.next())
-      (g = g.value),
+      ((g = g.value),
         (g.alpha = g == this.Ea ? 1 : 0),
-        (g.ec.get(gk).active = g == this.Ea);
+        (g.ec.get(gk).active = g == this.Ea));
   }
 };
 var du = function () {
@@ -44541,10 +44431,10 @@ du.prototype.tick = function () {
     m = g.EH;
     k = new Map();
     for (var c = p(b.PN), a = c.next(); !a.done; a = c.next())
-      (a = a.value),
+      ((a = a.value),
         k.has(a.ha.text)
           ? k.set(a.ha.text, k.get(a.ha.text) + 1)
-          : k.set(a.ha.text, 1);
+          : k.set(a.ha.text, 1));
     c = '';
     a = k.keys();
     a = p(a);
@@ -44577,11 +44467,11 @@ eu.prototype.tick = function () {
     0 != b.QQ ||
     ((g.time.text = lk(0)),
     (g.Ks.text = lk(0)),
-    showText(this.ha.Lc.Ea, getLocalizedString('TIMES_UP'), {
+    Wo(this.ha.Lc.Ea, L('TIMES_UP'), {
       size: 80,
       shadow: '#111',
       outline: '#555',
-      outlinePixels: 2,
+      bA: 2,
     }),
     bp(this, b.ig));
 };
@@ -44731,8 +44621,8 @@ pu.prototype.tick = function () {
     ku.ha
       ? ((m.PO = 1e3 * ku.ha.currentTime), (m.Paa = m.PO + c))
       : self.performance && self.performance.now
-      ? ((m.PO = performance.now()), (m.Nea = m.PO + c))
-      : ((m.PO = createjs.Ticker.getTime() + c), (m.Ova = m.PO + c));
+        ? ((m.PO = performance.now()), (m.Nea = m.PO + c))
+        : ((m.PO = createjs.Ticker.getTime() + c), (m.Ova = m.PO + c));
     this.ha.tb.AUDIO.play(c);
   }
   b = b.ec.get(wk);
@@ -44743,11 +44633,11 @@ pu.prototype.tick = function () {
       ((m = Math.round((g.Pva / (k.length - 1)) * 3)),
       this.Ea ||
         (bp(this, g.Fs, m),
-        showText(this.ha.Lc.Ea, getLocalizedString('NICE_MOVES'), {
+        Wo(this.ha.Lc.Ea, L('NICE_MOVES'), {
           size: 80,
           shadow: '#111',
           outline: '#555',
-          outlinePixels: 2,
+          bA: 2,
         }))));
 };
 var qu = function () {
@@ -44758,9 +44648,9 @@ qu.prototype.tick = function () {
   var b = Q(this.ha, vk).ec.get(vk);
   b.currentFrame++;
   if (null !== b.Paa && ku.ha)
-    (b.JO = 1e3 * ku.ha.currentTime), (b.qI = b.JO - b.Paa);
-  else if (b.Nea) (b.JO = performance.now()), (b.qI = b.JO - b.Nea);
-  else if (b.Zjb) (b.JO = createjs.Ticker.getTime()), (b.qI = b.JO - b.Ova);
+    ((b.JO = 1e3 * ku.ha.currentTime), (b.qI = b.JO - b.Paa));
+  else if (b.Nea) ((b.JO = performance.now()), (b.qI = b.JO - b.Nea));
+  else if (b.Zjb) ((b.JO = createjs.Ticker.getTime()), (b.qI = b.JO - b.Ova));
   else throw Error('T');
   b.Tgb = b.JO - b.PO;
   b.PO = b.JO;
@@ -44852,12 +44742,7 @@ wu.prototype.tick = function () {
     0 >= g.iV && !a.ec.has(Ak) && (h = (Math.abs(g.iV) / 10) * k[c]);
     Fj(
       a,
-      n.uva.add(
-        getCoordinates(
-          0,
-          xu(20 * Math.sin((Math.PI / 60) * b.currentFrame + h))
-        )
-      )
+      n.uva.add(B(0, xu(20 * Math.sin((Math.PI / 60) * b.currentFrame + h)))),
     );
   }
   if ((m = Q(this.ha, yk)))
@@ -44940,14 +44825,14 @@ zu.prototype.tick = function () {
   Au(m);
   m = p(m);
   for (k = m.next(); !k.done; k = m.next())
-    (k = k.value),
+    ((k = k.value),
       (n = k.ec.get(xk)),
       0 == n.state &&
         ((a = n.type),
         (n = Math.abs(n.time - c.HO[a])),
         70 > n
           ? (vu(k, c, 100, this.ha), (c.HO[a] = 0))
-          : 130 > n && (vu(k, c, 50, this.ha), (c.HO[a] = 0)));
+          : 130 > n && (vu(k, c, 50, this.ha), (c.HO[a] = 0))));
 };
 var vu = function (b, g, m, k) {
     var c = b.ec.get(xk);
@@ -44984,19 +44869,19 @@ var vu = function (b, g, m, k) {
   },
   Bu = function (b, g) {
     g = ou.get(g);
-    showText(
+    Wo(
       b.Lc.Ea,
-      getLocalizedString(g.text),
+      L(g.text),
       {
         size: 40,
         type: 'scale',
         scale: g.scale,
         color: g.color,
         outline: g.outline,
-        outlinePixels: 2,
+        bA: 2,
         duration: 200,
       },
-      !1
+      !1,
     );
   },
   Du = function () {
@@ -45088,7 +44973,7 @@ var Au = function (b) {
     Kj(b, g);
     b = p(b.children);
     for (g = b.next(); !g.done; g = b.next())
-      (g = g.value), g.gotoAndPlay && g.gotoAndPlay(0);
+      ((g = g.value), g.gotoAndPlay && g.gotoAndPlay(0));
   };
 var Hu = Ee.NM(),
   Iu = function (b, g) {
@@ -45508,7 +45393,7 @@ var Mu = function (b) {
       this.tb.SPEED = 100;
       break;
     default:
-      (this.tb.AUDIO = A.K6), (this.tb.MOVES = Lu), (this.tb.SPEED = 120);
+      ((this.tb.AUDIO = A.K6), (this.tb.MOVES = Lu), (this.tb.SPEED = 120));
   }
   this.jw.push(Xn(this.tb.AUDIO));
   $f &&
@@ -45551,7 +45436,7 @@ Mu.prototype.sZ = function () {
   Hu.Ob && xe(Hu);
 };
 var Nu = function (b) {
-    if (!b) return new PresetLocation('overworld');
+    if (!b) return new $n('overworld');
     if (
       Yg.map(function (g) {
         return no(g);
@@ -45559,24 +45444,24 @@ var Nu = function (b) {
       Eo() &&
       !lo('outro')
     )
-      return new PresetLocation('video', 'outro');
+      return new $n('video', 'outro');
     switch (b) {
       case 'archeryintro':
-        return new PresetLocation('archery');
+        return new $n('archery');
       case 'climbingintro':
-        return new PresetLocation('climbing');
+        return new $n('climbing');
       case 'marathonintro':
-        return new PresetLocation('marathon');
+        return new $n('marathon');
       case 'pingpongintro':
-        return new PresetLocation('pingpong');
+        return new $n('pingpong');
       case 'rugbyintro':
-        return new PresetLocation('rugby');
+        return new $n('rugby');
       case 'skateintro':
-        return new PresetLocation('skate');
+        return new $n('skate');
       case 'swimintro':
-        return new PresetLocation('swim');
+        return new $n('swim');
       default:
-        return new PresetLocation('overworld');
+        return new $n('overworld');
     }
   },
   Ou = function (b) {
@@ -45596,7 +45481,7 @@ Pu.prototype.start = function () {
   var b = this.Lc.fm.ha;
   if (b) {
     var g = this.Lc;
-    if ((b = Nu(b))) (g.Xi = b), (g.fe = new (Ru(b.name))(g)), co(g.fe);
+    if ((b = Nu(b))) ((g.Xi = b), (g.fe = new (Ru(b.name))(g)), co(g.fe));
   }
 };
 Pu.prototype.aw = function (b) {
@@ -45611,15 +45496,15 @@ var Su = function (b, g) {
   Cn(b.video);
   b.Lc.Ob.play(g);
   if ((g = g.Hva()))
-    g.then(function () {
+    (g.then(function () {
       return b.LO();
     }),
-      wo(b.Lc.fm.ha);
+      wo(b.Lc.fm.ha));
 };
 Pu.prototype.LO = function (b) {
   var g = this.Lc.fm.ha;
   g &&
-    ((void 0 === b ? 0 : b) || setLocalStorageItem(g + '_VIDEO_SEEN', !0),
+    ((void 0 === b ? 0 : b) || uh(g + '_VIDEO_SEEN', !0),
     this.Lc.Ob.clear(),
     Mq(this.Lc, Nu(g)),
     g && (uo('d2', g, !0), vo(102)));
@@ -45635,9 +45520,7 @@ Qu.prototype.uw = function (b) {
         m = this.ha;
       if (m.Ob) {
         var k = Ou(m.Ob);
-        k
-          ? Z(b, getLocalizedString(k))
-          : console.error('Invalid video description key.');
+        k ? Z(b, L(k)) : console.error('Invalid video description key.');
       }
       b.addEventListener('close', function () {
         g.ha && Bn(g.ha);
@@ -45649,7 +45532,7 @@ Qu.prototype.uw = function (b) {
         g.Ea = null;
         m.LO(!0);
       });
-    } else if ((b = createButton(b, 'close'))) b.visible = !1;
+    } else if ((b = xi(b, 'close'))) b.visible = !1;
 };
 var Tu = function () {
   return createjs.Stage.apply(this, arguments) || this;
@@ -45666,10 +45549,10 @@ Tu.prototype._updatePointerPosition = function (b, g) {
         (k.changedTouches && k.changedTouches[0])) && void 0 !== c.clientX
       ? [c.clientX, c.clientY]
       : void 0 !== k.clientX
-      ? [k.clientX, k.clientY]
-      : void 0 !== k.pageX
-      ? [k.pageX, k.pageY]
-      : [0, 0]
+        ? [k.clientX, k.clientY]
+        : void 0 !== k.pageX
+          ? [k.pageX, k.pageY]
+          : [0, 0]
     : [0, 0];
   var a = k;
   k = (a[0] - m.x) / (m.width / this.canvas.width);
@@ -45694,7 +45577,9 @@ Tu.prototype._updatePointerPosition = function (b, g) {
   m.rawX = k;
   m.rawY = c;
   if (b == this._primaryPointerID || -1 === b)
-    (this.mouseX = m.x), (this.mouseY = m.y), (this.mouseInBounds = m.inBounds);
+    ((this.mouseX = m.x),
+      (this.mouseY = m.y),
+      (this.mouseInBounds = m.inBounds));
 };
 var Uu = function (b) {
   this.Jc = b;
@@ -45748,7 +45633,7 @@ Yu.prototype.clone = function () {
     this.Ob,
     this.Bd,
     this.Ea,
-    this.$e
+    this.$e,
   );
 };
 var Zu = function (b, g) {
@@ -45770,11 +45655,11 @@ var Zu = function (b, g) {
       var h = (Zu(b, m + 1e-6) - a) / 1e-6;
       if (1e-6 > Math.abs(a - g)) return m;
       if (1e-6 > Math.abs(h)) break;
-      else a < g ? (k = m) : (c = m), (m -= (a - g) / h);
+      else (a < g ? (k = m) : (c = m), (m -= (a - g) / h));
     }
     for (n = 0; 1e-6 < Math.abs(a - g) && 8 > n; n++)
-      a < g ? ((k = m), (m = (m + c) / 2)) : ((c = m), (m = (m + k) / 2)),
-        (a = Zu(b, m));
+      (a < g ? ((k = m), (m = (m + c) / 2)) : ((c = m), (m = (m + k) / 2)),
+        (a = Zu(b, m)));
     return m;
   };
 var av = (function (b, g, m, k) {
@@ -45873,7 +45758,7 @@ var fv = function (b) {
             { height: c ? 540 : k / (960 / 540), width: k },
             function () {
               return n;
-            }
+            },
           );
         h.start();
         b.ha = !0;
@@ -45918,7 +45803,7 @@ var gv = function (b, g) {
         h,
         d;
       return xa(k, function (e) {
-        if (1 == e.ha) return (a = c), ra(e, iv(c), 2);
+        if (1 == e.ha) return ((a = c), ra(e, iv(c), 2));
         n = {
           cmd: 'resizeDoodle',
           width: '960px',
@@ -46018,12 +45903,15 @@ var nv = function (b, g) {
   },
   mv = function (b) {
     b.timeout && clearTimeout(b.timeout);
-    b.timeout = setTimeout(function () {
-      b.timeout = void 0;
-      b.Ea = 3e5 <= tg() - b.Bd;
-      b.Ea || mv(b);
-      rv(b);
-    }, Math.max(100, 3e5 - (tg() - b.Bd)));
+    b.timeout = setTimeout(
+      function () {
+        b.timeout = void 0;
+        b.Ea = 3e5 <= tg() - b.Bd;
+        b.Ea || mv(b);
+        rv(b);
+      },
+      Math.max(100, 3e5 - (tg() - b.Bd)),
+    );
   },
   ov = function (b) {
     b.Bd = tg();
@@ -46037,17 +45925,15 @@ var sv = function (b, g, m, k) {
     this.tb = g;
     this.Jc = void 0 === k ? 2e3 : k;
   },
-  uv = function (b, g, m, url) {
+  uv = function (b, g, m, k) {
     m = void 0 === m ? function () {} : m;
-    url = (void 0 === url ? 0 : url) ? '//www.google.com' : '';
-    url = new Cf(
-      b.Ea.startsWith('/') ? '' + url + b.Ea : url + '/async/' + b.Ea
-    );
-    Ff(url, g);
-    url = url.toString();
+    k = (void 0 === k ? 0 : k) ? '//www.google.com' : '';
+    k = new Cf(b.Ea.startsWith('/') ? '' + k + b.Ea : k + '/async/' + b.Ea);
+    Ff(k, g);
+    k = k.toString();
     b.ha++;
     m(b.ha);
-    return tv(b, url)
+    return tv(b, k)
       .catch(function (c) {
         return b.ha < b.Ob
           ? b.tb(b.Jc * Math.pow(2, b.ha - 1)).then(function () {
@@ -46059,9 +45945,9 @@ var sv = function (b, g, m, k) {
         return (b.ha = 0);
       });
   },
-  tv = function (b, url) {
+  tv = function (b, g) {
     var m = new XMLHttpRequest();
-    m.open('GET', url);
+    m.open('GET', g);
     return new Promise(function (k, c) {
       m.send();
       m.onreadystatechange = function () {
@@ -46094,7 +45980,7 @@ var vv = function (b, g, m) {
       });
     },
     void 0 === g ? 3 : g,
-    void 0 === m ? 2e3 : m
+    void 0 === m ? 2e3 : m,
   );
 };
 q(vv, sv);
@@ -46107,7 +45993,7 @@ function xv(b) {
     },
     function (g) {
       return new Uint8Array(g);
-    }
+    },
   );
 }
 function zv(b, g, m) {
@@ -46127,7 +46013,7 @@ function yv(b, g, m) {
     return k;
   }
   k = {};
-  for (c in b) (a = b[c]), null != a && (k[c] = zv(a, g, m));
+  for (c in b) ((a = b[c]), null != a && (k[c] = zv(a, g, m)));
   return k;
 }
 function Bv(b) {
@@ -46144,7 +46030,7 @@ function Bv(b) {
         for (
           var k =
               'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'.split(
-                ''
+                '',
               ),
             c = ['+/=', '+/', '-_=', '-_.', '-_'],
             a = 0;
@@ -46176,13 +46062,13 @@ function Bv(b) {
       d = c;
       switch (g.length - n) {
         case 2:
-          (h = g[n + 1]), (d = m[(h & 15) << 2] || c);
+          ((h = g[n + 1]), (d = m[(h & 15) << 2] || c));
         case 1:
-          (g = g[n]),
-            (k[a] = '' + m[g >> 2] + m[((g & 3) << 4) | (h >> 4)] + d + c);
+          ((g = g[n]),
+            (k[a] = '' + m[g >> 2] + m[((g & 3) << 4) | (h >> 4)] + d + c));
       }
       return k.join('');
-    }
+    },
   );
 }
 var Cv = { Phb: { value: !0, configurable: !0 } },
@@ -46222,12 +46108,12 @@ var Fv = function (b, g, m) {
     }
     if (m)
       for (g = 0; g < m.length; g++)
-        (b = m[g]),
+        ((b = m[g]),
           b < this.Ob
             ? ((b += this.tb), (k = this.ha[b]) ? Av(k) : (this.ha[b] = Ev))
             : ((k = this.Ob + this.tb),
               this.ha[k] || (this.Ea = this.ha[k] = {}),
-              (k = this.Ea[b]) ? Av(k) : (this.Ea[b] = Ev));
+              (k = this.Ea[b]) ? Av(k) : (this.Ea[b] = Ev)));
   },
   Ev = Object.freeze(Av([])),
   Gv = function (b, g) {
@@ -46237,7 +46123,7 @@ var Fv = function (b, g, m) {
       var m = b.ha[g];
       return m !== Ev ? m : (b.ha[g] = Av([]));
     }
-    if (b.Ea) return (m = b.Ea[g]), m !== Ev ? m : (b.Ea[g] = Av([]));
+    if (b.Ea) return ((m = b.Ea[g]), m !== Ev ? m : (b.Ea[g] = Av([])));
   };
 Fv.prototype.toJSON = function () {
   return Bv(this.ha);
@@ -46331,7 +46217,7 @@ var Lv = function (b) {
           function (m) {
             1 !== m.scale && m.preventDefault();
           },
-          { passive: !1 }
+          { passive: !1 },
         );
     }
   },
@@ -46344,7 +46230,7 @@ var Lv = function (b) {
         function (m) {
           m.preventDefault();
         },
-        { passive: !1 }
+        { passive: !1 },
       );
   };
 var Nv = function (b) {
@@ -46364,7 +46250,7 @@ var Nv = function (b) {
   },
   Sv = function (b) {
     return za(function (g) {
-      if (1 == g.ha) return document.body.appendChild(b.ha), ra(g, Nv(0), 2);
+      if (1 == g.ha) return (document.body.appendChild(b.ha), ra(g, Nv(0), 2));
       wg(b.ha, 'Transition', '500ms');
       Qv(b);
       b.ha.classList.add('ddl-lightboxEnabled_');
@@ -46409,7 +46295,7 @@ var Nv = function (b) {
       'left',
       '50%',
       'top',
-      '50%'
+      '50%',
     );
     k.appendChild(g);
     window.addEventListener('resize', function () {
@@ -46431,9 +46317,9 @@ var Nv = function (b) {
       'scale(' +
         Math.min(
           m.clientHeight / g.clientHeight,
-          m.clientWidth / g.clientWidth
+          m.clientWidth / g.clientWidth,
         ) +
-        ') translate(-50%,-50%)'
+        ') translate(-50%,-50%)',
     );
     b.Ob();
   };
@@ -46466,7 +46352,7 @@ Vv.prototype.tick = function (b) {
   this.$e.tick(b);
   if (this.tb && this.tb.fe) {
     var g = this.fm.name;
-    g && (g = No.get(g)) && (g = getLocalizedString(g)) && So(g, !0);
+    g && (g = No.get(g)) && (g = L(g)) && So(g, !0);
     this.tb.tick(b);
   }
   Ro();
@@ -46513,8 +46399,8 @@ var Mq = function (b, g) {
         b.Bd.addChild(b.ik.Ea);
       });
   },
-  setSoundState = function () {
-    getLocalStorageItem('MUTED', !1) ? muteSound() : unmuteSound();
+  ps = function () {
+    th('MUTED', !1) ? ve() : we();
   },
   Pr = function (b, g, m) {
     b.tb && (b.tb.end(), b.Bd.removeChild(b.tb.Ea));
@@ -46562,10 +46448,10 @@ var Mq = function (b, g) {
     cb.call(this);
     var m = this;
     Uv && vh();
-    setLocalStorageItem('DEVICE', cg() ? 'mobile' : 'desktop');
+    uh('DEVICE', cg() ? 'mobile' : 'desktop');
     this.tb = document.getElementById('hpcta');
     this.ik = document.getElementById('hplogo2');
-    this.ik.setAttribute('aria-label', Qo(getLocalizedString('ARIA_LABEL')));
+    this.ik.setAttribute('aria-label', Qo(L('ARIA_LABEL')));
     this.Ea = g;
     b.appendChild(Nk());
     this.Bd = b;
@@ -46580,7 +46466,7 @@ var Mq = function (b, g) {
       },
       function () {
         return Zv(m);
-      }
+      },
     );
     $v(this);
     this.SH = new fv(b);
@@ -46607,11 +46493,11 @@ var Yv = function (b) {
     b.ha.tickEnabled = !1;
     Oo = [];
     Po = [];
-    So(getLocalizedString('ARIA_HIBERNATOR'));
+    So(L('ARIA_HIBERNATOR'));
     Ro();
     b = b.Jc.Ob;
     b.Ea && b.Ea.ha.pause();
-    muteSound();
+    ve();
   },
   Zv = function (b) {
     b.fe &&
@@ -46621,7 +46507,7 @@ var Yv = function (b) {
       b.aw.start(),
       (b.ha.tickEnabled = !0),
       b.Jc.Ob.resume(),
-      getLocalStorageItem('MUTED', !1) || unmuteSound());
+      th('MUTED', !1) || we());
   },
   $v = function (b) {
     b.Ea.addEventListener('touchstart', function () {
@@ -46682,7 +46568,7 @@ var Yv = function (b) {
               Yv(b);
               b.fe = !1;
               b.tb.setAttribute('title', g);
-            }
+            },
           );
           b.fe = !0;
           Sv(m).then(function () {
@@ -46717,10 +46603,10 @@ var Yv = function (b) {
   },
   gw = function (b) {
     b.Jc.tb ||
-      (setSoundState(),
+      (ps(),
       lo('intro')
-        ? Mq(b.Jc, new PresetLocation('overworld'))
-        : Mq(b.Jc, new PresetLocation('video', 'intro', 'skippable')));
+        ? Mq(b.Jc, new $n('overworld'))
+        : Mq(b.Jc, new $n('video', 'intro', 'skippable')));
   },
   bw = function (b) {
     b.ha.preventSelection = !1;

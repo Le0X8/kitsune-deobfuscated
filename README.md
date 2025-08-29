@@ -52,7 +52,7 @@ Q(Wv.Jc.ha.Bd[6].ha.Lc.tb, [Bi, M]).alpha = 0;
 ```js
 Mq(
   Wv.Jc.ha.Bd[6].ha.Lc,
-  new PresetLocation('interior', 'rugbydojohallway', 'rugbydojohallwayn')
+  new PresetLocation('interior', 'rugbydojohallway', 'rugbydojohallwayn'),
 );
 ```
 
