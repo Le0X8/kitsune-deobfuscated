@@ -67,3 +67,20 @@ Wv.Jc.ha.Bd[6].ha.Lc.fm;
 just do an interdimensional teleport into the video dimension. The room is the video id.
 
 Keep in mind that after the video ends, you might get teleported into a minigame if it's an intro video. Also, the outro video will enable the cherry blossom effect.
+
+## get key code for bind
+
+```js
+// Keybind 2: up
+Object.entries(Wv.Jc.Dk.Jc.tb).filter((d) => d[1] == 2)[0][0];
+```
+
+## simulate key press
+
+```js
+// go forwards
+const forwardsKey = Object.entries(Wv.Jc.Dk.Jc.tb).filter(
+  (d) => d[1] == 2
+)[0][0];
+Wv.Jc.Dk.Jc.Ob[forwardsKey] = true; // w key down
+```

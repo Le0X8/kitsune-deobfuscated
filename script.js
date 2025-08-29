@@ -3720,7 +3720,7 @@ var Vf = function (b, g) {
   });
 };
 var Wf = navigator.userAgent,
-  Xf = new Cf(location.href),
+  urlData = new Cf(location.href),
   Yf = 'sdoodles' === document.documentElement.id,
   Zf = function () {
     return 'MacIntel' === navigator.platform && 1 < navigator.maxTouchPoints;
@@ -3750,28 +3750,29 @@ var Wf = navigator.userAgent,
     );
   };
 Wf.includes('GT-I9300') && Wf.includes('Chrome');
-var dg = function () {
+var runInFullscreen = function () {
     return config.runInFullscreen;
   },
   fg = function () {
     return !!document.getElementById('fkbx') || eg();
   },
   eg = function () {
-    var b = Xf.ha.get('ntp');
+    var b = urlData.ha.get('ntp');
     return '1' === b || '2' === b;
   },
   gg = function () {
     return (
-      '1' === Xf.ha.get('fpdoodle') && !!document.getElementById('fpdoodle')
+      '1' === urlData.ha.get('fpdoodle') &&
+      !!document.getElementById('fpdoodle')
     );
   },
   hg = function () {
     return !!document.querySelector('body#iframedoodle');
   },
   ig = function () {
-    return !cg() && !Yf && !fg() && !gg() && !dg();
+    return !cg() && !Yf && !fg() && !gg() && !runInFullscreen();
   },
-  jg = Zf() && !Yf && !fg() && !gg() && !dg();
+  jg = Zf() && !Yf && !fg() && !gg() && !runInFullscreen();
 var kg = {};
 var lg = function () {},
   mg = function (b, g) {
@@ -3913,7 +3914,7 @@ var sg = function (b, g) {
     Ng ||
       (window.google && window.google.kEI && window.google.kEI.length
         ? (Ng = window.google.kEI)
-        : hg() && Uf(Xf.ha, 'ei') && (Ng = Xf.ha.get('ei')));
+        : hg() && Uf(urlData.ha, 'ei') && (Ng = urlData.ha.get('ei')));
     return Ng;
   },
   Pg = function () {
@@ -3921,7 +3922,7 @@ var sg = function (b, g) {
       var b = document.getElementById('hplogoved');
       b
         ? (Lg = b.getAttribute('data-ved'))
-        : hg() && Uf(Xf.ha, 'ved') && (Lg = Xf.ha.get('ved'));
+        : hg() && Uf(urlData.ha, 'ved') && (Lg = urlData.ha.get('ved'));
     }
     return Lg;
   },
@@ -4477,7 +4478,7 @@ var Ih = function (b) {
   this.Ea = {};
   this.tb = {};
   Oh(this);
-  Ph(this);
+  resetKeyBinds(this);
   this.Bd = {
     37: 'ArrowLeft',
     38: 'ArrowUp',
@@ -4522,13 +4523,13 @@ var Ih = function (b) {
   });
 };
 q(Ih, Nh);
-var Ph = function (b) {
-    b.Ea[2] = [38, 87];
-    b.Ea[3] = [40, 83];
-    b.Ea[0] = [37, 65];
-    b.Ea[1] = [39, 68];
-    b.Ea[4] = [32, 13];
-    b.Ea[5] = [8, 49, 46];
+var resetKeyBinds = function (b) {
+    b.Ea[2] = [38, 87]; // forwards
+    b.Ea[3] = [40, 83]; // backwards
+    b.Ea[0] = [37, 65]; // left
+    b.Ea[1] = [39, 68]; // right
+    b.Ea[4] = [32, 13]; // action
+    b.Ea[5] = [8, 49, 46]; // back
     Oh(b);
   },
   Oh = function (b) {
@@ -29441,16 +29442,18 @@ var dl = function () {
   },
   el = function () {
     if (hg()) throw '';
-    return gg() || dg() || (cg() && !Zf());
+    return gg() || runInFullscreen() || (cg() && !Zf());
   },
   fl = function () {
     if (hg()) throw '';
-    return $f() ? !1 : (gg() && !(bg() || (ag() && !$f()))) || (dg() && cg());
+    return $f()
+      ? !1
+      : (gg() && !(bg() || (ag() && !$f()))) || (runInFullscreen() && cg());
   },
   gl = function () {
     return hg()
-      ? '1' == Xf.ha.get('ccta')
-      : (gg() && !fg()) || (dg() && cg() && !ig());
+      ? '1' == urlData.ha.get('ccta')
+      : (gg() && !fg()) || (runInFullscreen() && cg() && !ig());
   },
   hl = function () {
     var b = !cg() && ig() && 600 >= window.innerHeight;
@@ -38127,7 +38130,7 @@ var po = [5, 6, 7, 8, 9, 11, 12, 16],
     0 == b && (qo = g);
     so.e = b;
     so.t = 0 == qo ? -1 : Math.floor(g - qo);
-    so.l = Yf || dg() ? 0 : 1;
+    so.l = Yf || runInFullscreen() ? 0 : 1;
     g = [];
     for (var m in so) so.hasOwnProperty(m) && g.push(m + ':' + so[m]);
     m = g.join(',');
@@ -38140,7 +38143,7 @@ var po = [5, 6, 7, 8, 9, 11, 12, 16],
         (Mg ||
           ((g = document.getElementById('hplogoshareved'))
             ? (Mg = g.getAttribute('data-ved'))
-            : hg() && Uf(Xf.ha, 'sved') && (Mg = Xf.ha.get('sved'))),
+            : hg() && Uf(urlData.ha, 'sved') && (Mg = urlData.ha.get('sved'))),
         (g = Mg) && (m += '&ved=' + g));
     -1 == m.search('&ei=') && ((m += '&ei='), (g = Og()) && (m += g));
     for (
@@ -41861,7 +41864,7 @@ ms.prototype.uw = function (b) {
     Z(b.eY, getLocalizedString('CONFIRM'));
     b.eY.label.text = getLocalizedString('CONFIRM');
     b.addEventListener('defaults', function () {
-      Ph(m.Jc);
+      resetKeyBinds(m.Jc);
       Th(m.Ob);
     });
     Z(b.gY, getLocalizedString('DEFAULTS'));
@@ -42183,7 +42186,7 @@ Fs.prototype.uw = function (b) {
       k() && (Mq(g.ha.Lc, g.ha.Lc.fm), g.ha.Lc.ha.close());
     });
     b.addEventListener('share', function () {
-      k() && (bg() && !dg() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha));
+      k() && (bg() && !runInFullscreen() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha));
     });
   }
 };
@@ -42352,7 +42355,7 @@ Ls.prototype.uw = function (b) {
     m.label.text = getLocalizedString('YES');
     Z(m, getLocalizedString('YES'));
     b.addEventListener('share', function () {
-      bg() && !dg() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha);
+      bg() && !runInFullscreen() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha);
     });
     m = createButton(b, 'share');
     m.label.label.text = getLocalizedString('SHARE');
@@ -42392,7 +42395,7 @@ Ms.prototype.uw = function (b) {
     var m = createButton(b, 'close');
     Z(m, getLocalizedString('CLOSE'));
     b.addEventListener('share', function () {
-      bg() && !dg() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha);
+      bg() && !runInFullscreen() ? As() : Bs() ? Cs() : Gs(g.ha.Lc.ha);
     });
     m = createButton(b, 'share');
     m.label.label.text = getLocalizedString('SHARE');
@@ -45847,7 +45850,7 @@ var bv = function (b) {
 };
 var fv = function (b) {
     this.ha = !1;
-    this.Ob = '1' === Xf.ha.get('ntp');
+    this.Ob = '1' === urlData.ha.get('ntp');
     this.tb = function () {
       return !1;
     };
@@ -45925,7 +45928,7 @@ var gv = function (b, g) {
           height: '540px',
           duration: '400ms',
         };
-        '1' === Xf.ha.get('ntp')
+        '1' === urlData.ha.get('ntp')
           ? window.parent.postMessage(n, 'chrome-search://local-ntp')
           : window.top.postMessage(n, 'chrome://new-tab-page');
         c.ha = !0;
